@@ -10,15 +10,18 @@ import { url } from '../lib/url';
   current="domenii"
   path="/domenii/"
 >
-  <div class="wrap pagehead">
-    <h1>Domenii de practică</h1>
-    <p class="lead">
-      Asistență juridică, redactare de acte și reprezentare în fața instanțelor de judecată, a
-      notarilor și a autorităților publice din Republica Moldova.
-    </p>
+  <div class="phband">
+    <div class="wrap pagehead">
+      <h1>Domenii de practică</h1>
+      <p class="lead">
+        Asistență juridică, redactare de acte și reprezentare în fața instanțelor de judecată, a
+        notarilor și a autorităților publice din Republica Moldova.
+      </p>
+    </div>
   </div>
 
-  <div class="wrap" style="padding-bottom: 72px">
+  <div class="tintband">
+    <div class="wrap" style="padding-bottom: 72px">
     {
       AREAS.map((a) => (
         <div class="area" id={a.id}>
@@ -42,6 +45,7 @@ import { url } from '../lib/url';
         </div>
       ))
     }
+    </div>
   </div>
 </BaseLayout>
 

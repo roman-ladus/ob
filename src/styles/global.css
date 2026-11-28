@@ -254,7 +254,7 @@ nav.main a[aria-current='page'] {
   cursor: pointer;
 }
 
-@media (max-width: 1420px) {
+@media (max-width: 1500px) {
   .bar .cta {
     display: none;
   }
@@ -795,8 +795,6 @@ nav.main a[aria-current='page'] {
 .pagehead {
   padding-top: clamp(64px, 8vw, 110px);
   padding-bottom: clamp(40px, 5vw, 60px);
-  background: linear-gradient(var(--rule), var(--rule)) bottom center /
-    calc(100% - 2 * max(5vw, 20px)) 1px no-repeat;
 }
 
 .pagehead h1 {
@@ -1253,4 +1251,348 @@ footer .legal {
 .not-found p {
   color: var(--soft);
   margin-bottom: 32px;
+}
+
+/* v3: readable sections */
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+:root {
+  --soft: #4b5465;
+  --text: #1e2431;
+  --rule: #dce2eb;
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 35, 70, 0.05), 0 8px 24px rgba(20, 35, 70, 0.06);
+}
+
+body {
+  font-size: 17.5px;
+  line-height: 1.75;
+}
+
+.lead,
+.hero .under p,
+.feature p,
+.ctaband p {
+  font-weight: 400;
+}
+
+.lead {
+  color: var(--soft);
+}
+
+/* nav */
+nav.main {
+  gap: 10px;
+}
+
+nav.main a {
+  padding: 10px 14px;
+  color: #3e4757;
+}
+
+.lang {
+  padding-left: 20px;
+  border-left: 1px solid var(--rule);
+}
+
+.bar {
+  gap: 28px;
+}
+
+.bar .cta {
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+@media (max-width: 1500px) {
+  .bar .cta {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  header.menu-open {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  nav.main {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 18px 30px rgba(20, 35, 70, 0.12);
+    gap: 0;
+  }
+
+  nav.main a {
+    color: var(--text);
+    padding: 16px 4px;
+    font-size: 18px;
+  }
+
+  nav.main a[aria-current='page'] {
+    color: var(--ink);
+  }
+}
+
+/* hero */
+.hero {
+  background: linear-gradient(180deg, #eef3fa 0%, #f6f8fc 60%, #ffffff 100%);
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.facts {
+  gap: 16px;
+  border: 0;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.facts div,
+.facts div + div {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 760px) {
+  .facts div + div {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* section heads */
+.head h2 {
+  position: relative;
+}
+
+/* practice cards */
+.grid3 {
+  gap: 20px;
+  border: 0;
+}
+
+.cell {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 30px 28px 26px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.cell:hover {
+  background: var(--card);
+  border-color: #b9c6dc;
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.cell span {
+  color: var(--ink);
+}
+
+/* tinted bands */
+.paper2,
+.tintband {
+  background: var(--bg2);
+}
+
+.tintband {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.phband {
+  background: linear-gradient(180deg, #eef3fa, #f6f8fc);
+  border-bottom: 1px solid var(--rule);
+}
+
+.phband .pagehead {
+  background: none;
+}
+
+/* steps as cards */
+.steps {
+  gap: 20px;
+}
+
+.step {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 26px 24px 10px;
+  box-shadow: var(--shadow);
+}
+
+.step .n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+/* posts as cards */
+.posts {
+  gap: 24px;
+}
+
+.post {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 26px 26px 24px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.post:hover {
+  border-color: #b9c6dc;
+  box-shadow: var(--shadow);
+}
+
+.post .more {
+  color: var(--ink);
+}
+
+.feature {
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  padding: clamp(28px, 4vw, 48px);
+  margin-bottom: 32px;
+}
+
+.feature .post {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+
+/* about */
+.vals {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 4px 28px;
+  box-shadow: var(--shadow);
+}
+
+.vals div:last-child {
+  border-bottom: 0;
+}
+
+/* practice detail cards */
+.area {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: clamp(26px, 4vw, 44px);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* contact */
+#formBox {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: var(--shadow);
+}
+
+.card,
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  padding: clamp(24px, 4vw, 40px);
+  align-self: start;
+}
+
+@media (max-width: 860px) {
+  .card {
+    border-top: 1px solid var(--rule);
+    padding-top: clamp(24px, 4vw, 40px);
+  }
+}
+
+details,
+details:first-of-type {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 0 22px;
+  margin-bottom: 12px;
+}
+
+summary {
+  font-size: 18px;
+}
+
+/* article */
+.article {
+  background: var(--card);
+}
+
+.body {
+  color: var(--text);
+}
+
+.note {
+  border: 1px solid var(--rule);
+}
+
+/* cta panel */
+.ctawrap {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.ctaband {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(32px, 5vw, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ctaband h2 {
+  color: #fff;
+}
+
+.ctaband p {
+  color: #d4ddee;
+}
+
+.ctaband .btn-shell {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+}
+
+.ctaband .btn-shell:hover {
+  background: transparent;
+  color: #fff;
+}
+
+/* admin */
+.drop {
+  background: var(--bg2);
+}
+
+.preview {
+  background: var(--card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell:hover {
+    transform: none;
+  }
 }

@@ -14,12 +14,12 @@ const links: { key: NavKey; label: string; href: string }[] = [
   { key: 'acasa', label: 'Acasă', href: url('/') },
   { key: 'despre', label: 'Despre mine', href: url('/despre/') },
   { key: 'domenii', label: 'Domenii de practică', href: url('/domenii/') },
-  { key: 'blog', label: 'Blog juridic', href: url('/blog/') },
+  { key: 'blog', label: 'Blog', href: url('/blog/') },
   { key: 'contact', label: 'Contact', href: url('/contact/') },
 ];
 ---
 
-<header>
+<header id="site-header">
   <div class="wrap bar">
     <Logo />
     <nav class="main" id="nav" aria-label="Navigare principală">
@@ -57,10 +57,21 @@ const links: { key: NavKey; label: string; href: string }[] = [
 </header>
 
 <script>
+  const header = document.getElementById('site-header');
   const nav = document.getElementById('nav');
   const menuBtn = document.getElementById('menuBtn');
+
+  function setMenuOpen(open) {
+    nav?.classList.toggle('open', open);
+    header?.classList.toggle('menu-open', open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+  }
+
   menuBtn?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(!!open));
+    setMenuOpen(!nav?.classList.contains('open'));
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 </script>
