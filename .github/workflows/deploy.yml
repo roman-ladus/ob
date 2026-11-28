@@ -22,13 +22,10 @@ jobs:
       SITE_URL: https://${{ github.repository_owner }}.github.io
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - uses: withastro/action@v4
         with:
           path: .
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
 
   deploy:
     needs: build
