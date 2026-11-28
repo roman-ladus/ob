@@ -20,13 +20,13 @@ Open the URL shown in the terminal (usually `http://localhost:4321`).
 
 ```bash
 # PowerShell
-$env:BASE_PATH="/otilia-botnaru/"; $env:SITE_URL="https://example.github.io"; npm run build
+$env:BASE_PATH="/ob/"; $env:SITE_URL="https://roman-ladus.github.io"; npm run build
 npm run preview
 ```
 
 ```bash
 # bash
-BASE_PATH=/otilia-botnaru/ SITE_URL=https://example.github.io npm run build
+BASE_PATH=/ob/ SITE_URL=https://roman-ladus.github.io npm run build
 npx astro preview
 ```
 
@@ -69,13 +69,22 @@ JSON body fields: `name`, `phone`, `email`, `area`, `message`.
 
 ## Deploy to GitHub Pages
 
-1. Push this project to GitHub on the `main` branch.
-2. In the repository: **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**.
-3. On push to `main`, `.github/workflows/deploy.yml` builds with `BASE_PATH=/<repo-name>/` and deploys.
+This repository is **[roman-ladus/ob](https://github.com/roman-ladus/ob)** on GitHub. The live site:
 
-The client preview URL will be:
+**https://roman-ladus.github.io/ob/**
 
-`https://<username>.github.io/<repo-name>/`
+### One-time setup
+
+1. In the repository: **Settings → Pages → Build and deployment → Source** → **GitHub Actions** (not “Deploy from a branch”).  
+   If the source stays on a branch, GitHub runs the built-in `pages-build-deployment` Jekyll workflow on raw source and the Astro site will not deploy correctly.
+2. The `github-pages` environment is created automatically on the first successful deploy workflow run.
+
+### Routine deploys
+
+1. Push to **`main`** (or run **Actions → Deploy to GitHub Pages → Run workflow**).
+2. Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) sets `BASE_PATH=/ob/` and `SITE_URL=https://roman-ladus.github.io`, builds with [`withastro/action`](https://github.com/withastro/action), and deploys via `actions/deploy-pages`.
+
+Do **not** add a second `upload-pages-artifact` step after `withastro/action@v4` — the action already uploads the Pages artifact.
 
 ## Design reference
 
