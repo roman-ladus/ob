@@ -1,0 +1,66 @@
+---
+import { url } from '../lib/url';
+import Logo from './Logo.astro';
+
+export type NavKey = 'acasa' | 'despre' | 'domenii' | 'blog' | 'contact';
+
+interface Props {
+  current: NavKey;
+}
+
+const { current } = Astro.props;
+
+const links: { key: NavKey; label: string; href: string }[] = [
+  { key: 'acasa', label: 'Acasă', href: url('/') },
+  { key: 'despre', label: 'Despre mine', href: url('/despre/') },
+  { key: 'domenii', label: 'Domenii de practică', href: url('/domenii/') },
+  { key: 'blog', label: 'Blog juridic', href: url('/blog/') },
+  { key: 'contact', label: 'Contact', href: url('/contact/') },
+];
+---
+
+<header>
+  <div class="wrap bar">
+    <Logo />
+    <nav class="main" id="nav" aria-label="Navigare principală">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            aria-current={current === l.key ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+  <!-- i18n: RO / RU / EN switcher; full translations planned for phase 2 -->
+    <div class="lang" role="group" aria-label="Limba site-ului">
+      <button type="button" class="on" aria-pressed="true">RO</button>
+      <button type="button" aria-pressed="false" data-soon>RU</button>
+      <button type="button" aria-pressed="false" data-soon>EN</button>
+    </div>
+    <a class="btn btn-ink cta" href={url('/contact/')}>Programează o consultație</a>
+    <button
+      type="button"
+      class="menu-btn"
+      id="menuBtn"
+      aria-expanded="false"
+      aria-controls="nav"
+      aria-label="Deschide meniul"
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

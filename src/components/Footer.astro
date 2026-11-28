@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb">
+        <span class="mark" aria-hidden="true">OB</span>
+        {site.name}
+      </div>
+      <p style="max-width: 40ch">
+        Avocat în Chișinău. Asistență juridică și reprezentare pentru persoane fizice și mici
+        afaceri.
+      </p>
+    </div>
+    <div>
+      <h4>Pagini</h4>
+      <a href={url('/despre/')}>Despre mine</a>
+      <a href={url('/domenii/')}>Domenii de practică</a>
+      <a href={url('/blog/')}>Blog juridic</a>
+      <a href={url('/contact/')}>Contact</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href={url('/contact/')}>{site.phone}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={url('/admin/')}>Administrare</a>
+    </div>
+    <div class="legal">
+      <span>© 2026 Otilia Botnaru. Toate drepturile rezervate.</span>
+      <span
+        >Informațiile de pe acest site au caracter general și nu constituie consultanță juridică.</span
+      >
+    </div>
+  </div>
+</footer>

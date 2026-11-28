@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import PageHead from '../components/PageHead.astro';
+import Header from '../components/Header.astro';
+import type { NavKey } from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Toast from '../components/Toast.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current: NavKey;
+  path?: string;
+  showCta?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  current,
+  path = '/',
+  showCta = true,
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <PageHead title={title} description={description} path={path} noindex={noindex} />
+  </head>
+  <body>
+    <Header current={current} />
+    <main>
+      <slot />
+      {showCta && <CtaBand />}
+    </main>
+    <Footer />
+    <Toast />
+  </body>
+</html>

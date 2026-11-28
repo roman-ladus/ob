@@ -1,0 +1,31 @@
+---
+import { formatDateRo, readingMinutes } from '../lib/format';
+import { url } from '../lib/url';
+import type { CollectionEntry } from 'astro:content';
+import { postSlug } from '../lib/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  heading?: 'h2' | 'h3';
+}
+const { post, heading = 'h3' } = Astro.props;
+const slug = postSlug(post.id);
+const minutes = readingMinutes(post.body);
+const dateStr = formatDateRo(post.data.date);
+const href = url(`/blog/${slug}/`);
+---
+
+<a class="post" href={href}>
+  <div class="meta">
+    <span>{post.data.category}</span>
+    <span>{dateStr}</span>
+    <span>{minutes} min de citit</span>
+  </div>
+  {heading === 'h2' ? (
+    <h2>{post.data.title}</h2>
+  ) : (
+    <h3>{post.data.title}</h3>
+  )}
+  <p>{post.data.excerpt}</p>
+  <span class="more">Citește articolul</span>
+</a>

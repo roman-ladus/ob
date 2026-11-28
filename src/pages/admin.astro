@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts, postSlug } from '../lib/blog';
+import { BLOG_CATEGORIES } from '../data/categories';
+import { url } from '../lib/url';
+
+const posts = await getPublishedPosts();
+const staticPosts = posts.map((p) => ({
+  slug: postSlug(p.id),
+  title: p.data.title,
+  date: p.data.date.toISOString().slice(0, 10),
+  href: url(`/blog/${postSlug(p.id)}/`),
+}));
+const staticJson = JSON.stringify(staticPosts);
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Administrare blog"
+  description="Încărcați un document Word (.docx) pentru previzualizare și publicare demonstrativă."
+  current="acasa"
+  path="/admin/"
+  showCta={false}
+  noindex={true}
+>
+  <div class="wrap pagehead">
+    <h1>Administrare blog</h1>
+    <p class="lead">
+      Încărcați un document Word (.docx). Titlurile, paragrafele, listele, citatele și tabelele devin
+      automat un articol. Verificați previzualizarea, apoi publicați.
+    </p>
+  </div>
+
+  <div class="wrap band" style="padding-top: 48px">
+    <label class="drop" id="drop" for="file">
+      <h3>Trageți aici documentul Word</h3>
+      <p class="muted" style="margin: 0">
+        sau faceți clic pentru a alege un fișier .docx de pe calculator
+      </p>
+      <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+    </label>
+    <div class="adm">
+      <div>
+        <h3 style="margin-bottom: 18px">Detaliile articolului</h3>
+        <form id="aform">
+          <div class="f">
+            <label for="a-title">Titlu</label>
+            <input id="a-title" placeholder="Se preia din primul titlu al documentului" />
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="a-cat">Categorie</label>
+              <select id="a-cat">
+                {BLOG_CATEGORIES.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="f">
+              <label for="a-date">Data publicării</label>
+              <input id="a-date" type="date" />
+            </div>
+          </div>
+          <div class="f">
+            <label for="a-ex">Rezumat</label>
+            <textarea id="a-ex" style="min-height: 90px" placeholder="Se preia din primul paragraf"></textarea>
+          </div>
+          <button class="btn btn-ink" type="submit" id="pub" disabled>Publică articolul</button>
+        </form>
+        <h3 style="margin: 56px 0 0">Articole publicate</h3>
+        <div class="list" id="adminList"></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 18px">Previzualizare</h3>
+        <div class="preview" id="preview">
+          <p class="muted">Previzualizarea apare aici după ce încărcați un document.</p>
+        </div>
+        <p class="small muted" style="margin-top: 12px">
+          Demonstrație: articolele încărcate aici rămân doar în acest browser. În versiunea finală,
+          panoul va avea autentificare, iar articolele se vor salva pe server.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script
+  is:inline
+  src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"
+></script>
+
+<script define:vars={{ staticJson, baseUrl, months: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'] }}>
+  const STATIC = JSON.parse(staticJson);
+  let uploaded = [];
+  try {
+    uploaded = JSON.parse(localStorage.getItem('ob-posts') || '[]');
+  } catch {
+    uploaded = [];
+  }
+  const save = () => {
+    try {
+      localStorage.setItem('ob-posts', JSON.stringify(uploaded));
+    } catch {
+      /* ignore */
+    }
+  };
+  const all = () =>
+    [...uploaded, ...STATIC].sort((a, b) => b.date.localeCompare(a.date));
+
+  const fdate = (d) => {
+    const x = new Date(d + 'T12:00');
+    return `${x.getDate()} ${months[x.getMonth()]} ${x.getFullYear()}`;
+  };
+
+  const esc = (v) =>
+    String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const toast = (t) => {
+    const e = document.getElementById('toast');
+    if (!e) return;
+    e.textContent = t;
+    e.classList.add('on');
+    clearTimeout(e._t);
+    e._t = setTimeout(() => e.classList.remove('on'), 2600);
+  };
+
+  const articleHref = (slug) => `${baseUrl}blog/${slug}/`;
+
+  function renderAdmin() {
+    document.getElementById('adminList').innerHTML = all()
+      .map((p) => {
+        const href = p.href || articleHref(p.slug);
+        return `<div><span><a class="link" href="${esc(href)}">${esc(p.title)}</a><br><span class="small muted">${fdate(p.date)}</span></span>${p.up ? `<button type="button" data-del="${esc(p.slug)}">Șterge</button>` : `<span class="tag">Exemplu</span>`}</div>`;
+      })
+      .join('');
+  }
+
+  document.getElementById('adminList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del]');
+    if (!b) return;
+    uploaded = uploaded.filter((p) => p.slug !== b.dataset.del);
+    save();
+    renderAdmin();
+    toast('Articolul a fost șters.');
+  });
+
+  document.getElementById('a-date').value = new Date().toISOString().slice(0, 10);
+  renderAdmin();
+
+  let draft = null;
+  const slugify = (s) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 60) || 'articol';
+
+  function clean(html) {
+    const d = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html').body.firstChild;
+    d.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach((n) => n.remove());
+    d.querySelectorAll('*').forEach((n) => {
+      [...n.attributes].forEach((a) => {
+        if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value)))
+          n.removeAttribute(a.name);
+      });
+    });
+    d.querySelectorAll('p').forEach((p) => {
+      if (!p.textContent.trim() && !p.querySelector('img')) p.remove();
+    });
+    return d;
+  }
+
+  async function handle(file) {
+    if (!file) return;
+    if (!/\.docx$/i.test(file.name)) {
+      toast('Alegeți un fișier .docx. Fișierele .doc vechi se salvează mai întâi ca .docx din Word.');
+      return;
+    }
+    if (!window.mammoth) {
+      toast('Convertorul nu s-a încărcat. Reîncărcați pagina și încercați din nou.');
+      return;
+    }
+    document.getElementById('preview').innerHTML = '<p class="muted">Se convertește documentul…</p>';
+    try {
+      const r = await mammoth.convertToHtml(
+        { arrayBuffer: await file.arrayBuffer() },
+        {
+          styleMap: [
+            "p[style-name='Title'] => h1:fresh",
+            "p[style-name='Subtitle'] => p.lead:fresh",
+            "p[style-name='Quote'] => blockquote:fresh",
+            "p[style-name='Intense Quote'] => blockquote:fresh",
+          ],
+        },
+      );
+      const d = clean(r.value);
+      const h = d.querySelector('h1') || d.querySelector('h2');
+      let title = h ? h.textContent.trim() : file.name.replace(/\.docx$/i, '');
+      if (h) h.remove();
+      d.querySelectorAll('h1').forEach((x) => {
+        const n = document.createElement('h2');
+        n.innerHTML = x.innerHTML;
+        x.replaceWith(n);
+      });
+      const fp = d.querySelector('p');
+      const ex = fp ? fp.textContent.trim().slice(0, 220) : '';
+      draft = { body: d.innerHTML };
+      document.getElementById('a-title').value = title;
+      document.getElementById('a-ex').value = ex;
+      document.getElementById('pub').disabled = false;
+      document.getElementById('preview').innerHTML = `<h2 style="font-size:34px;font-weight:300;margin-bottom:18px"></h2><div class="body">${draft.body}</div>`;
+      document.querySelector('#preview h2').textContent = title;
+      toast(`„${file.name}” a fost convertit. Verificați previzualizarea.`);
+    } catch {
+      document.getElementById('preview').innerHTML =
+        '<p class="err">Documentul nu a putut fi citit. Verificați că este un fișier Word valid și încercați din nou.</p>';
+    }
+  }
+
+  document.getElementById('file').addEventListener('change', (e) => handle(e.target.files[0]));
+  const dz = document.getElementById('drop');
+  ['dragenter', 'dragover'].forEach((t) =>
+    dz.addEventListener(t, (e) => {
+      e.preventDefault();
+      dz.classList.add('over');
+    }),
+  );
+  ['dragleave', 'drop'].forEach((t) =>
+    dz.addEventListener(t, (e) => {
+      e.preventDefault();
+      dz.classList.remove('over');
+    }),
+  );
+  dz.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
+
+  document.getElementById('a-title').addEventListener('input', () => {
+    const h = document.querySelector('#preview h2');
+    if (h) h.textContent = document.getElementById('a-title').value;
+  });
+
+  document.getElementById('aform').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!draft) return;
+    const title = document.getElementById('a-title').value.trim() || 'Articol fără titlu';
+    let slug = slugify(title);
+    let i = 2;
+    while (all().some((p) => p.slug === slug)) slug = `${slugify(title)}-${i++}`;
+    uploaded.unshift({
+      slug,
+      title,
+      cat: document.getElementById('a-cat').value,
+      date: document.getElementById('a-date').value || new Date().toISOString().slice(0, 10),
+      ex: document.getElementById('a-ex').value.trim(),
+      body: draft.body,
+      up: true,
+    });
+    save();
+    draft = null;
+    document.getElementById('pub').disabled = true;
+    document.getElementById('file').value = '';
+    document.getElementById('a-title').value = '';
+    document.getElementById('a-ex').value = '';
+    document.getElementById('preview').innerHTML = `<p>Articolul a fost publicat. <a class="link" href="${esc(articleHref(slug))}">Vedeți-l pe site</a>.</p>`;
+    renderAdmin();
+    toast('Articolul a fost publicat pe blog.');
+  });
+</script>

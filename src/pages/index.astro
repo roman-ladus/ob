@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AREAS } from '../data/areas';
+import { getPublishedPosts } from '../lib/blog';
+import PostCard from '../components/PostCard.astro';
+import { url } from '../lib/url';
+import { site } from '../data/site';
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+
+const description =
+  'Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în afaceri. Cabinet de avocat în Chișinău.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: site.name,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+    addressCountry: site.country,
+  },
+};
+---
+
+<BaseLayout
+  title={site.defaultTitle}
+  description={description}
+  current="acasa"
+  path="/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="role">Cabinet de avocat în Chișinău</div>
+      <h1>{site.name}</h1>
+      <div class="under">
+        <p>
+          Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în
+          afaceri. Vă explic clar opțiunile și vă reprezint ferm, de la prima consultație până la
+          soluția finală.
+        </p>
+        <div class="acts">
+          <a class="btn btn-ink" href={url('/contact/')}>Programează o consultație</a>
+          <a class="btn btn-ghost" href={url('/domenii/')}>Domenii de practică</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>Consultații în română și rusă</b>La birou, telefonic sau online</div>
+        <div><b>Răspuns în 24 de ore</b>În zilele lucrătoare, la orice solicitare</div>
+        <div><b>Confidențialitate deplină</b>Secretul profesional protejează tot ce îmi spuneți</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Domenii în care vă pot ajuta</h2>
+        <p class="lead">
+          Fiecare dosar începe cu o întrebare simplă: ce rezultat vă doriți? De acolo construim
+          împreună strategia potrivită.
+        </p>
+      </div>
+      <div class="grid3">
+        {
+          AREAS.map((a) => (
+            <a class="cell" href={`${url('/domenii/')}#${a.id}`}>
+              <h3>{a.title}</h3>
+              <p>{a.summary}</p>
+              <span>Detalii</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper2">
+    <div class="wrap">
+      <div class="head">
+        <h2>Cum lucrăm împreună</h2>
+        <p class="lead">
+          Un proces clar, fără surprize, în care știți în orice moment ce urmează și cât costă.
+        </p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">Pasul 1</span><h3>Prima discuție</h3><p>Îmi povestiți situația, iar
+          eu vă spun sincer dacă și cum vă pot ajuta.</p>
+        </div>
+        <div class="step">
+          <span class="n">Pasul 2</span><h3>Analiza actelor</h3><p>Studiez documentele, termenele
+          și riscurile, apoi vă prezint opțiunile reale.</p>
+        </div>
+        <div class="step">
+          <span class="n">Pasul 3</span><h3>Strategia și onorariul</h3><p>Stabilim pașii,
+          calendarul și onorariul, într-un contract de asistență juridică.</p>
+        </div>
+        <div class="step">
+          <span class="n">Pasul 4</span><h3>Reprezentarea</h3><p>Vă reprezint în negocieri, la
+          notar, în instanță sau în fața autorităților.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Din blogul juridic</h2>
+        <p class="lead">
+          Explicații pe înțelesul tuturor despre situațiile juridice cu care oamenii se confruntă
+          cel mai des.
+          <a class="link" href={url('/blog/')}>Toate articolele</a>
+        </p>
+      </div>
+      <div class="posts">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

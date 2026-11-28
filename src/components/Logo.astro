@@ -1,0 +1,14 @@
+---
+interface Props {
+  showName?: boolean;
+  class?: string;
+}
+const { showName = true, class: className = '' } = Astro.props;
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<a class:list={['brand', className]} href={url('/')} aria-label={`${site.name}, pagina principală`}>
+  <span class="mark" aria-hidden="true">OB</span>
+  {showName && <b>{site.name}</b>}
+</a>
