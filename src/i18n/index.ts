@@ -3,9 +3,6 @@ import { enPages, enStrings } from './en';
 import { roPages, roStrings } from './ro';
 import { ruPages, ruStrings } from './ru';
 
-export type { Locale, UiStrings, LocalePageContent, AboutContent, AreasSummaries, HomeStep, PracticeAreaStrings } from './types';
-export { LOCALES } from './types';
-
 const STRINGS: Record<Locale, UiStrings> = {
   ro: roStrings,
   ru: ruStrings,

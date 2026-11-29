@@ -3,11 +3,7 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb } from '../../../db/client';
 import { users } from '../../../db/schema';
-import {
-  hashPassword,
-  validatePasswordRules,
-  revokeAllSessions,
-} from '../../../lib/auth';
+import { hashPassword, validatePasswordRules, revokeAllSessions } from '../../../lib/auth';
 import { guardOrigin, json, jsonError, requireAdmin } from '../../../lib/admin';
 import { loadEnv } from '../../../lib/env';
 

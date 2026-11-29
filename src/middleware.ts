@@ -19,7 +19,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     await ensureBootstrap();
   } catch (e) {
     const message = e instanceof Error ? e.message : 'Database error';
-    return new Response(message, { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    return new Response(message, {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
   }
 
   const token = context.cookies.get(SESSION_COOKIE)?.value;

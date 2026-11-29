@@ -14,7 +14,7 @@ const schema = z.object({
   CONTACT_TO: z.string().email().optional(),
 });
 
-export type AppEnv = z.infer<typeof schema>;
+type AppEnv = z.infer<typeof schema>;
 
 function envVar(key: string): string | undefined {
   const fromProcess = process.env[key];

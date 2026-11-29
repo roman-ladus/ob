@@ -54,10 +54,18 @@ const list = await getDb().select().from(users).orderBy(users.username);
               required
               minlength={10}
             />
-            <IconButton icon="refresh" type="button" id="gen-pass" title="Generează altă parolă" bordered />
+            <IconButton
+              icon="refresh"
+              type="button"
+              id="gen-pass"
+              title="Generează altă parolă"
+              bordered
+            />
             <IconButton icon="copy" type="button" id="copy-pass" title="Copiază parola" bordered />
           </div>
-          <div class="hint">Trimiteți-o colegului. Va fi obligat să o schimbe la prima autentificare.</div>
+          <div class="hint">
+            Trimiteți-o colegului. Va fi obligat să o schimbe la prima autentificare.
+          </div>
         </div>
         <div class="f">
           <label class="l" for="u-role">Rol</label>
@@ -90,8 +98,12 @@ const list = await getDb().select().from(users).orderBy(users.username);
                   </div>
                 </div>
                 <Select class="u-role" aria-label="Rol" disabled={u.id === user.id}>
-                  <option value="editor" selected={u.role === 'editor'}>Editor</option>
-                  <option value="admin" selected={u.role === 'admin'}>Administrator</option>
+                  <option value="editor" selected={u.role === 'editor'}>
+                    Editor
+                  </option>
+                  <option value="admin" selected={u.role === 'admin'}>
+                    Administrator
+                  </option>
                 </Select>
                 <Switch
                   class="u-active-wrap"
@@ -102,12 +114,7 @@ const list = await getDb().select().from(users).orderBy(users.username);
                 <div class="actions">
                   <IconButton icon="key" type="button" class="u-reset" title="Resetează parola" />
                   {u.id !== user.id && (
-                    <IconButton
-                      icon="trash"
-                      type="button"
-                      class="u-delete"
-                      title="Șterge contul"
-                    />
+                    <IconButton icon="trash" type="button" class="u-delete" title="Șterge contul" />
                   )}
                 </div>
               </div>

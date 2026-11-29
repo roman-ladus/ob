@@ -6,7 +6,7 @@ import { users, sessions, loginAttempts } from '../db/schema';
 import type { User } from '../db/schema';
 import { requireSessionSecret } from './env';
 
-export const SESSION_COOKIE = 'ob_session';
+export { SESSION_COOKIE } from '../config/app';
 const SESSION_SHORT_MS = 12 * 60 * 60 * 1000;
 const SESSION_LONG_MS = 30 * 24 * 60 * 60 * 1000;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -29,7 +29,7 @@ function hashToken(token: string): string {
   return createHash('sha256').update(`${secret}:${token}`).digest('hex');
 }
 
-export function newSessionToken(): string {
+function newSessionToken(): string {
   return randomBytes(32).toString('base64url');
 }
 
@@ -101,12 +101,6 @@ export async function recordLoginFailure(username: string, ip: string) {
     key: `${username.toLowerCase()}|${ip}`,
     attemptedAt: new Date(),
   });
-}
-
-export function passwordStrengthHint(password: string): string {
-  if (password.length < 10) return 'Prea scurt — minim 10 caractere.';
-  if (password.length < 14) return 'Acceptabil.';
-  return 'Bun.';
 }
 
 export function validatePasswordRules(password: string): string | null {

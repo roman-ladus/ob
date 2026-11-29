@@ -55,7 +55,13 @@ export const PUT: APIRoute = async (context) => {
   const dup = await db
     .select({ id: translations.id })
     .from(translations)
-    .where(and(eq(translations.lang, lang), eq(translations.slug, slug), ne(translations.postId, postId)))
+    .where(
+      and(
+        eq(translations.lang, lang),
+        eq(translations.slug, slug),
+        ne(translations.postId, postId),
+      ),
+    )
     .limit(1);
   if (dup.length) {
     return jsonError('Acest URL (slug) este deja folosit pentru această limbă.', 409);

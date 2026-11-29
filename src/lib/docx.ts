@@ -9,7 +9,7 @@ import { slugifyTitle } from './slug';
 import { detectLanguage } from './lang-detect';
 import { decodeHtmlEntities } from './html-entities';
 
-export type DocxConversion = {
+type DocxConversion = {
   title: string;
   excerpt: string;
   html: string;
@@ -31,9 +31,7 @@ const STYLE_MAP = [
 
 /** Light HTML cleanup before sanitise. */
 function cleanHtml(html: string): string {
-  return html
-    .replace(/<p>\s*<\/p>/gi, '')
-    .replace(/\sstyle="[^"]*"/gi, '');
+  return html.replace(/<p>\s*<\/p>/gi, '').replace(/\sstyle="[^"]*"/gi, '');
 }
 
 function extractTitleAndBody(html: string): { title: string; body: string } {
@@ -90,7 +88,7 @@ export async function convertDocxBuffer(
         const name = `${randomUUID()}.webp`;
         fs.writeFileSync(path.join(uploadDir, name), webp);
         imagesResized = true;
-        const alt = image.altText ?? '';
+        const alt = (image as { altText?: string }).altText ?? '';
         return { src: `/uploads/${postId}/${name}`, alt };
       }),
     },
@@ -99,9 +97,7 @@ export async function convertDocxBuffer(
   if (result.messages.length) {
     const unknown = result.messages.filter((m) => m.type === 'warning');
     if (unknown.length) {
-      warnings.push(
-        'Unele stiluri Word necunoscute au fost transformate în text normal.',
-      );
+      warnings.push('Unele stiluri Word necunoscute au fost transformate în text normal.');
     }
   }
 

@@ -36,4 +36,4 @@ export function getSqlite() {
   return sqlite!;
 }
 
-export { DB_PATH, DATA_DIR };
+export { DATA_DIR };

@@ -54,10 +54,7 @@ export const POST: APIRoute = async (context) => {
   }
 
   const { token, expiresAt } = await createSession(user.id, remember);
-  await db
-    .update(users)
-    .set({ lastLoginAt: new Date() })
-    .where(eq(users.id, user.id));
+  await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, user.id));
 
   context.cookies.set(SESSION_COOKIE, token, {
     path: '/',

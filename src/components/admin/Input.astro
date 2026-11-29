@@ -12,11 +12,30 @@ interface Props {
   autocomplete?: string;
   autocapitalize?: string;
   spellcheck?: boolean | 'true' | 'false';
-  [key: string]: unknown;
 }
 
-const { class: className, ...attrs } = Astro.props;
-const cls = ['input', className].filter(Boolean).join(' ');
+const props = Astro.props;
+const cls = ['input', props.class].filter(Boolean).join(' ');
+const spell =
+  props.spellcheck === true || props.spellcheck === 'true'
+    ? true
+    : props.spellcheck === false || props.spellcheck === 'false'
+      ? false
+      : undefined;
 ---
 
-<input class={cls} {...attrs} />
+<input
+  class={cls}
+  id={props.id}
+  name={props.name}
+  type={(props.type ?? 'text') as 'text' | 'password' | 'email' | 'date' | 'search' | 'url'}
+  value={props.value}
+  placeholder={props.placeholder}
+  required={props.required}
+  disabled={props.disabled}
+  minlength={props.minlength}
+  autocomplete={props.autocomplete}
+  autocapitalize={props.autocapitalize as
+    'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters' | undefined}
+  spellcheck={spell}
+/>

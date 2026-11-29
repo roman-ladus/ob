@@ -4,7 +4,7 @@ export const LOCALES: Locale[] = ['ro', 'ru', 'en'];
 
 export type HomeStep = { n: string; title: string; text: string };
 
-export type PracticeAreaStrings = {
+type PracticeAreaStrings = {
   id: string;
   title: string;
   summary: string;

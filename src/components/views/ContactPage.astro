@@ -64,7 +64,9 @@ const apiUrl = url('/api/contact');
               <select id="c-area" name="area">
                 <option value="">{s.contact.areaPlaceholder}</option>
                 {areasSummaries.areas.map((a) => <option value={a.title}>{a.title}</option>)}
-                <option value={s.contact.areaOther ?? 'Altceva'}>{s.contact.areaOther ?? 'Altceva'}</option>
+                <option value={s.contact.areaOther ?? 'Altceva'}
+                  >{s.contact.areaOther ?? 'Altceva'}</option
+                >
               </select>
             </div>
           </div>
@@ -188,10 +190,12 @@ const apiUrl = url('/api/contact');
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'fail');
       const firstName = esc(payload.name.split(' ')[0]);
-      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(successTitle)}, ${firstName}.</h3><p style="margin:0">${esc(successBody)}</p></div>`;
+      document.getElementById('formBox').innerHTML =
+        `<div class="ok"><h3>${esc(successTitle)}, ${firstName}.</h3><p style="margin:0">${esc(successBody)}</p></div>`;
     } catch {
       const tel = phone.replace(/\s/g, '');
-      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${tel}">${esc(phone)}</a>.</p></div>`;
+      document.getElementById('formBox').innerHTML =
+        `<div class="ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${tel}">${esc(phone)}</a>.</p></div>`;
     }
   });
 </script>

@@ -1,6 +1,6 @@
-import { and, desc, eq, sql, like, or } from 'drizzle-orm';
+import { and, desc, eq, like, or } from 'drizzle-orm';
 import { getDb } from '../db/client';
-import { posts, translations, users } from '../db/schema';
+import { posts, translations } from '../db/schema';
 import type { Locale } from '../i18n/types';
 import { categoryLabel, type CategoryId } from '../data/categories-db';
 
@@ -21,18 +21,13 @@ export async function listPublishedForLang(
   opts?: { category?: string; q?: string },
 ): Promise<PublicPost[]> {
   const db = getDb();
-  const conditions = [
-    eq(posts.status, 'published'),
-    eq(translations.lang, locale),
-  ];
+  const conditions = [eq(posts.status, 'published'), eq(translations.lang, locale)];
   if (opts?.category && opts.category !== 'Toate') {
     conditions.push(eq(posts.category, opts.category));
   }
   if (opts?.q) {
     const pattern = `%${opts.q}%`;
-    conditions.push(
-      or(like(translations.title, pattern), like(translations.excerpt, pattern))!,
-    );
+    conditions.push(or(like(translations.title, pattern), like(translations.excerpt, pattern))!);
   }
   const rows = await db
     .select({
@@ -82,10 +77,7 @@ export async function getTranslationBySlug(
 
 export async function getAlternateTranslations(postId: number) {
   const db = getDb();
-  return db
-    .select()
-    .from(translations)
-    .where(eq(translations.postId, postId));
+  return db.select().from(translations).where(eq(translations.postId, postId));
 }
 
 export function readingMinutes(wordCount: number): number {

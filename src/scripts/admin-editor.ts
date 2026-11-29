@@ -1,5 +1,19 @@
 type Lang = 'ro' | 'ru' | 'en';
 
+type UploadApiData = {
+  detectedLang?: Lang;
+  title?: string;
+  slug?: string;
+  excerpt?: string;
+  html?: string;
+  sourceFilename?: string;
+  warnings?: string[];
+};
+
+function uploadPayload(data: Record<string, unknown>): UploadApiData {
+  return data as UploadApiData;
+}
+
 type TrState = {
   lang: Lang;
   title: string;
@@ -73,7 +87,6 @@ function runEditorCore() {
     en: JSON.stringify(state.en),
   };
 
-  let dirty = false;
   let busy = false;
 
   const $ = (id: string) => document.getElementById(id);
@@ -106,7 +119,6 @@ function runEditorCore() {
       btn.classList.toggle('dirty', isLangDirty(lang));
     });
     updateLangStatus();
-    dirty = LANGS.some(isLangDirty);
   }
 
   function readFormToState() {
@@ -197,9 +209,9 @@ function runEditorCore() {
         sourceFilename: s.sourceFilename,
       }),
     });
-    const { ok, data, message } = await (window as ObWindow).obApiResult(res);
+    const { ok, data, message } = await window.obApiResult(res);
     if (!ok) return { ok: false, message: `${LANG_LABEL[lang]}: ${message}` };
-    if (data.slug) state[lang].slug = data.slug;
+    if (typeof data.slug === 'string') state[lang].slug = data.slug;
     state[lang].persisted = true;
     saved[lang] = JSON.stringify(state[lang]);
     return { ok: true };
@@ -227,7 +239,7 @@ function runEditorCore() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: cfg.postId, ...payload }),
     });
-    const { ok, message } = await (window as ObWindow).obApiResult(res);
+    const { ok, message } = await window.obApiResult(res);
     if (!ok) {
       window.showToast?.(message);
       return false;
@@ -334,7 +346,9 @@ function runEditorCore() {
       const okTr = await saveAllTranslations();
       if (!okTr) return;
       const date = ($('pub-date') as HTMLInputElement).value;
-      const publishedAt = date ? new Date(`${date}T12:00:00`).toISOString() : new Date().toISOString();
+      const publishedAt = date
+        ? new Date(`${date}T12:00:00`).toISOString()
+        : new Date().toISOString();
       const ok = await patchPost({
         category: ($('category') as HTMLSelectElement).value,
         status: 'published',
@@ -391,7 +405,7 @@ function runEditorCore() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: cfg.postId }),
       });
-      const { ok: deleted, message } = await (window as ObWindow).obApiResult(res);
+      const { ok: deleted, message } = await window.obApiResult(res);
       if (!deleted) {
         window.showToast?.(message);
         return;
@@ -422,7 +436,7 @@ function runEditorCore() {
         method: 'DELETE',
         credentials: 'same-origin',
       });
-      const { ok: removed, message } = await (window as ObWindow).obApiResult(res);
+      const { ok: removed, message } = await window.obApiResult(res);
       if (!removed) {
         window.showToast?.(message);
         return;
@@ -481,13 +495,14 @@ function runEditorCore() {
       credentials: 'same-origin',
       body: fd,
     });
-    const { ok, data, message } = await (window as ObWindow).obApiResult(res);
+    const { ok, data, message } = await window.obApiResult(res);
     if (!ok) {
       window.showToast?.(message);
       return;
     }
-    const lang =
-      data.detectedLang && LANGS.includes(data.detectedLang) ? data.detectedLang : activeLang;
+    const payload = uploadPayload(data);
+    const detected = payload.detectedLang;
+    const lang: Lang = detected && LANGS.includes(detected) ? detected : activeLang;
     if (pendingByLang.has(lang)) {
       const keep = await window.obConfirm?.(
         `Două fișiere pentru ${LANG_LABEL[lang]}`,
@@ -496,7 +511,7 @@ function runEditorCore() {
       if (!keep) return;
     }
     pendingByLang.set(lang, file);
-    await applyUpload(data);
+    await applyUpload(payload);
     return { lang, name: file.name };
   }
 
@@ -555,26 +570,5 @@ export function initAdminEditor() {
     document.addEventListener('DOMContentLoaded', () => runEditor(), { once: true });
   } else {
     runEditor();
-  }
-}
-
-type ObWindow = Window &
-  typeof globalThis & {
-    obApiResult: (res: Response) => Promise<{ ok: boolean; data: Record<string, string>; message: string }>;
-    showToast?: (msg: string) => void;
-    obConfirm?: (
-      title: string,
-      body: string,
-      opts?: { danger?: boolean; okLabel?: string },
-    ) => Promise<boolean>;
-  };
-
-declare global {
-  interface Window {
-    obConfirm?: (
-      title: string,
-      body: string,
-      opts?: { danger?: boolean; okLabel?: string },
-    ) => Promise<boolean>;
   }
 }

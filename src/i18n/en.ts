@@ -80,8 +80,7 @@ const areasSummaries = {
     {
       id: 'civil',
       title: 'Civil law and contracts',
-      summary:
-        'Drafting and review of contracts, debt recovery, damages claims.',
+      summary: 'Drafting and review of contracts, debt recovery, damages claims.',
       items: [
         'Drafting and analysis of contracts',
         'Debt recovery',
@@ -94,8 +93,7 @@ const areasSummaries = {
     {
       id: 'imobiliare',
       title: 'Real estate',
-      summary:
-        'Due diligence before purchase, transactions, property disputes.',
+      summary: 'Due diligence before purchase, transactions, property disputes.',
       items: [
         'Legal history check of the property',
         'Support at notarial transactions',
@@ -108,8 +106,7 @@ const areasSummaries = {
     {
       id: 'munca',
       title: 'Employment law',
-      summary:
-        'Challenging dismissal, unpaid wages, individual employment contracts.',
+      summary: 'Challenging dismissal, unpaid wages, individual employment contracts.',
       items: [
         'Challenging dismissal',
         'Recovery of unpaid wages',
@@ -122,8 +119,7 @@ const areasSummaries = {
     {
       id: 'afaceri',
       title: 'Business advisory',
-      summary:
-        'Company formation, commercial contracts, ongoing legal support.',
+      summary: 'Company formation, commercial contracts, ongoing legal support.',
       items: [
         'Formation and amendment of LLCs',
         'Commercial contracts',
@@ -212,25 +208,20 @@ export const enStrings: UiStrings = {
     stepsLead:
       'A clear process without surprises: you always know what comes next and what it will cost.',
     blogTitle: 'From the blog',
-    blogLead:
-      'Plain-language explanations of the legal situations people face most often.',
+    blogLead: 'Plain-language explanations of the legal situations people face most often.',
     allPosts: 'All articles',
     areaDetails: 'Details',
     heroSecondary: 'Practice areas',
     facts: [
       ['Consultations in Romanian and Russian', 'In person, by phone, or online'],
       ['Response within 24 hours', 'On business days, for any enquiry'],
-      [
-        'Full confidentiality',
-        'Legal professional privilege protects everything you tell me',
-      ],
+      ['Full confidentiality', 'Legal professional privilege protects everything you tell me'],
     ],
     steps: [...homeSteps],
   },
   blog: {
     title: 'Blog',
-    lead:
-      'Short articles on your rights and obligations, explained clearly. The information is general and does not replace a consultation.',
+    lead: 'Short articles on your rights and obligations, explained clearly. The information is general and does not replace a consultation.',
     filterAll: 'All',
     searchPlaceholder: 'Search articles',
     empty: 'No articles match your search. Try another term or choose “All”.',
@@ -248,8 +239,7 @@ export const enStrings: UiStrings = {
   },
   contact: {
     title: 'Contact',
-    lead:
-      'Briefly describe your situation and I will respond within one business day at the latest to arrange a consultation.',
+    lead: 'Briefly describe your situation and I will respond within one business day at the latest to arrange a consultation.',
     name: 'Full name',
     phone: 'Phone',
     email: 'Email',
@@ -257,8 +247,7 @@ export const enStrings: UiStrings = {
     areaPlaceholder: 'Select an area',
     areaOther: 'Other',
     message: 'Briefly, about your situation',
-    consent:
-      'I agree that my details may be used solely to contact me regarding this enquiry.',
+    consent: 'I agree that my details may be used solely to contact me regarding this enquiry.',
     submit: 'Send enquiry',
     successTitle: 'Thank you',
     successBody:

@@ -52,7 +52,9 @@ test.describe('admin UI', () => {
         JSON.stringify({
           ready: document.body.getAttribute('data-editor-ready'),
           err: document.body.getAttribute('data-editor-error'),
-          cfgLen: document.getElementById('article-editor-root')?.getAttribute('data-config')?.length ?? 0,
+          cfgLen:
+            document.getElementById('article-editor-root')?.getAttribute('data-config')?.length ??
+            0,
           scripts: Array.from(document.scripts).map((s) => s.src || s.type),
           errors: (window as unknown as { __obTestErrors?: string[] }).__obTestErrors,
         }),
@@ -85,7 +87,9 @@ test.describe('admin UI', () => {
         JSON.stringify({
           ready: document.body.getAttribute('data-editor-ready'),
           err: document.body.getAttribute('data-editor-error'),
-          cfgLen: document.getElementById('article-editor-root')?.getAttribute('data-config')?.length ?? 0,
+          cfgLen:
+            document.getElementById('article-editor-root')?.getAttribute('data-config')?.length ??
+            0,
           scripts: Array.from(document.scripts).map((s) => s.src || s.type),
           errors: (window as unknown as { __obTestErrors?: string[] }).__obTestErrors,
         }),
@@ -93,17 +97,22 @@ test.describe('admin UI', () => {
       throw new Error(`Editor not ready: ${info}. Console: ${errors.join('; ')}`);
     }
 
-    await page.locator('#file').setInputFiles([
-      path.join(fixtures, 'ro.docx'),
-      path.join(fixtures, 'ru.docx'),
-      path.join(fixtures, 'en.docx'),
-    ]);
+    await page
+      .locator('#file')
+      .setInputFiles([
+        path.join(fixtures, 'ro.docx'),
+        path.join(fixtures, 'ru.docx'),
+        path.join(fixtures, 'en.docx'),
+      ]);
     await expect(page.locator('#upload-summary')).toBeVisible({ timeout: 60_000 });
     await page.locator('#lang-seg button[data-lang="ro"]').click();
     await expect(page.locator('#title')).toHaveValue(/română|Articol test/i, { timeout: 15_000 });
 
     await page.getByRole('button', { name: 'Salvează ciorna' }).click();
-    await page.getByText('Ciorna a fost salvată', { exact: false }).waitFor({ timeout: 15_000 }).catch(() => {});
+    await page
+      .getByText('Ciorna a fost salvată', { exact: false })
+      .waitFor({ timeout: 15_000 })
+      .catch(() => {});
     await page.reload();
     await page.waitForSelector('body[data-editor-ready="1"]');
     await page.locator('#lang-seg button[data-lang="ru"]').click();
@@ -135,7 +144,9 @@ test.describe('admin UI', () => {
     await page.locator('#adm-confirm-ok').click();
     await expect(page.getByText('Ciornă', { exact: true })).toBeVisible({ timeout: 20_000 });
     await expect
-      .poll(async () => (await publicClient.get(`/blog/${slugRoVal}/`)).status(), { timeout: 15_000 })
+      .poll(async () => (await publicClient.get(`/blog/${slugRoVal}/`)).status(), {
+        timeout: 15_000,
+      })
       .toBe(404);
     await publicClient.dispose();
 
@@ -185,7 +196,10 @@ test.describe('admin UI', () => {
     await loginAdmin(page);
     await page.goto('/admin/users/');
     await expect(page.locator('#u-name')).toHaveValue('');
-    const row = page.locator('.u').filter({ hasNot: page.locator('.you') }).first();
+    const row = page
+      .locator('.u')
+      .filter({ hasNot: page.locator('.you') })
+      .first();
     if (!(await row.count())) return;
     const id = await row.getAttribute('data-id');
     const sw = row.locator('.u-active-wrap input');

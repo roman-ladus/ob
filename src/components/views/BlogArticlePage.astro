@@ -1,10 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import {
-  getTranslationBySlug,
-  getAlternateTranslations,
-  readingMinutes,
-} from '../../lib/posts';
+import { getTranslationBySlug, getAlternateTranslations, readingMinutes } from '../../lib/posts';
 import { categoryLabel, type CategoryId } from '../../data/categories-db';
 import { getStrings, formatDate } from '../../i18n';
 import type { Locale } from '../../i18n/types';
@@ -51,9 +47,13 @@ const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
   hreflang={hreflang}
   localeHrefs={localeHrefs}
 >
-  {isDraft && viewerUser && (
-    <div class="draft-banner" role="status">{s.article.draftBanner}</div>
-  )}
+  {
+    isDraft && viewerUser && (
+      <div class="draft-banner" role="status">
+        {s.article.draftBanner}
+      </div>
+    )
+  }
   <div class="wrap band">
     <article class="article">
       <a class="back" href={localizedPath(locale, '/blog/')}>{s.article.back}</a>

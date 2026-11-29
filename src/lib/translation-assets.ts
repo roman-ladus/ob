@@ -3,7 +3,7 @@ import path from 'node:path';
 import { DATA_DIR } from '../db/client';
 
 /** Image paths as stored in article HTML (`/uploads/...`). */
-export function imagePathsInHtml(html: string): string[] {
+function imagePathsInHtml(html: string): string[] {
   const out = new Set<string>();
   const re = /\bsrc=["'](\/uploads\/[^"']+)["']/gi;
   let m: RegExpExecArray | null;

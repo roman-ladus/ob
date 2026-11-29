@@ -11,7 +11,9 @@ import { url } from '../../lib/url';
 const rows = await getDb().select().from(messages).orderBy(desc(messages.createdAt)).limit(200);
 const unreadCount = rows.filter((m) => !m.readAt).length;
 const unreadLine =
-  unreadCount === 0 ? 'Toate mesajele sunt citite' : `${unreadCount} necitit${unreadCount === 1 ? '' : 'e'}`;
+  unreadCount === 0
+    ? 'Toate mesajele sunt citite'
+    : `${unreadCount} necitit${unreadCount === 1 ? '' : 'e'}`;
 ---
 
 <AdminLayout title="Mesaje contact" current="messages">

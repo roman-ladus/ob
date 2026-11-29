@@ -1,8 +1,8 @@
 ---
-title: "Ați fost concediat? Cinci lucruri de verificat imediat"
+title: 'Ați fost concediat? Cinci lucruri de verificat imediat'
 category: Muncă
 date: 2026-09-17
-excerpt: "Termenul pentru a contesta concedierea este scurt. Iată ce verificați în ordinul de concediere și cum vă protejați drepturile."
+excerpt: 'Termenul pentru a contesta concedierea este scurt. Iată ce verificați în ordinul de concediere și cum vă protejați drepturile.'
 draft: false
 ---
 

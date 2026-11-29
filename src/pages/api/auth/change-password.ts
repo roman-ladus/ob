@@ -42,9 +42,7 @@ export const POST: APIRoute = async (context) => {
   if (rule) return jsonError(rule, 400);
 
   const db = getDb();
-  const fresh = (
-    await db.select().from(users).where(eq(users.id, user.id)).limit(1)
-  )[0];
+  const fresh = (await db.select().from(users).where(eq(users.id, user.id)).limit(1))[0];
   if (!fresh) return jsonError('Utilizator negăsit.', 404);
 
   if (!fresh.mustChangePassword) {

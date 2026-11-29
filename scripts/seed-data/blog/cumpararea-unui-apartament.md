@@ -1,8 +1,8 @@
 ---
-title: "Cumpărarea unui apartament: verificări înainte de semnare"
+title: 'Cumpărarea unui apartament: verificări înainte de semnare'
 category: Imobiliare
 date: 2026-08-26
-excerpt: "Contractul se încheie la notar, dar verificările importante le faceți dumneavoastră, înainte de a plăti avansul."
+excerpt: 'Contractul se încheie la notar, dar verificările importante le faceți dumneavoastră, înainte de a plăti avansul.'
 draft: false
 ---
 

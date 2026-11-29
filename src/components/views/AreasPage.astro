@@ -59,7 +59,6 @@ const path = localizedPath(locale, '/domenii/');
 </BaseLayout>
 
 <script>
-  const params = new URLSearchParams(location.search);
   const hashArea = location.hash.slice(1);
   if (hashArea) {
     document.getElementById(hashArea)?.scrollIntoView();

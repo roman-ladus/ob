@@ -2,7 +2,7 @@ import type { Locale } from '../i18n/types';
 import { LOCALES } from '../i18n/types';
 import { url } from './url';
 
-export function localePrefix(locale: Locale): string {
+function localePrefix(locale: Locale): string {
   if (locale === 'ro') return '';
   return `/${locale}`;
 }
@@ -16,7 +16,7 @@ export function localizedPath(locale: Locale, path: string): string {
 }
 
 /** Remove Astro `BASE_URL` prefix from a pathname (e.g. `/repo/ru/` → `/ru/`). */
-export function stripBaseFromPath(pathname: string, baseUrl = '/'): string {
+function stripBaseFromPath(pathname: string, baseUrl = '/'): string {
   let p = pathname.startsWith('/') ? pathname : `/${pathname}`;
   if (baseUrl === '/' || baseUrl === '') return p;
   const base = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;

@@ -36,7 +36,10 @@ test('header language switcher on home, about and article', async ({ page }) => 
   await expect(page).toHaveURL(/\/despre\/?$/);
 
   await page.goto('/blog/');
-  const articleLink = page.locator('a[href*="/blog/"]').filter({ hasNotText: /^(Blog|Articole)/i }).first();
+  const articleLink = page
+    .locator('a[href*="/blog/"]')
+    .filter({ hasNotText: /^(Blog|Articole)/i })
+    .first();
   if ((await articleLink.count()) > 0) {
     const href = await articleLink.getAttribute('href');
     await articleLink.click();

@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import { getSqlite, DATA_DIR } from './client';
 
 const MIGRATION_SQL = `
@@ -82,8 +81,7 @@ export function runMigrations() {
   const db = getSqlite();
   db.exec(MIGRATION_SQL);
   const row = db.prepare('SELECT version FROM schema_migrations WHERE id = 1').get() as
-    | { version: number }
-    | undefined;
+    { version: number } | undefined;
   if (!row) {
     db.prepare('INSERT INTO schema_migrations (id, version) VALUES (1, 1)').run();
   }

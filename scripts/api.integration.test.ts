@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { execSync, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { execSync, spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -46,13 +46,17 @@ function sessionCookie(res: Response): string {
 }
 
 describe('standalone API', () => {
-  let proc: ChildProcessWithoutNullStreams | undefined;
+  let proc: ChildProcess | undefined;
   let base = '';
   let dataDir = '';
 
   beforeAll(async () => {
     if (!fs.existsSync(entry)) {
-      execSync('npm run build', { cwd: root, stdio: 'inherit', env: { ...process.env, SITE_URL: 'http://127.0.0.1:4321' } });
+      execSync('npm run build', {
+        cwd: root,
+        stdio: 'inherit',
+        env: { ...process.env, SITE_URL: 'http://127.0.0.1:4321' },
+      });
     }
     dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ob-it-'));
     const port = await freePort();

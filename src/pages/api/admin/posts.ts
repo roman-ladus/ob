@@ -82,11 +82,7 @@ export const PATCH: APIRoute = async (context) => {
   if (!existing) return jsonError('Articol negăsit.', 404);
 
   if (status === 'published') {
-    const tr = await db
-      .select()
-      .from(translations)
-      .where(eq(translations.postId, id))
-      .limit(1);
+    const tr = await db.select().from(translations).where(eq(translations.postId, id)).limit(1);
     if (!tr.length) {
       return jsonError('Adăugați cel puțin o traducere înainte de publicare.', 400);
     }
@@ -95,8 +91,7 @@ export const PATCH: APIRoute = async (context) => {
   const now = new Date();
   let pub: Date | null | undefined;
   if (publishedAt === undefined) {
-    pub =
-      status === 'published' && !existing.publishedAt ? now : existing.publishedAt;
+    pub = status === 'published' && !existing.publishedAt ? now : existing.publishedAt;
   } else if (publishedAt === null) {
     pub = null;
   } else if (/^\d{4}-\d{2}-\d{2}$/.test(publishedAt)) {

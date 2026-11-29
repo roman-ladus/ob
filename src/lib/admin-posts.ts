@@ -4,7 +4,7 @@ import { posts, translations } from '../db/schema';
 import type { CategoryId } from '../data/categories-db';
 import { categoryLabel } from '../data/categories-db';
 
-export type AdminPostRow = {
+type AdminPostRow = {
   id: number;
   category: CategoryId;
   categoryLabel: string;
@@ -48,8 +48,12 @@ export async function listPostsForAdmin(opts?: {
       publishedAt: posts.publishedAt,
       updatedAt: posts.updatedAt,
       langs: sql<string | null>`group_concat(distinct ${translations.lang})`,
-      titleRo: sql<string | null>`max(case when ${translations.lang} = 'ro' then ${translations.title} end)`,
-      slugRo: sql<string | null>`max(case when ${translations.lang} = 'ro' then ${translations.slug} end)`,
+      titleRo: sql<
+        string | null
+      >`max(case when ${translations.lang} = 'ro' then ${translations.title} end)`,
+      slugRo: sql<
+        string | null
+      >`max(case when ${translations.lang} = 'ro' then ${translations.slug} end)`,
     })
     .from(posts)
     .leftJoin(translations, eq(translations.postId, posts.id))

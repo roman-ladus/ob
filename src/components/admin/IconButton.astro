@@ -1,6 +1,5 @@
 ---
-import Icon from './Icon.astro';
-import type { AdminIconName } from '../../lib/lucide-icon';
+import { adminIconSvg, type AdminIconName } from '../../lib/lucide-icon';
 
 interface Props {
   icon: AdminIconName;
@@ -25,16 +24,21 @@ const {
   type = 'button',
   disabled,
   href,
-  ...rest
+  'data-menu': dataMenu,
+  'aria-expanded': ariaExpanded,
+  'aria-haspopup': ariaHaspopup,
 } = Astro.props;
 
 const cls = ['iconbtn', bordered && 'bordered', className].filter(Boolean).join(' ');
+const svg = adminIconSvg(icon);
+const hasPopup =
+  ariaHaspopup === true || ariaHaspopup === 'true' ? ('true' as const) : undefined;
 ---
 
 {
   href ? (
     <a class={cls} href={href} title={title} aria-label={title} id={id}>
-      <Icon name={icon} />
+      <span set:html={svg} aria-hidden="true" />
     </a>
   ) : (
     <button
@@ -44,9 +48,11 @@ const cls = ['iconbtn', bordered && 'bordered', className].filter(Boolean).join(
       aria-label={title}
       id={id}
       disabled={disabled}
-      {...rest}
+      data-menu={dataMenu}
+      aria-expanded={ariaExpanded}
+      aria-haspopup={hasPopup}
     >
-      <Icon name={icon} />
+      <span set:html={svg} aria-hidden="true" />
     </button>
   )
 }

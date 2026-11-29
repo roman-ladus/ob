@@ -82,9 +82,13 @@ const templateUrl = url('/model-articol.docx');
             <div class="f" style="margin:0">
               <label class="l" for="category">Categorie</label>
               <Select id="category" name="category">
-                {categories.map((c) => (
-                  <option value={c.id} selected={c.id === post.category}>{c.label}</option>
-                ))}
+                {
+                  categories.map((c) => (
+                    <option value={c.id} selected={c.id === post.category}>
+                      {c.label}
+                    </option>
+                  ))
+                }
               </Select>
             </div>
             <div class="f" style="margin:0">
@@ -98,13 +102,16 @@ const templateUrl = url('/model-articol.docx');
           <h2>Conținut</h2>
           <div class="seg" role="tablist" id="lang-seg">
             <button type="button" class="on" data-lang="ro" role="tab" aria-selected="true">
-              RO <span class="st" data-lang-status="ro"></span><span class="dot" aria-hidden="true"></span>
+              RO <span class="st" data-lang-status="ro"></span><span class="dot" aria-hidden="true"
+              ></span>
             </button>
             <button type="button" data-lang="ru" role="tab" aria-selected="false">
-              RU <span class="st" data-lang-status="ru"></span><span class="dot" aria-hidden="true"></span>
+              RU <span class="st" data-lang-status="ru"></span><span class="dot" aria-hidden="true"
+              ></span>
             </button>
             <button type="button" data-lang="en" role="tab" aria-selected="false">
-              EN <span class="st" data-lang-status="en"></span><span class="dot" aria-hidden="true"></span>
+              EN <span class="st" data-lang-status="en"></span><span class="dot" aria-hidden="true"
+              ></span>
             </button>
           </div>
 
@@ -115,7 +122,9 @@ const templateUrl = url('/model-articol.docx');
             <Icon name="upload" size={28} />
             <b class="dz-desk">Trageți aici documentul Word</b>
             <b class="dz-touch" hidden>Atingeți pentru a alege documentul Word</b>
-            <span class="dz-desk">sau faceți clic pentru a alege un fișier .docx · puteți alege mai multe limbi odată</span>
+            <span class="dz-desk"
+              >sau faceți clic pentru a alege un fișier .docx · puteți alege mai multe limbi odată</span
+            >
             <span class="dz-touch" hidden>Fișiere .docx (RO, RU, EN)</span>
             <input
               type="file"
@@ -138,7 +147,9 @@ const templateUrl = url('/model-articol.docx');
             <div class="hint">Apare în lista de articole. Maximum 220 de caractere.</div>
           </div>
           <details>
-            <summary style="cursor:pointer;color:var(--soft);font-size:14px">Opțiuni avansate</summary>
+            <summary style="cursor:pointer;color:var(--soft);font-size:14px"
+              >Opțiuni avansate</summary
+            >
             <div class="f" style="margin-top:12px">
               <label class="l" for="slug">Adresa paginii</label>
               <Input id="slug" required />
@@ -150,12 +161,14 @@ const templateUrl = url('/model-articol.docx');
         <div class="panel danger-zone">
           <h2>Zonă periculoasă</h2>
           <div class="dz">
-            {post.status === 'published' && (
-              <Button type="button" variant="danger" id="btn-unpublish">
-                <Icon name="eyeoff" />
-                Retrage de pe site
-              </Button>
-            )}
+            {
+              post.status === 'published' && (
+                <Button type="button" variant="danger" id="btn-unpublish">
+                  <Icon name="eyeoff" />
+                  Retrage de pe site
+                </Button>
+              )
+            }
             <Button type="button" variant="danger" id="btn-delete-lang">
               <Icon name="trash" />
               Șterge această versiune
@@ -177,7 +190,9 @@ const templateUrl = url('/model-articol.docx');
           <h1 id="preview-title">Fără titlu</h1>
           <div class="pmeta" id="preview-meta"></div>
           <div class="body" id="preview-body">
-            <p style="color:var(--faint)">Previzualizarea apare după încărcarea unui document sau editarea conținutului.</p>
+            <p style="color:var(--faint)">
+              Previzualizarea apare după încărcarea unui document sau editarea conținutului.
+            </p>
           </div>
         </div>
       </div>

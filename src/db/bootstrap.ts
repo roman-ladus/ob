@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { getDb } from './client';
 import { runMigrations } from './migrate';
 import { seedFromMarkdownIfEmpty } from './seed';
@@ -9,10 +9,6 @@ import { loadEnv } from '../lib/env';
 let ready = false;
 let bootError: string | null = null;
 
-export function getBootstrapError() {
-  return bootError;
-}
-
 export async function ensureBootstrap() {
   if (ready) return;
   if (bootError) throw new Error(bootError);
@@ -20,9 +16,7 @@ export async function ensureBootstrap() {
   runMigrations();
   const db = getDb();
 
-  const [{ count }] = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(users);
+  const [{ count }] = await db.select({ count: sql<number>`count(*)` }).from(users);
 
   if (Number(count) === 0) {
     const { ADMIN_USERNAME: username, ADMIN_PASSWORD: password } = loadEnv();
@@ -49,14 +43,4 @@ export async function ensureBootstrap() {
 
   await seedFromMarkdownIfEmpty();
   ready = true;
-}
-
-export async function countActiveAdmins(excludeUserId?: number) {
-  const db = getDb();
-  const rows = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(users)
-    .where(eq(users.role, 'admin'));
-  void excludeUserId;
-  return Number(rows[0]?.count ?? 0);
 }

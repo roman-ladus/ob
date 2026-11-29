@@ -75,7 +75,10 @@ const statLine =
 
     {
       posts.length === 0 ? (
-        <div class="empty">Nu există articole care să corespundă filtrelor. Încercați altă căutare sau creați un articol nou.</div>
+        <div class="empty">
+          Nu există articole care să corespundă filtrelor. Încercați altă căutare sau creați un
+          articol nou.
+        </div>
       ) : (
         <div class="surface list">
           <table>
@@ -156,11 +159,15 @@ const statLine =
             {posts.map((p) => (
               <article class="card" data-id={p.id} data-status={p.status}>
                 <h3>{p.titleRo || `Articol #${p.id}`}</h3>
-                <div class="meta">{p.categoryLabel} · {formatDateRo(p.updatedAt)}</div>
+                <div class="meta">
+                  {p.categoryLabel} · {formatDateRo(p.updatedAt)}
+                </div>
                 <div class="row">
                   <div class="langs">
                     {LANGS.map((l) => (
-                      <span class:list={['lang', p.langs.includes(l) && 'has']}>{l.toUpperCase()}</span>
+                      <span class:list={['lang', p.langs.includes(l) && 'has']}>
+                        {l.toUpperCase()}
+                      </span>
                     ))}
                   </div>
                   <Pill status={p.status === 'published' ? 'published' : 'draft'} />

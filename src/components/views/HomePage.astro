@@ -46,7 +46,9 @@ const jsonLd = {
         <p>{s.home.intro}</p>
         <div class="acts">
           <a class="btn btn-ink" href={localeUrl(locale, '/contact/')}>{s.headerCta}</a>
-          <a class="btn btn-ghost" href={localeUrl(locale, '/domenii/')}>{s.home.heroSecondary ?? s.nav.areas}</a>
+          <a class="btn btn-ghost" href={localeUrl(locale, '/domenii/')}
+            >{s.home.heroSecondary ?? s.nav.areas}</a
+          >
         </div>
       </div>
       <div class="facts">

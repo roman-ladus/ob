@@ -1,8 +1,8 @@
 ---
-title: "Pensia de întreținere pentru copii: cum se calculează"
+title: 'Pensia de întreținere pentru copii: cum se calculează'
 category: Familie
 date: 2026-10-08
-excerpt: "Legea stabilește cote din venitul părintelui, dar instanța poate fixa și o sumă concretă. Ce trebuie să știți înainte de a depune cererea."
+excerpt: 'Legea stabilește cote din venitul părintelui, dar instanța poate fixa și o sumă concretă. Ce trebuie să știți înainte de a depune cererea.'
 draft: false
 ---
 
@@ -10,11 +10,11 @@ Ambii părinți sunt obligați să-și întrețină copiii minori, indiferent da
 
 ## Cotele prevăzute de lege
 
-| Numărul copiilor | Cota din câștig și alte venituri |
-| --- | --- |
-| Un copil | 1/4 |
-| Doi copii | 1/3 |
-| Trei sau mai mulți copii | 1/2 |
+| Numărul copiilor         | Cota din câștig și alte venituri |
+| ------------------------ | -------------------------------- |
+| Un copil                 | 1/4                              |
+| Doi copii                | 1/3                              |
+| Trei sau mai mulți copii | 1/2                              |
 
 Instanța poate micșora sau mări aceste cote, ținând cont de situația materială și familială a părților și de alte circumstanțe importante.
 

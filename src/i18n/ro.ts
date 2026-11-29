@@ -80,8 +80,7 @@ const areasSummaries = {
     {
       id: 'civil',
       title: 'Drept civil și contracte',
-      summary:
-        'Redactarea și verificarea contractelor, recuperarea datoriilor, despăgubiri.',
+      summary: 'Redactarea și verificarea contractelor, recuperarea datoriilor, despăgubiri.',
       items: [
         'Redactarea și analiza contractelor',
         'Recuperarea creanțelor',
@@ -108,8 +107,7 @@ const areasSummaries = {
     {
       id: 'munca',
       title: 'Dreptul muncii',
-      summary:
-        'Contestarea concedierii, salarii neachitate, contracte individuale de muncă.',
+      summary: 'Contestarea concedierii, salarii neachitate, contracte individuale de muncă.',
       items: [
         'Contestarea concedierii',
         'Recuperarea salariilor restante',
@@ -122,8 +120,7 @@ const areasSummaries = {
     {
       id: 'afaceri',
       title: 'Consultanță pentru afaceri',
-      summary:
-        'Înființarea societăților, contracte comerciale, asistență juridică permanentă.',
+      summary: 'Înființarea societăților, contracte comerciale, asistență juridică permanentă.',
       items: [
         'Înființarea și modificarea SRL-urilor',
         'Contracte comerciale',
@@ -220,21 +217,16 @@ export const roStrings: UiStrings = {
     facts: [
       ['Consultații în română și rusă', 'La birou, telefonic sau online'],
       ['Răspuns în 24 de ore', 'În zilele lucrătoare, la orice solicitare'],
-      [
-        'Confidențialitate deplină',
-        'Secretul profesional protejează tot ce îmi spuneți',
-      ],
+      ['Confidențialitate deplină', 'Secretul profesional protejează tot ce îmi spuneți'],
     ],
     steps: [...homeSteps],
   },
   blog: {
     title: 'Blog',
-    lead:
-      'Articole scurte despre drepturile și obligațiile dumneavoastră, explicate clar. Informațiile au caracter general și nu înlocuiesc o consultație.',
+    lead: 'Articole scurte despre drepturile și obligațiile dumneavoastră, explicate clar. Informațiile au caracter general și nu înlocuiesc o consultație.',
     filterAll: 'Toate',
     searchPlaceholder: 'Caută în articole',
-    empty:
-      'Niciun articol nu corespunde căutării. Încercați alt cuvânt sau alegeți „Toate”.',
+    empty: 'Niciun articol nu corespunde căutării. Încercați alt cuvânt sau alegeți „Toate”.',
     readMore: 'Citește articolul',
     minRead: 'min de citit',
   },
@@ -249,8 +241,7 @@ export const roStrings: UiStrings = {
   },
   contact: {
     title: 'Contact',
-    lead:
-      'Descrieți pe scurt situația, iar eu revin cu un răspuns în cel mult o zi lucrătoare pentru a stabili o consultație.',
+    lead: 'Descrieți pe scurt situația, iar eu revin cu un răspuns în cel mult o zi lucrătoare pentru a stabili o consultație.',
     name: 'Nume și prenume',
     phone: 'Telefon',
     email: 'E-mail',
@@ -266,14 +257,12 @@ export const roStrings: UiStrings = {
       'Solicitarea a fost înregistrată. Vă răspund la adresa indicată în cel mult o zi lucrătoare.',
     failTitle: 'Nu am putut trimite mesajul',
     failBody: 'Încercați din nou sau sunați la telefonul cabinetului.',
-    demoNote:
-      'Demonstrație: formularul va fi conectat la e-mailul cabinetului la lansare.',
+    demoNote: 'Demonstrație: formularul va fi conectat la e-mailul cabinetului la lansare.',
     office: 'Birou',
     hours: 'Program',
     errors: {
       'c-name': 'Introduceți numele.',
-      'c-email':
-        'Introduceți o adresă de e-mail validă, de exemplu nume@exemplu.md.',
+      'c-email': 'Introduceți o adresă de e-mail validă, de exemplu nume@exemplu.md.',
       'c-msg': 'Scrieți câteva cuvinte despre situație.',
       'c-ok': 'Este nevoie de acordul dumneavoastră pentru a vă putea contacta.',
     },

@@ -32,16 +32,12 @@ export function sanitizeArticleHtml(html: string, siteHost?: string): string {
     transformTags: {
       a: (tagName, attribs) => {
         const href = attribs.href ?? '';
-        const external =
-          /^https?:\/\//i.test(href) &&
-          (!siteHost || !href.includes(siteHost));
+        const external = /^https?:\/\//i.test(href) && (!siteHost || !href.includes(siteHost));
         return {
           tagName,
           attribs: {
             ...attribs,
-            ...(external
-              ? { target: '_blank', rel: 'noopener noreferrer' }
-              : {}),
+            ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
           },
         };
       },

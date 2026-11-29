@@ -33,11 +33,9 @@ function main() {
   const uploads = path.join(DATA, 'uploads');
   const args = ['-czf', archive, '-C', DATA, path.basename(dbCopy)];
   if (fs.existsSync(uploads)) {
-    execFileSync(
-      'tar',
-      ['-czf', archive, '-C', DATA, 'uploads', path.basename(dbCopy)],
-      { stdio: 'inherit' },
-    );
+    execFileSync('tar', ['-czf', archive, '-C', DATA, 'uploads', path.basename(dbCopy)], {
+      stdio: 'inherit',
+    });
   } else {
     execFileSync('tar', args, { stdio: 'inherit' });
   }

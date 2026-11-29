@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
-import { eq } from 'drizzle-orm';
 import { getDb } from './client';
 import { posts, translations } from './schema';
 import { categoryIdFromLegacy } from '../data/categories-db';

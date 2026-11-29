@@ -1,8 +1,8 @@
 ---
-title: "Divorțul: la oficiul de stare civilă sau în instanță?"
+title: 'Divorțul: la oficiul de stare civilă sau în instanță?'
 category: Familie
 date: 2026-10-29
-excerpt: "Calea pe care o urmați depinde de trei întrebări: sunteți de acord amândoi, aveți copii minori și există neînțelegeri privind bunurile?"
+excerpt: 'Calea pe care o urmați depinde de trei întrebări: sunteți de acord amândoi, aveți copii minori și există neînțelegeri privind bunurile?'
 draft: false
 ---
 

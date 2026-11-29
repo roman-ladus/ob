@@ -26,7 +26,10 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 17px/1.7 'Jost', system-ui, sans-serif;
+  font:
+    400 17px/1.7 'Jost',
+    system-ui,
+    sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -101,11 +104,15 @@ b {
   justify-content: center;
   min-height: 50px;
   padding: 0 28px;
-  font: 500 15.5px 'Jost', sans-serif;
+  font:
+    500 15.5px 'Jost',
+    sans-serif;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid var(--ink);
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
   letter-spacing: 0.01em;
 }
 
@@ -170,7 +177,9 @@ b {
   height: 44px;
   background: var(--ink);
   color: #fff;
-  font: 500 14px/1 'Jost', sans-serif;
+  font:
+    500 14px/1 'Jost',
+    sans-serif;
   letter-spacing: 0.08em;
   flex: none;
 }
@@ -241,7 +250,9 @@ nav.main a[aria-current='page'] {
   background: none;
   border: 0;
   color: var(--soft);
-  font: 400 14px 'Jost', sans-serif;
+  font:
+    400 14px 'Jost',
+    sans-serif;
   padding: 6px 8px;
   cursor: pointer;
   min-height: 36px;
@@ -259,7 +270,9 @@ nav.main a[aria-current='page'] {
   background: none;
   border: 0;
   color: var(--soft);
-  font: 400 14px 'Jost', sans-serif;
+  font:
+    400 14px 'Jost',
+    sans-serif;
   padding: 6px 8px;
   cursor: pointer;
   min-height: 36px;
@@ -657,7 +670,9 @@ nav.main a[aria-current='page'] {
   color: var(--soft);
   padding: 0 18px;
   min-height: 42px;
-  font: 400 14.5px 'Jost', sans-serif;
+  font:
+    400 14.5px 'Jost',
+    sans-serif;
   cursor: pointer;
 }
 
@@ -681,7 +696,9 @@ nav.main a[aria-current='page'] {
   border-bottom: 1px solid var(--soft);
   background: transparent;
   color: var(--text);
-  font: 16px 'Jost', sans-serif;
+  font:
+    16px 'Jost',
+    sans-serif;
 }
 
 .search:focus {
@@ -934,7 +951,9 @@ label {
 input,
 select,
 textarea {
-  font: 16px 'Jost', sans-serif;
+  font:
+    16px 'Jost',
+    sans-serif;
   color: var(--text);
   background: transparent;
   border: 0;
@@ -1159,7 +1178,9 @@ footer .fb {
 
 footer h4 {
   color: var(--ink);
-  font: 500 15px 'Jost', sans-serif;
+  font:
+    500 15px 'Jost',
+    sans-serif;
   margin: 0 0 12px;
 }
 

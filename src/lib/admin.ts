@@ -13,7 +13,7 @@ export function jsonError(message: string, status: number): Response {
   return json({ error: message }, status);
 }
 
-export type AuthResult = User | Response;
+type AuthResult = User | Response;
 
 export function requireUser(context: APIContext): AuthResult {
   const user = context.locals.user;

@@ -26,22 +26,22 @@ const routes: Record<NavKey, string> = {
   contact: '/contact/',
 };
 
-const links: { key: NavKey; label: string; href: string }[] = (
-  Object.keys(routes) as NavKey[]
-).map((key) => ({
-  key,
-  label:
-    key === 'acasa'
-      ? s.nav.home
-      : key === 'despre'
-        ? s.nav.about
-        : key === 'domenii'
-          ? s.nav.areas
-          : key === 'blog'
-            ? s.nav.blog
-            : s.nav.contact,
-  href: localeUrl(locale, routes[key]),
-}));
+const links: { key: NavKey; label: string; href: string }[] = (Object.keys(routes) as NavKey[]).map(
+  (key) => ({
+    key,
+    label:
+      key === 'acasa'
+        ? s.nav.home
+        : key === 'despre'
+          ? s.nav.about
+          : key === 'domenii'
+            ? s.nav.areas
+            : key === 'blog'
+              ? s.nav.blog
+              : s.nav.contact,
+    href: localeUrl(locale, routes[key]),
+  }),
+);
 
 const langCodes: Record<Locale, string> = { ro: 'RO', ru: 'RU', en: 'EN' };
 ---
@@ -52,10 +52,7 @@ const langCodes: Record<Locale, string> = { ro: 'RO', ru: 'RU', en: 'EN' };
     <nav class="main" id="nav" aria-label="Navigare principală">
       {
         links.map((l) => (
-          <a
-            href={l.href}
-            aria-current={current === l.key ? 'page' : undefined}
-          >
+          <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>
             {l.label}
           </a>
         ))
@@ -103,7 +100,7 @@ const langCodes: Record<Locale, string> = { ro: 'RO', ru: 'RU', en: 'EN' };
   const nav = document.getElementById('nav');
   const menuBtn = document.getElementById('menuBtn');
 
-  function setMenuOpen(open) {
+  function setMenuOpen(open: boolean) {
     nav?.classList.toggle('open', open);
     header?.classList.toggle('menu-open', open);
     menuBtn?.setAttribute('aria-expanded', String(open));

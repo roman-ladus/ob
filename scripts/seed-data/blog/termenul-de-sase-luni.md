@@ -1,8 +1,8 @@
 ---
-title: "Moștenirea: de ce contează termenul de șase luni"
+title: 'Moștenirea: de ce contează termenul de șase luni'
 category: Succesiuni
 date: 2026-11-16
-excerpt: "Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat."
+excerpt: 'Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat.'
 draft: false
 ---
 

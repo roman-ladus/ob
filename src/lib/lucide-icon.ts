@@ -55,10 +55,7 @@ export const ADMIN_ICONS = {
 export type AdminIconName = keyof typeof ADMIN_ICONS;
 
 /** Normalize lucide-static SVG strings for admin UI (18px, stroke 1.75, class ico). */
-export function adaptLucideIcon(
-  svg: string,
-  opts?: { size?: number; className?: string },
-): string {
+function adaptLucideIcon(svg: string, opts?: { size?: number; className?: string }): string {
   const size = opts?.size ?? 18;
   const className = opts?.className ?? 'ico';
   return svg
@@ -67,7 +64,10 @@ export function adaptLucideIcon(
     .replace(/stroke-width="[^"]*"/g, 'stroke-width="1.75"');
 }
 
-export function adminIconSvg(name: AdminIconName, opts?: { size?: number; className?: string }): string {
+export function adminIconSvg(
+  name: AdminIconName,
+  opts?: { size?: number; className?: string },
+): string {
   const raw = ADMIN_ICONS[name];
   if (!raw) throw new Error(`Unknown admin icon: ${name}`);
   return adaptLucideIcon(raw, opts);

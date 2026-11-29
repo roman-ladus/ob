@@ -24,12 +24,16 @@ const roleLabel = user.role === 'admin' ? 'Administrator' : 'Editor';
     <Panel>
       <form id="pass-form">
         <h2>Schimbă parola</h2>
-        {!user.mustChangePassword && (
-          <div class="f">
-            <label class="l" for="cur">Parola actuală</label>
-            <Input id="cur" type="password" autocomplete="current-password" required />
-          </div>
-        )}
+        {
+          !user.mustChangePassword && (
+            <div class="f">
+              <label class="l" for="cur">
+                Parola actuală
+              </label>
+              <Input id="cur" type="password" autocomplete="current-password" required />
+            </div>
+          )
+        }
         <div class="f">
           <label class="l" for="newp">Parola nouă</label>
           <Input id="newp" type="password" autocomplete="new-password" required minlength={10} />
@@ -58,7 +62,14 @@ const roleLabel = user.role === 'admin' ? 'Administrator' : 'Editor';
     }
   </style>
 
-  <script define:vars={{ apiChange: url('/api/auth/change-password'), apiLogout: url('/api/auth/logout'), loginUrl: url('/admin/login/'), articlesUrl: url('/admin/articles/') }}>
+  <script
+    define:vars={{
+      apiChange: url('/api/auth/change-password'),
+      apiLogout: url('/api/auth/logout'),
+      loginUrl: url('/admin/login/'),
+      articlesUrl: url('/admin/articles/'),
+    }}
+  >
     document.getElementById('pass-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = document.getElementById('acc-err');
