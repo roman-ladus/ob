@@ -18,8 +18,8 @@ pnpm-debug.log*
 .env.production
 .env.local
 
-# runtime data (SQLite, uploads, backups)
-data/
+# runtime data (SQLite, uploads, backups) at repo root only
+/data/
 
 # macOS-specific files
 .DS_Store
