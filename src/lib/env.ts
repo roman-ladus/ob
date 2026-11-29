@@ -11,6 +11,7 @@ const schema = z.object({
   SMTP_PORT: z.coerce.number().optional(),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
+  SMTP_FROM: z.string().optional(),
   CONTACT_TO: z.string().email().optional(),
 });
 
@@ -35,6 +36,7 @@ export function loadEnv(): AppEnv {
     SMTP_PORT: envVar('SMTP_PORT'),
     SMTP_USER: envVar('SMTP_USER'),
     SMTP_PASS: envVar('SMTP_PASS'),
+    SMTP_FROM: envVar('SMTP_FROM'),
     CONTACT_TO: envVar('CONTACT_TO'),
   });
 }

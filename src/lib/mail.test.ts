@@ -7,16 +7,19 @@ vi.mock('nodemailer', () => ({
   default: { createTransport },
 }));
 
+const env = {
+  SMTP_HOST: 'smtp.test',
+  SMTP_PORT: 587,
+  SMTP_USER: 'notify@test',
+  SMTP_PASS: 'secret',
+  SMTP_FROM: 'Otilia Botnaru — site <site@botnaru.md>',
+  CONTACT_TO: 'office@test',
+  SITE_URL: 'http://localhost:4321',
+  DOMAIN: 'localhost',
+};
+
 vi.mock('./env', () => ({
-  loadEnv: () => ({
-    SMTP_HOST: 'smtp.test',
-    SMTP_PORT: 587,
-    SMTP_USER: 'notify@test',
-    SMTP_PASS: 'secret',
-    CONTACT_TO: 'office@test',
-    SITE_URL: 'http://localhost:4321',
-    DOMAIN: 'localhost',
-  }),
+  loadEnv: () => env,
 }));
 
 describe('sendContactNotification', () => {
@@ -40,6 +43,7 @@ describe('sendContactNotification', () => {
     expect(createTransport).toHaveBeenCalledOnce();
     expect(sendMail).toHaveBeenCalledWith(
       expect.objectContaining({
+        from: 'Otilia Botnaru — site <site@botnaru.md>',
         to: 'office@test',
         replyTo: 'ana@example.com',
         subject: expect.stringContaining('Ana Pop'),
@@ -47,5 +51,29 @@ describe('sendContactNotification', () => {
         html: expect.stringContaining('Ana Pop'),
       }),
     );
+  });
+
+  it('strips CR/LF from name in subject', async () => {
+    const { sendContactNotification } = await import('./mail');
+    await sendContactNotification({
+      name: 'Bad\r\nSubject',
+      email: 'x@test.com',
+      phone: null,
+      area: null,
+      body: 'Hi',
+      lang: 'ro',
+    });
+    expect(sendMail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: '[Site] Contact: Bad Subject',
+      }),
+    );
+  });
+});
+
+describe('sanitizeMailName', () => {
+  it('removes line breaks', async () => {
+    const { sanitizeMailName } = await import('./mail');
+    expect(sanitizeMailName('a\r\nb')).toBe('a b');
   });
 });

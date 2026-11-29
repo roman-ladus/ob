@@ -24,7 +24,7 @@ const {
 const canonical = canonicalUrl(path);
 const documentTitle = site.name;
 const socialTitle = title;
-const ogImage = new URL(url('/favicon.svg'), Astro.site ?? canonical).href;
+const ogImage = new URL(url('/og-image.png'), Astro.site ?? canonical).href;
 const ogLocale = locale === 'ro' ? 'ro_MD' : locale === 'ru' ? 'ru_RU' : 'en_GB';
 ---
 
@@ -33,6 +33,9 @@ const ogLocale = locale === 'ro' ? 'ro_MD' : locale === 'ru' ? 'ru_RU' : 'en_GB'
 <title>{documentTitle}</title>
 <meta name="description" content={description} />
 <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
+<link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+<link rel="manifest" href={url('/site.webmanifest')} />
 <link rel="canonical" href={canonical} />
 {hreflang.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
 {noindex && <meta name="robots" content="noindex" />}
@@ -42,9 +45,10 @@ const ogLocale = locale === 'ro' ? 'ro_MD' : locale === 'ru' ? 'ru_RU' : 'en_GB'
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={ogLocale} />
 <meta property="og:image" content={ogImage} />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={socialTitle} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link

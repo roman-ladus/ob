@@ -12,6 +12,7 @@ interface Props {
   autocomplete?: string;
   autocapitalize?: string;
   spellcheck?: boolean | 'true' | 'false';
+  'aria-label'?: string;
 }
 
 const props = Astro.props;
@@ -38,4 +39,5 @@ const spell =
   autocapitalize={props.autocapitalize as
     'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters' | undefined}
   spellcheck={spell}
+  aria-label={props['aria-label']}
 />

@@ -39,6 +39,11 @@ export function resetMailTransport(): void {
   transport = undefined;
 }
 
+/** Strip line breaks from visitor name (header injection / malformed subjects). */
+export function sanitizeMailName(name: string): string {
+  return name.replace(/[\r\n]+/g, ' ').trim();
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -69,11 +74,13 @@ export async function sendContactNotification(payload: ContactMailPayload): Prom
   const html = `<!doctype html><meta charset="utf-8"><pre style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5">${escapeHtml(text)}</pre>`;
 
   try {
+    const from = env.SMTP_FROM ?? env.CONTACT_TO ?? env.SMTP_USER;
+    const safeName = sanitizeMailName(payload.name);
     await transporter.sendMail({
-      from: env.SMTP_USER ?? env.CONTACT_TO,
+      from,
       to: env.CONTACT_TO,
       replyTo: payload.email,
-      subject: `[Site] Contact: ${payload.name}`,
+      subject: `[Site] Contact: ${safeName}`,
       text,
       html,
     });

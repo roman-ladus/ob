@@ -41,15 +41,16 @@ Open `http://localhost:4321`. On first run, migrations apply and `ADMIN_USERNAME
 
 ## Environment variables
 
-| Variable                                           | Required   | Description                                 |
-| -------------------------------------------------- | ---------- | ------------------------------------------- |
-| `SITE_URL`                                         | yes        | Public origin, e.g. `http://localhost:4321` |
-| `DOMAIN`                                           | prod       | Hostname for Caddy                          |
-| `SESSION_SECRET`                                   | yes        | ≥16 chars; session signing                  |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD`                | first boot | Seed admin when DB has no users             |
-| `OB_DATA_DIR`                                      | optional   | Default `./data`                            |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | optional   | Outbound mail                               |
-| `CONTACT_TO`                                       | with SMTP  | Inbox for contact notifications             |
+| Variable                                           | Required   | Description                                                                              |
+| -------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------- |
+| `SITE_URL`                                         | yes        | Public origin, e.g. `http://localhost:4321`                                              |
+| `DOMAIN`                                           | prod       | Hostname for Caddy                                                                       |
+| `SESSION_SECRET`                                   | yes        | ≥16 chars; session signing                                                               |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD`                | first boot | Seed admin when DB has no users                                                          |
+| `OB_DATA_DIR`                                      | optional   | Default `./data`                                                                         |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | optional   | Outbound mail                                                                            |
+| `SMTP_FROM`                                        | optional   | `From` header (e.g. `Otilia Botnaru — site <site@botnaru.md>`); defaults to `CONTACT_TO` |
+| `CONTACT_TO`                                       | with SMTP  | Inbox for contact notifications                                                          |
 
 See `.env.example` for placeholders.
 

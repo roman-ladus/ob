@@ -8,4 +8,5 @@
     "src/scripts/**/*.ts",
   ],
   "project": ["src/**/*.{ts,astro}", "scripts/**/*", "e2e/**/*"],
+  "ignoreDependencies": ["@fontsource/jost"],
 }
