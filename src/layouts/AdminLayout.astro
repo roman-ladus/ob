@@ -31,12 +31,12 @@ const initials = user?.username
   : 'OB';
 
 const nav = [
-  { href: url('/admin/articles/'), label: 'Articole', key: 'articles' as const, icon: 'file' as const },
-  { href: url('/admin/messages/'), label: 'Mesaje', key: 'messages' as const, icon: 'mail' as const },
+  { href: url('/admin/articles/'), label: 'Articole', key: 'articles' as const },
+  { href: url('/admin/messages/'), label: 'Mesaje', key: 'messages' as const },
   ...(isAdmin
-    ? [{ href: url('/admin/users/'), label: 'Utilizatori', key: 'users' as const, icon: 'users' as const }]
-  : []),
-  { href: url('/admin/account/'), label: 'Contul meu', key: 'account' as const, icon: 'user' as const },
+    ? [{ href: url('/admin/users/'), label: 'Utilizatori', key: 'users' as const }]
+    : []),
+  { href: url('/admin/account/'), label: 'Contul meu', key: 'account' as const },
 ];
 ---
 
@@ -62,7 +62,6 @@ const nav = [
           {
             nav.map((item) => (
               <a href={item.href} class:list={[current === item.key && 'on']}>
-                <Icon name={item.icon} />
                 {item.label}
                 {item.key === 'messages' && unread > 0 && <span class="count">{unread}</span>}
               </a>
@@ -76,8 +75,8 @@ const nav = [
               {user.username}
             </span>
           )}
-          <button type="button" class="iconbtn" id="adm-logout" title="Deconectare" aria-label="Deconectare">
-            <Icon name="logout" />
+          <button type="button" class="nav-out" id="adm-logout">
+            Deconectare
           </button>
         </div>
         <button
@@ -96,7 +95,6 @@ const nav = [
       {
         nav.map((item) => (
           <a href={item.href} class:list={[current === item.key && 'on']}>
-            <Icon name={item.icon} />
             {item.label}
             {item.key === 'messages' && unread > 0 && <span class="count">{unread}</span>}
           </a>
@@ -108,10 +106,7 @@ const nav = [
           Conectat ca {user.username}
         </div>
       )}
-      <button type="button" id="adm-logout-mobile">
-        <Icon name="logout" />
-        Deconectare
-      </button>
+      <button type="button" id="adm-logout-mobile">Deconectare</button>
     </nav>
 
     <main>

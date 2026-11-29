@@ -28,8 +28,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav a{display:flex;align-items:center;gap:8px;padding:0 12px;height:100%;font-size:15px;font-weight:500;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
 .nav a:hover{color:var(--text)}
 .nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-out{display:inline-flex;align-items:center;padding:0 12px;font-size:15px;font-weight:500;color:var(--soft);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.nav-out:hover{color:var(--text)}
 .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;background:var(--ink);color:#fff;font-size:12px;font-weight:600}
-.me{margin-left:auto;display:flex;align-items:center;gap:6px}
+.me{margin-left:auto;display:flex;align-items:center;gap:6px;height:100%}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);padding-right:6px}
 .avatar{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--tint);color:var(--ink);font-weight:600;font-size:13px;text-transform:uppercase}
 .iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;background:transparent;border:1px solid transparent;color:var(--soft);cursor:pointer}
