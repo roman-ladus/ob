@@ -5,6 +5,7 @@ import { messages } from '../../db/schema';
 import { clientIp, guardOrigin, json, jsonError } from '../../lib/admin';
 import { checkContactRateLimit, recordContactAttempt } from '../../lib/contact-rate';
 import { loadEnv } from '../../lib/env';
+import { sendContactNotification } from '../../lib/mail';
 
 const bodySchema = z.object({
   name: z.string().min(1).max(120),
@@ -56,6 +57,15 @@ export const POST: APIRoute = async (context) => {
     readAt: null,
   });
   await recordContactAttempt(ip);
+
+  void sendContactNotification({
+    name: name.trim(),
+    email: email.trim(),
+    phone: phone.trim() || null,
+    area: area.trim() || null,
+    body: message.trim(),
+    lang,
+  });
 
   return json({ ok: true, name: name.trim().split(/\s+/)[0] ?? name });
 };
