@@ -1,0 +1,50 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      production-dependencies:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - 'eslint*'
+          - 'prettier*'
+          - '@eslint/*'
+          - 'typescript-eslint'
+          - 'eslint-plugin-*'
+          - 'prettier-plugin-*'
+          - 'knip'
+          - '@vitest/*'
+          - 'vitest'
+          - '@playwright/*'
+          - 'playwright'
+          - '@astrojs/check'
+          - '@types/*'
+          - 'drizzle-kit'
+          - 'tsx'
+          - 'typescript'
+      dev-tooling:
+        patterns:
+          - 'eslint*'
+          - 'prettier*'
+          - '@eslint/*'
+          - 'typescript-eslint'
+          - 'eslint-plugin-*'
+          - 'prettier-plugin-*'
+          - 'knip'
+          - '@vitest/*'
+          - 'vitest'
+          - '@playwright/*'
+          - 'playwright'
+          - '@astrojs/check'
+          - '@types/*'
+          - 'drizzle-kit'
+          - 'tsx'
+          - 'typescript'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

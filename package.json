@@ -1,20 +1,28 @@
 {
   "name": "otilia-botnaru",
+  "description": "Multilingual attorney site (RO/RU/EN) with Astro SSR, admin CMS, and SQLite.",
+  "private": true,
   "type": "module",
   "version": "1.0.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
     "astro": "astro",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:inline-scripts": "node scripts/check-astro-inline-scripts.mjs",
     "check:api-guard": "node scripts/check-api-guard-origin.mjs",
+    "knip": "knip",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build && npm run check:inline-scripts && npm run check:api-guard && npm run knip",
     "fixtures:docx": "tsx scripts/generate-fixtures.ts",
     "test:e2e": "playwright test",
     "template:docx": "tsx scripts/generate-template.ts",
@@ -26,12 +34,9 @@
     "@node-rs/argon2": "^2.2.2",
     "astro": "^5.18.2",
     "better-sqlite3": "^13.2.0",
-    "docx": "^9.16.2",
     "drizzle-orm": "^0.45.4",
-    "gray-matter": "^4.0.3",
     "lucide-static": "^1.84.0",
     "mammoth": "^1.13.0",
-    "marked": "^18.3.0",
     "nodemailer": "^10.6.1",
     "sanitize-html": "^2.18.2",
     "sharp": "^0.35.6",
@@ -39,14 +44,30 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^9.39.0",
     "@playwright/test": "^1.65.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/nodemailer": "^8.0.2",
     "@types/sanitize-html": "^2.16.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "docx": "^9.16.2",
     "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.0",
+    "eslint-plugin-astro": "^1.4.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "globals": "^16.5.0",
+    "knip": "^5.70.0",
+    "marked": "^18.3.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^0.14.1",
     "tsx": "^4.23.15",
-    "typescript": "^5.6.3",
-    "vite": "^8.4.0",
+    "typescript": "5.6.3",
+    "typescript-eslint": "^8.46.1",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "zod-to-ts": {
+      "zod": "$zod"
+    }
   }
 }

@@ -1,0 +1,9 @@
+dist/
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+e2e/artifacts/
+data/
+coverage/
+.astro/
