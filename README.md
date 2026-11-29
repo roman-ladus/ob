@@ -1,111 +1,90 @@
-# Otilia Botnaru — law office website (phase 2)
+# Otilia Botnaru
 
-Full-stack **Astro 5** application (`output: 'server'`, `@astrojs/node` standalone) for **Otilia Botnaru**, lawyer in Chișinău. Public site in **RO / RU / EN**, SQLite blog, Word (.docx) back office, contact messages.
+Multilingual law-office website (Romanian, Russian, English) with a Word-based CMS. **Astro 5** SSR, **SQLite**, admin back office, contact form, Docker deployment.
 
-The earlier **static** demo may still be visible on [GitHub Pages](https://roman-ladus.github.io/ob/) until you deploy this version to your own server.
+## Tech stack
 
-## Requirements
+- Astro 5 + `@astrojs/node` (standalone)
+- SQLite + Drizzle ORM, Argon2 sessions
+- Mammoth (docx → HTML), Sharp (images)
+- Vitest, Playwright, ESLint, Prettier, Knip
 
-- **Node.js 20+** (Docker image uses **22 LTS**)
-- **npm**
+## Project structure
+
+```
+src/
+  components/     # Astro UI (public + admin/)
+  config/         # App-wide constants
+  data/           # Site metadata, category DB ids
+  db/             # Schema, migrations, seed
+  i18n/           # ro / ru / en strings
+  layouts/        # BaseLayout, AdminLayout
+  lib/            # Server helpers (auth, posts, mail, docx, …)
+  pages/          # Routes + api/
+  scripts/        # Client admin editor
+  styles/         # global.css (public), admin.css (back office)
+docs/design/      # Approved HTML prototypes (not served)
+scripts/          # CLI: backup, fixtures, template docx, guards
+e2e/              # Playwright tests
+```
 
 ## Local development
 
 ```bash
 cp .env.example .env
-# Edit .env: SESSION_SECRET, ADMIN_USERNAME, ADMIN_PASSWORD, SITE_URL
-
-npm install --legacy-peer-deps
+npm ci
 npm run template:docx   # optional: public/model-articol.docx
 npm run dev
 ```
 
-Open `http://localhost:4321`.
+Open `http://localhost:4321`. On first run, migrations apply and `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `.env` create the initial admin (must change password on first login). Legacy demo articles import once from `scripts/seed-data/blog/*.md` if the DB is empty.
 
-On first start, migrations run automatically. If no users exist, the app creates **ADMIN_USERNAME** / **ADMIN_PASSWORD** from `.env` with **must change password** on first login.
+## Environment variables
 
-Five legacy Romanian articles are imported once from `scripts/seed-data/blog/*.md`.
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `SITE_URL` | yes | Public origin, e.g. `http://localhost:4321` |
+| `DOMAIN` | prod | Hostname for Caddy |
+| `SESSION_SECRET` | yes | ≥16 chars; session signing |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | first boot | Seed admin when DB has no users |
+| `OB_DATA_DIR` | optional | Default `./data` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | optional | Outbound mail |
+| `CONTACT_TO` | with SMTP | Inbox for contact notifications |
 
-## Scripts
+See `.env.example` for placeholders.
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
-| `npm test` | Vitest unit tests |
-| `npm run typecheck` | `astro check` |
-| `npm run template:docx` | Generate Word article template |
-| `npm run backup` | SQLite + uploads backup to `data/backups/` |
-| `npm run reset-password -- <user> <new-pass>` | Emergency password reset (CLI) |
+## Common tasks
 
-## Data directory
+| Task | Command |
+|------|---------|
+| Dev server | `npm run dev` |
+| Create admin (if missing) | Set `ADMIN_*` in `.env`, delete `data/site.db`, restart |
+| Reset password | `npm run reset-password -- <user> <new-password>` |
+| Backup DB + uploads | `npm run backup` |
+| Word article template | `npm run template:docx` → `public/model-articol.docx` |
 
-All persistent data lives in **`data/`** (gitignored):
-
-- `site.db` — SQLite (users, sessions, posts, translations, messages)
-- `uploads/` — images from Word conversion
-- `backups/` — rolling backups (14 kept)
-
-**Back up `data/` regularly** (see `npm run backup`).
-
-## Back office
-
-- URL: `/admin/`
-- Romanian UI, same design system as the public site
-- Upload **.docx** only (max 15 MB); template: `/model-articol.docx`
-- Client guide (Romanian): **`GHID-ADMIN.md`**
-
-## Contact form
-
-`POST /api/contact` — stored in DB; optional e-mail if SMTP vars are set in `.env`.
-
-## Deploy — VPS with Docker Compose + Caddy
-
-1. Point DNS **A** record for your domain to the server.
-2. Clone the repo on the server.
-3. `cp .env.example .env` and set:
-   - `DOMAIN=yourdomain.md`
-   - `SITE_URL=https://yourdomain.md`
-   - `SESSION_SECRET` (long random string)
-   - `ADMIN_USERNAME` / `ADMIN_PASSWORD`
-   - SMTP / `CONTACT_TO` if you want e-mail
-4. `docker compose up -d --build`
-5. Caddy obtains HTTPS automatically (ports 80/443 open).
-6. Schedule daily backup, e.g. cron: `0 3 * * * cd /path/to/app && npm run backup`
-
-## Deploy — Railway or Render
-
-1. Connect the GitHub repo; **build command:** `npm ci --legacy-peer-deps && npm run build`
-2. **Start command:** `node ./dist/server/entry.mjs`
-3. Set the same env vars as `.env.example`.
-4. Attach a **persistent volume** mounted at **`/app/data`** (working directory `/app` in the Dockerfile).
-5. Set `PORT` from the platform if required (Node adapter reads `PORT`).
-
-## CI
-
-`.github/workflows/ci.yml` runs on push/PR to `main`: install, test, build.
-
-The old **GitHub Pages** workflow (`.github/workflows/deploy.yml`) is **manual-only** (`workflow_dispatch`) so the static demo is not overwritten on every push.
-
-## Lost admin password
-
-On the server (with access to `data/site.db`):
+## Testing
 
 ```bash
-npm run reset-password -- admin 'NewSecurePass123'
+npm run check          # lint, format, typecheck, unit, build, guards, knip
+npm run test:e2e       # Playwright (builds prod server on E2E_PORT)
 ```
 
-The user must change the password at next login; all sessions are revoked.
+## Deployment
 
-## Architecture notes
+**Docker Compose + Caddy** (recommended on a VPS): configure `.env`, then `docker compose up -d --build`. Health: `GET /healthz`.
 
-- SQLite + Drizzle ORM; mammoth + sanitize-html + sharp for Word conversion
-- Sessions: HttpOnly cookie, argon2id passwords
-- i18n: `/` = RO, `/ru/`, `/en/`
+**Railway / Render**: build `npm ci && npm run build`, start `npm start`, persistent volume on `data/`.
 
-See **`TODO.md`** for possible future enhancements.
+Romanian admin guide: **`GHID-ADMIN.md`**. Contributor workflow: **`CONTRIBUTING.md`**.
 
-## Phase 1 reference
+## Troubleshooting
 
-Design prototype: `docs-reference/design-reference.html`
+| Issue | What to try |
+|-------|-------------|
+| Admin login loops | Check `SESSION_SECRET`, clock, cookie over HTTPS in prod |
+| Upload fails | File must be `.docx`, under 15 MB; check `data/uploads` permissions |
+| Contact “sent” but no email | Message is always stored; set SMTP + `CONTACT_TO` for notifications |
+| `better-sqlite3` install errors | Use Node 22 LTS; on Windows close processes locking `node_modules` |
+
+Design references: `docs/design/README.md`. Content placeholders: `docs/CONTENT-TODO.md`.

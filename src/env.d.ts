@@ -1,9 +1,8 @@
 /// <reference types="astro/client" />
-import type { User } from './db/schema';
 
 declare namespace App {
   interface Locals {
-    user: User | null;
+    user: import('./db/schema').User | null;
     unreadMessagesCount: number;
   }
 }

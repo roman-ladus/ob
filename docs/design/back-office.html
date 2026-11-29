@@ -1,468 +1,1818 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Otilia Botnaru</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: a calm, quiet workspace for a non-technical lawyer; nothing shouts except the one primary action.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Otilia Botnaru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: a calm, quiet workspace for a non-technical lawyer; nothing shouts except the one primary action.
    IDEA: the same letterhead as the public site, turned into a tool: white sheets, hairline borders, one blue.
    PICTURE: the working list itself — articles as clean rows on desktop, compact cards on phones.
    COLOUR and TYPE: white, #F5F7FB page, blue #1D4384, red #A12B2B only for deleting; Jost 400/500/600, 15–16px UI text.
    LAYOUT: 64px top bar, page header with title left and primary action right, toolbar, then content in one bordered surface. */
-:root{color-scheme:light;
-  --bg:#F5F7FB;--surface:#FFFFFF;--ink:#1D4384;--ink2:#16356B;--text:#1E2431;--soft:#5B6475;--faint:#8A93A3;
-  --rule:#E1E6EE;--rule2:#CBD3DF;--tint:#E8EEF8;--ok:#1F6B45;--okbg:#E5F3EB;--danger:#A12B2B;--dangerbg:#FBECEC;
-  --focus:#2D6BD8;--r:0px}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:500;color:var(--text);line-height:1.2}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.view{display:none}.view.on{display:block}
+      :root {
+        color-scheme: light;
+        --bg: #f5f7fb;
+        --surface: #ffffff;
+        --ink: #1d4384;
+        --ink2: #16356b;
+        --text: #1e2431;
+        --soft: #5b6475;
+        --faint: #8a93a3;
+        --rule: #e1e6ee;
+        --rule2: #cbd3df;
+        --tint: #e8eef8;
+        --ok: #1f6b45;
+        --okbg: #e5f3eb;
+        --danger: #a12b2b;
+        --dangerbg: #fbecec;
+        --focus: #2d6bd8;
+        --r: 0px;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          400 15px/1.5 'Jost',
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 500;
+        color: var(--text);
+        line-height: 1.2;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .ico {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .view {
+        display: none;
+      }
+      .view.on {
+        display: block;
+      }
 
-/* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:16px;color:var(--text)}
-.mark{display:inline-grid;place-items:center;width:36px;height:36px;background:var(--ink);color:#fff;font:600 13px/1 "Jost";letter-spacing:.06em}
-.brand small{font-size:13px;color:var(--faint);font-weight:400;margin-left:-4px}
-.nav{display:flex;gap:4px;height:100%}
-.nav a{display:flex;align-items:center;gap:8px;padding:0 12px;height:100%;font-size:15px;font-weight:500;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
-.nav a:hover{color:var(--text)}
-.nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
-.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;background:var(--ink);color:#fff;font-size:12px;font-weight:600}
-.me{margin-left:auto;display:flex;align-items:center;gap:6px}
-.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);padding-right:6px}
-.avatar{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--tint);color:var(--ink);font-weight:600;font-size:13px;text-transform:uppercase}
-.iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;background:transparent;border:1px solid transparent;color:var(--soft);cursor:pointer}
-.iconbtn:hover{background:var(--bg);color:var(--text)}
-.iconbtn.bordered{border-color:var(--rule2)}
-.burger{display:none}
-.drawer{display:none}
-@media(max-width:900px){
-  .top .wrap{height:56px;padding:0 16px;gap:12px}
-  .nav,.me{display:none}
-  .burger{display:inline-grid;margin-left:auto;width:44px;height:44px}
-  .drawer{position:fixed;inset:56px 0 auto 0;background:var(--surface);border-bottom:1px solid var(--rule);box-shadow:0 16px 32px rgba(20,35,70,.12);z-index:29;padding:8px 16px 16px}
-  .drawer.open{display:block}
-  .drawer a,.drawer button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 8px;font-size:16px;font-weight:500;color:var(--text);background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;text-align:left}
-  .drawer a.on{color:var(--ink)}
-  .drawer .count{margin-left:auto}
-  .drawer .who{padding:14px 8px 6px;border:0}
-  .drawer button{border-bottom:0;color:var(--danger)}
-}
+      /* ---------- top bar ---------- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--surface);
+        border-bottom: 1px solid var(--rule);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        font-size: 16px;
+        color: var(--text);
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        background: var(--ink);
+        color: #fff;
+        font: 600 13px/1 'Jost';
+        letter-spacing: 0.06em;
+      }
+      .brand small {
+        font-size: 13px;
+        color: var(--faint);
+        font-weight: 400;
+        margin-left: -4px;
+      }
+      .nav {
+        display: flex;
+        gap: 4px;
+        height: 100%;
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 12px;
+        height: 100%;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--soft);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+      .nav a:hover {
+        color: var(--text);
+      }
+      .nav a.on {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+      .count {
+        display: inline-grid;
+        place-items: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .me {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--soft);
+        padding-right: 6px;
+      }
+      .avatar {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        background: var(--tint);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .iconbtn {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--soft);
+        cursor: pointer;
+      }
+      .iconbtn:hover {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .iconbtn.bordered {
+        border-color: var(--rule2);
+      }
+      .burger {
+        display: none;
+      }
+      .drawer {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .top .wrap {
+          height: 56px;
+          padding: 0 16px;
+          gap: 12px;
+        }
+        .nav,
+        .me {
+          display: none;
+        }
+        .burger {
+          display: inline-grid;
+          margin-left: auto;
+          width: 44px;
+          height: 44px;
+        }
+        .drawer {
+          position: fixed;
+          inset: 56px 0 auto 0;
+          background: var(--surface);
+          border-bottom: 1px solid var(--rule);
+          box-shadow: 0 16px 32px rgba(20, 35, 70, 0.12);
+          z-index: 29;
+          padding: 8px 16px 16px;
+        }
+        .drawer.open {
+          display: block;
+        }
+        .drawer a,
+        .drawer button {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+          min-height: 52px;
+          padding: 0 8px;
+          font-size: 16px;
+          font-weight: 500;
+          color: var(--text);
+          background: none;
+          border: 0;
+          border-bottom: 1px solid var(--rule);
+          cursor: pointer;
+          text-align: left;
+        }
+        .drawer a.on {
+          color: var(--ink);
+        }
+        .drawer .count {
+          margin-left: auto;
+        }
+        .drawer .who {
+          padding: 14px 8px 6px;
+          border: 0;
+        }
+        .drawer button {
+          border-bottom: 0;
+          color: var(--danger);
+        }
+      }
 
-/* ---------- page header & buttons ---------- */
-main{padding:32px 0 96px}
-.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-.phead h1{font-size:28px}
-.phead p{margin:4px 0 0;color:var(--soft)}
-.back{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:14px;margin-bottom:10px}
-.back:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--rule2);background:var(--surface);color:var(--text);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;border-radius:var(--r)}
-.btn:hover{border-color:var(--ink);color:var(--ink)}
-.btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn-primary:hover{background:var(--ink2);border-color:var(--ink2);color:#fff}
-.btn-danger{color:var(--danger);border-color:#E3B9B9}
-.btn-danger:hover{background:var(--danger);border-color:var(--danger);color:#fff}
-.btn-sm{min-height:36px;padding:0 12px;font-size:14px}
-@media(max-width:900px){main{padding:20px 0 120px}.wrap{padding:0 16px}.phead h1{font-size:24px}.phead .btn{width:100%}}
+      /* ---------- page header & buttons ---------- */
+      main {
+        padding: 32px 0 96px;
+      }
+      .phead {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .phead h1 {
+        font-size: 28px;
+      }
+      .phead p {
+        margin: 4px 0 0;
+        color: var(--soft);
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--soft);
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .back:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 18px;
+        border: 1px solid var(--rule2);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        border-radius: var(--r);
+      }
+      .btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .btn-primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--ink2);
+        border-color: var(--ink2);
+        color: #fff;
+      }
+      .btn-danger {
+        color: var(--danger);
+        border-color: #e3b9b9;
+      }
+      .btn-danger:hover {
+        background: var(--danger);
+        border-color: var(--danger);
+        color: #fff;
+      }
+      .btn-sm {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+      @media (max-width: 900px) {
+        main {
+          padding: 20px 0 120px;
+        }
+        .wrap {
+          padding: 0 16px;
+        }
+        .phead h1 {
+          font-size: 24px;
+        }
+        .phead .btn {
+          width: 100%;
+        }
+      }
 
-/* ---------- toolbar ---------- */
-.toolbar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.field{position:relative;flex:1 1 280px}
-.field .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint)}
-.input,.select{width:100%;min-height:44px;padding:0 12px;background:var(--surface);border:1px solid var(--rule2);font-size:16px;border-radius:var(--r);appearance:none}
-.field .input{padding-left:40px}
-.select{padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6475' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;cursor:pointer}
-.toolbar .select{flex:0 1 190px}
-.input:focus,.select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(29,67,132,.12)}
-@media(max-width:900px){.toolbar .select{flex:1 1 calc(50% - 6px)}}
+      /* ---------- toolbar ---------- */
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .field {
+        position: relative;
+        flex: 1 1 280px;
+      }
+      .field .ico {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--faint);
+      }
+      .input,
+      .select {
+        width: 100%;
+        min-height: 44px;
+        padding: 0 12px;
+        background: var(--surface);
+        border: 1px solid var(--rule2);
+        font-size: 16px;
+        border-radius: var(--r);
+        appearance: none;
+      }
+      .field .input {
+        padding-left: 40px;
+      }
+      .select {
+        padding-right: 36px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6475' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 16px;
+        cursor: pointer;
+      }
+      .toolbar .select {
+        flex: 0 1 190px;
+      }
+      .input:focus,
+      .select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--ink);
+        box-shadow: 0 0 0 3px rgba(29, 67, 132, 0.12);
+      }
+      @media (max-width: 900px) {
+        .toolbar .select {
+          flex: 1 1 calc(50% - 6px);
+        }
+      }
 
-/* ---------- surface + table ---------- */
-.surface{background:var(--surface);border:1px solid var(--rule)}
-table{width:100%;border-collapse:collapse}
-th{font-size:13px;font-weight:500;color:var(--faint);text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule);white-space:nowrap}
-td{padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:middle}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#FAFBFD}
-.t-title a{font-weight:500;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.t-title a:hover{color:var(--ink)}
-.t-title small{display:block;color:var(--faint);font-size:13px;margin-top:2px}
-.nowrap{white-space:nowrap;color:var(--soft);font-size:14px}
-.langs{display:flex;gap:4px}
-.lang{display:inline-grid;place-items:center;width:30px;height:24px;font-size:12px;font-weight:600;border:1px dashed var(--rule2);color:var(--faint)}
-.lang.has{background:var(--ink);border:1px solid var(--ink);color:#fff}
-.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;font-size:13px;font-weight:500;white-space:nowrap}
-.pill::before{content:"";width:6px;height:6px;background:currentColor}
-.pill.pub{background:var(--okbg);color:var(--ok)}
-.pill.draft{background:#EEF0F4;color:var(--soft)}
-.actions{display:flex;justify-content:flex-end;gap:2px}
-.menu-wrap{position:relative}
-.menu{position:absolute;right:0;top:calc(100% + 4px);min-width:200px;background:var(--surface);border:1px solid var(--rule);box-shadow:0 12px 28px rgba(20,35,70,.14);z-index:20;padding:4px;display:none}
-.menu.open{display:block}
-.menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 12px;background:none;border:0;cursor:pointer;font-size:15px;text-align:left}
-.menu button:hover{background:var(--bg)}
-.menu .danger{color:var(--danger)}
-.menu hr{border:0;border-top:1px solid var(--rule);margin:4px 0}
-.cards{display:none}
-@media(max-width:900px){
-  .surface.list{background:none;border:0}
-  .surface.list table{display:none}
-  .cards{display:grid;gap:10px}
-  .card{background:var(--surface);border:1px solid var(--rule);padding:16px}
-  .card h3{font-size:16px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .card .meta{color:var(--faint);font-size:13px;margin:4px 0 12px}
-  .card .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .card .acts{display:flex;gap:8px}
-  .card .acts .btn{flex:1}
-}
+      /* ---------- surface + table ---------- */
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--faint);
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--rule);
+        white-space: nowrap;
+      }
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:hover {
+        background: #fafbfd;
+      }
+      .t-title a {
+        font-weight: 500;
+        color: var(--text);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .t-title a:hover {
+        color: var(--ink);
+      }
+      .t-title small {
+        display: block;
+        color: var(--faint);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+      .nowrap {
+        white-space: nowrap;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .langs {
+        display: flex;
+        gap: 4px;
+      }
+      .lang {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 24px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px dashed var(--rule2);
+        color: var(--faint);
+      }
+      .lang.has {
+        background: var(--ink);
+        border: 1px solid var(--ink);
+        color: #fff;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 26px;
+        padding: 0 10px;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .pill::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: currentColor;
+      }
+      .pill.pub {
+        background: var(--okbg);
+        color: var(--ok);
+      }
+      .pill.draft {
+        background: #eef0f4;
+        color: var(--soft);
+      }
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 2px;
+      }
+      .menu-wrap {
+        position: relative;
+      }
+      .menu {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 4px);
+        min-width: 200px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        box-shadow: 0 12px 28px rgba(20, 35, 70, 0.14);
+        z-index: 20;
+        padding: 4px;
+        display: none;
+      }
+      .menu.open {
+        display: block;
+      }
+      .menu button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 42px;
+        padding: 0 12px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-size: 15px;
+        text-align: left;
+      }
+      .menu button:hover {
+        background: var(--bg);
+      }
+      .menu .danger {
+        color: var(--danger);
+      }
+      .menu hr {
+        border: 0;
+        border-top: 1px solid var(--rule);
+        margin: 4px 0;
+      }
+      .cards {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .surface.list {
+          background: none;
+          border: 0;
+        }
+        .surface.list table {
+          display: none;
+        }
+        .cards {
+          display: grid;
+          gap: 10px;
+        }
+        .card {
+          background: var(--surface);
+          border: 1px solid var(--rule);
+          padding: 16px;
+        }
+        .card h3 {
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 1.35;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .card .meta {
+          color: var(--faint);
+          font-size: 13px;
+          margin: 4px 0 12px;
+        }
+        .card .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+          margin-bottom: 14px;
+        }
+        .card .acts {
+          display: flex;
+          gap: 8px;
+        }
+        .card .acts .btn {
+          flex: 1;
+        }
+      }
 
-/* ---------- editor ---------- */
-.ed-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.ed-head h1{font-size:26px;margin-right:auto}
-.ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--rule);padding:24px}
-.panel+.panel{margin-top:16px}
-.panel h2{font-size:16px;margin-bottom:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label.l{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-.f{margin-bottom:16px}
-textarea.input{min-height:96px;padding:10px 12px;resize:vertical;line-height:1.5}
-.hint{font-size:13px;color:var(--faint);margin-top:4px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule2);margin-bottom:20px}
-.seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--surface);border:0;border-right:1px solid var(--rule2);cursor:pointer;font-weight:500;color:var(--soft)}
-.seg button:last-child{border-right:0}
-.seg button.on{background:var(--ink);color:#fff}
-.seg .st{font-size:12px;font-weight:400;opacity:.8}
-.dot{width:7px;height:7px;background:#D98A1F}
-.drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:36px 20px;border:1.5px dashed var(--rule2);background:#FAFBFD;cursor:pointer;color:var(--soft)}
-.drop:hover{border-color:var(--ink);background:var(--tint);color:var(--ink)}
-.drop .ico{width:28px;height:28px;color:var(--ink)}
-.drop b{color:var(--text);font-weight:500;font-size:16px}
-.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--rule);background:#FAFBFD;margin-bottom:16px}
-.file .ico{color:var(--ink)}
-.file div{flex:1;font-size:14px}
-.file small{display:block;color:var(--faint)}
-.warn{border-left:3px solid #D98A1F;background:#FDF6EC;padding:12px 14px;font-size:14px;margin-bottom:16px}
-.warn ul{margin:6px 0 0;padding-left:18px}
-.danger-zone{border-color:#EBCACA}
-.danger-zone h2{color:var(--danger)}
-.danger-zone .dz{display:flex;gap:10px;flex-wrap:wrap}
-.preview{position:sticky;top:88px}
-.preview .paper{padding:32px 36px;max-height:calc(100vh - 140px);overflow:auto}
-.preview .paper h1{font-size:30px;font-weight:400;color:var(--ink);margin-bottom:10px}
-.preview .pmeta{color:var(--faint);font-size:14px;padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:20px}
-.preview .body{font-size:16px;line-height:1.75}
-.preview .body h2{font-size:22px;font-weight:400;color:var(--ink);margin:24px 0 8px}
-.preview .body blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--ink)}
-.prev-toggle{display:none}
-.savebar{display:none}
-.ed-actions{display:flex;gap:8px}
-@media(max-width:1024px){
-  .ed-grid{grid-template-columns:1fr}
-  .preview{position:static}
-  .preview .paper{max-height:none;padding:20px}
-  .prev-toggle{display:flex;width:100%;justify-content:space-between;background:var(--surface);border:1px solid var(--rule);min-height:52px;padding:0 16px;font-weight:500;cursor:pointer}
-  .preview.closed .paper{display:none}
-}
-@media(max-width:900px){
-  .ed-actions{display:none}
-  .panel{padding:16px}
-  .grid2{grid-template-columns:1fr 1fr;gap:12px}
-  .savebar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-  .savebar .btn{flex:1;min-height:48px}
-  .danger-zone .dz .btn{width:100%}
-}
+      /* ---------- editor ---------- */
+      .ed-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .ed-head h1 {
+        font-size: 26px;
+        margin-right: auto;
+      }
+      .ed-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        padding: 24px;
+      }
+      .panel + .panel {
+        margin-top: 16px;
+      }
+      .panel h2 {
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      label.l {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+      .f {
+        margin-bottom: 16px;
+      }
+      textarea.input {
+        min-height: 96px;
+        padding: 10px 12px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--faint);
+        margin-top: 4px;
+      }
+      .seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--rule2);
+        margin-bottom: 20px;
+      }
+      .seg button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        background: var(--surface);
+        border: 0;
+        border-right: 1px solid var(--rule2);
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--soft);
+      }
+      .seg button:last-child {
+        border-right: 0;
+      }
+      .seg button.on {
+        background: var(--ink);
+        color: #fff;
+      }
+      .seg .st {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: 0.8;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        background: #d98a1f;
+      }
+      .drop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+        padding: 36px 20px;
+        border: 1.5px dashed var(--rule2);
+        background: #fafbfd;
+        cursor: pointer;
+        color: var(--soft);
+      }
+      .drop:hover {
+        border-color: var(--ink);
+        background: var(--tint);
+        color: var(--ink);
+      }
+      .drop .ico {
+        width: 28px;
+        height: 28px;
+        color: var(--ink);
+      }
+      .drop b {
+        color: var(--text);
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .file {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--rule);
+        background: #fafbfd;
+        margin-bottom: 16px;
+      }
+      .file .ico {
+        color: var(--ink);
+      }
+      .file div {
+        flex: 1;
+        font-size: 14px;
+      }
+      .file small {
+        display: block;
+        color: var(--faint);
+      }
+      .warn {
+        border-left: 3px solid #d98a1f;
+        background: #fdf6ec;
+        padding: 12px 14px;
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+      .warn ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+      }
+      .danger-zone {
+        border-color: #ebcaca;
+      }
+      .danger-zone h2 {
+        color: var(--danger);
+      }
+      .danger-zone .dz {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .preview {
+        position: sticky;
+        top: 88px;
+      }
+      .preview .paper {
+        padding: 32px 36px;
+        max-height: calc(100vh - 140px);
+        overflow: auto;
+      }
+      .preview .paper h1 {
+        font-size: 30px;
+        font-weight: 400;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+      .preview .pmeta {
+        color: var(--faint);
+        font-size: 14px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 20px;
+      }
+      .preview .body {
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .preview .body h2 {
+        font-size: 22px;
+        font-weight: 400;
+        color: var(--ink);
+        margin: 24px 0 8px;
+      }
+      .preview .body blockquote {
+        margin: 20px 0;
+        padding-left: 16px;
+        border-left: 2px solid var(--ink);
+      }
+      .prev-toggle {
+        display: none;
+      }
+      .savebar {
+        display: none;
+      }
+      .ed-actions {
+        display: flex;
+        gap: 8px;
+      }
+      @media (max-width: 1024px) {
+        .ed-grid {
+          grid-template-columns: 1fr;
+        }
+        .preview {
+          position: static;
+        }
+        .preview .paper {
+          max-height: none;
+          padding: 20px;
+        }
+        .prev-toggle {
+          display: flex;
+          width: 100%;
+          justify-content: space-between;
+          background: var(--surface);
+          border: 1px solid var(--rule);
+          min-height: 52px;
+          padding: 0 16px;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        .preview.closed .paper {
+          display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .ed-actions {
+          display: none;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .grid2 {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .savebar {
+          display: flex;
+          gap: 10px;
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 25;
+          background: var(--surface);
+          border-top: 1px solid var(--rule);
+          padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        }
+        .savebar .btn {
+          flex: 1;
+          min-height: 48px;
+        }
+        .danger-zone .dz .btn {
+          width: 100%;
+        }
+      }
 
-/* ---------- users / messages ---------- */
-.two-col{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:900px){.two-col{grid-template-columns:1fr}}
-.pw{display:flex;gap:8px}
-.pw .input{font-family:ui-monospace,Menlo,monospace;font-size:15px}
-.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--soft)}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
-.switch span{position:relative;width:40px;height:22px;background:var(--rule2);transition:background .15s}
-.switch span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;transition:transform .15s}
-.switch input:checked+span{background:var(--ok)}
-.switch input:checked+span::after{transform:translateX(18px)}
-.switch input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
-.ulist .u{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px auto;gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--rule)}
-.ulist .u:last-child{border-bottom:0}
-.u .name{display:flex;align-items:center;gap:12px;font-weight:500}
-.u .name small{display:block;font-weight:400;color:var(--faint);font-size:13px}
-.u .select{min-height:38px;font-size:14px}
-.you{font-size:12px;color:var(--ink);background:var(--tint);padding:2px 6px;margin-left:6px;font-weight:500}
-@media(max-width:900px){
-  .ulist .u{grid-template-columns:1fr auto;gap:12px}
-  .ulist .u .select{grid-column:1/-1}
-  .ulist .u .switch{grid-column:1}
-  .ulist .u .actions{grid-column:2;grid-row:3}
-}
-.msg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px;border-bottom:1px solid var(--rule)}
-.msg:last-child{border-bottom:0}
-.msg.unread{background:#FAFBFF;box-shadow:inset 3px 0 0 var(--ink)}
-.msg h3{font-size:15px;display:flex;align-items:center;gap:8px}
-.msg .when{color:var(--faint);font-size:13px;white-space:nowrap}
-.msg .contact{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.msg .contact a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.msg .contact .ico{width:15px;height:15px}
-.msg p{grid-column:1/-1;margin:6px 0 0;color:var(--text)}
-.msg .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-@media(max-width:900px){.msg .acts .btn{flex:1}}
-.demo{font-size:13px;color:var(--faint);text-align:center;margin-top:32px}
-.switcher{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;gap:4px;background:var(--surface);border:1px solid var(--rule);padding:4px;box-shadow:0 6px 18px rgba(20,35,70,.1)}
-.switcher a{padding:6px 10px;font-size:13px;color:var(--soft)}
-.switcher a.on{background:var(--ink);color:#fff}
-@media(max-width:900px){.switcher{bottom:84px}}
-</style>
-</head>
-<body>
+      /* ---------- users / messages ---------- */
+      .two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+      .pw {
+        display: flex;
+        gap: 8px;
+      }
+      .pw .input {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 15px;
+      }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .switch input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .switch span {
+        position: relative;
+        width: 40px;
+        height: 22px;
+        background: var(--rule2);
+        transition: background 0.15s;
+      }
+      .switch span::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        background: #fff;
+        transition: transform 0.15s;
+      }
+      .switch input:checked + span {
+        background: var(--ok);
+      }
+      .switch input:checked + span::after {
+        transform: translateX(18px);
+      }
+      .switch input:focus-visible + span {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .ulist .u {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px 120px auto;
+        gap: 16px;
+        align-items: center;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .ulist .u:last-child {
+        border-bottom: 0;
+      }
+      .u .name {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+      }
+      .u .name small {
+        display: block;
+        font-weight: 400;
+        color: var(--faint);
+        font-size: 13px;
+      }
+      .u .select {
+        min-height: 38px;
+        font-size: 14px;
+      }
+      .you {
+        font-size: 12px;
+        color: var(--ink);
+        background: var(--tint);
+        padding: 2px 6px;
+        margin-left: 6px;
+        font-weight: 500;
+      }
+      @media (max-width: 900px) {
+        .ulist .u {
+          grid-template-columns: 1fr auto;
+          gap: 12px;
+        }
+        .ulist .u .select {
+          grid-column: 1/-1;
+        }
+        .ulist .u .switch {
+          grid-column: 1;
+        }
+        .ulist .u .actions {
+          grid-column: 2;
+          grid-row: 3;
+        }
+      }
+      .msg {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 16px;
+        padding: 16px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .msg:last-child {
+        border-bottom: 0;
+      }
+      .msg.unread {
+        background: #fafbff;
+        box-shadow: inset 3px 0 0 var(--ink);
+      }
+      .msg h3 {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .msg .when {
+        color: var(--faint);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .msg .contact {
+        grid-column: 1/-1;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .msg .contact a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--ink);
+      }
+      .msg .contact .ico {
+        width: 15px;
+        height: 15px;
+      }
+      .msg p {
+        grid-column: 1/-1;
+        margin: 6px 0 0;
+        color: var(--text);
+      }
+      .msg .acts {
+        grid-column: 1/-1;
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      @media (max-width: 900px) {
+        .msg .acts .btn {
+          flex: 1;
+        }
+      }
+      .demo {
+        font-size: 13px;
+        color: var(--faint);
+        text-align: center;
+        margin-top: 32px;
+      }
+      .switcher {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        z-index: 40;
+        display: flex;
+        gap: 4px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        padding: 4px;
+        box-shadow: 0 6px 18px rgba(20, 35, 70, 0.1);
+      }
+      .switcher a {
+        padding: 6px 10px;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .switcher a.on {
+        background: var(--ink);
+        color: #fff;
+      }
+      @media (max-width: 900px) {
+        .switcher {
+          bottom: 84px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-file" viewBox="0 0 24 24">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+          <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+          <path d="M10 9H8" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </symbol>
+        <symbol id="i-mail-open" viewBox="0 0 24 24">
+          <path
+            d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"
+          />
+          <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="m16 17 5-5-5-5" />
+          <path d="M21 12H9" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path d="M5 12h14" />
+          <path d="M12 5v14" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24">
+          <path
+            d="M21.17 6.81a1 1 0 0 0-3.98-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"
+          />
+          <path d="m15 5 4 4" />
+        </symbol>
+        <symbol id="i-ext" viewBox="0 0 24 24">
+          <path d="M15 3h6v6" />
+          <path d="M10 14 21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </symbol>
+        <symbol id="i-more" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+          <circle cx="5" cy="12" r="1" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          <path d="M10 11v6" />
+          <path d="M14 11v6" />
+        </symbol>
+        <symbol id="i-eyeoff" viewBox="0 0 24 24">
+          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+          <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+          <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+          <path d="m2 2 20 20" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m17 8-5-5-5 5" />
+          <path d="M12 3v12" />
+        </symbol>
+        <symbol id="i-send" viewBox="0 0 24 24">
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path
+            d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+          />
+          <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+          <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+        </symbol>
+        <symbol id="i-left" viewBox="0 0 24 24">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24">
+          <circle cx="7.5" cy="15.5" r="5.5" />
+          <path d="m21 2-9.6 9.6" />
+          <path d="m15.5 7.5 3 3L22 7l-3-3" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="14" height="14" rx="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+          />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+          <path d="M21 3v5h-5" />
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+          <path d="M8 16H3v5" />
+        </symbol>
+      </defs>
+    </svg>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-<symbol id="i-mail-open" viewBox="0 0 24 24"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
-<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
-<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></symbol>
-<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
-<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
-<symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
-<symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-</defs>
-</svg>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#articles"><span class="mark">OB</span>Panou</a>
-    <nav class="nav" aria-label="Administrare">
-      <a href="#articles" data-v="articles"><svg class="ico"><use href="#i-file"/></svg>Articole</a>
-      <a href="#messages" data-v="messages"><svg class="ico"><use href="#i-mail"/></svg>Mesaje <span class="count">2</span></a>
-      <a href="#users" data-v="users"><svg class="ico"><use href="#i-users"/></svg>Utilizatori</a>
-      <a href="#account" data-v="account"><svg class="ico"><use href="#i-user"/></svg>Contul meu</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#articles"><span class="mark">OB</span>Panou</a>
+        <nav class="nav" aria-label="Administrare">
+          <a href="#articles" data-v="articles"
+            ><svg class="ico"><use href="#i-file" /></svg>Articole</a
+          >
+          <a href="#messages" data-v="messages"
+            ><svg class="ico"><use href="#i-mail" /></svg>Mesaje <span class="count">2</span></a
+          >
+          <a href="#users" data-v="users"
+            ><svg class="ico"><use href="#i-users" /></svg>Utilizatori</a
+          >
+          <a href="#account" data-v="account"
+            ><svg class="ico"><use href="#i-user" /></svg>Contul meu</a
+          >
+        </nav>
+        <div class="me">
+          <span class="who"><span class="avatar">OB</span>admin</span>
+          <button class="iconbtn" title="Deconectare" aria-label="Deconectare">
+            <svg class="ico"><use href="#i-logout" /></svg>
+          </button>
+        </div>
+        <button
+          class="iconbtn bordered burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="drawer"
+          aria-label="Deschide meniul"
+        >
+          <svg class="ico"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="drawer" id="drawer" aria-label="Administrare">
+      <a href="#articles" data-v="articles"
+        ><svg class="ico"><use href="#i-file" /></svg>Articole</a
+      >
+      <a href="#messages" data-v="messages"
+        ><svg class="ico"><use href="#i-mail" /></svg>Mesaje<span class="count">2</span></a
+      >
+      <a href="#users" data-v="users"
+        ><svg class="ico"><use href="#i-users" /></svg>Utilizatori</a
+      >
+      <a href="#account" data-v="account"
+        ><svg class="ico"><use href="#i-user" /></svg>Contul meu</a
+      >
+      <div class="who"><span class="avatar">OB</span>Conectat ca admin</div>
+      <button>
+        <svg class="ico"><use href="#i-logout" /></svg>Deconectare
+      </button>
     </nav>
-    <div class="me">
-      <span class="who"><span class="avatar">OB</span>admin</span>
-      <button class="iconbtn" title="Deconectare" aria-label="Deconectare"><svg class="ico"><use href="#i-logout"/></svg></button>
+
+    <main>
+      <!-- ARTICLES -->
+      <section class="view" id="v-articles">
+        <div class="wrap">
+          <div class="phead">
+            <div>
+              <h1>Articole</h1>
+              <p>5 articole · 4 publicate · 1 ciornă</p>
+            </div>
+            <a class="btn btn-primary" href="#editor"
+              ><svg class="ico"><use href="#i-plus" /></svg>Articol nou</a
+            >
+          </div>
+          <div class="toolbar">
+            <label class="field"
+              ><svg class="ico"><use href="#i-search" /></svg
+              ><input
+                class="input"
+                type="search"
+                placeholder="Caută după titlu"
+                aria-label="Caută după titlu"
+            /></label>
+            <select class="select" aria-label="Stare">
+              <option>Toate stările</option>
+              <option>Publicate</option>
+              <option>Ciorne</option>
+            </select>
+            <select class="select" aria-label="Categorie">
+              <option>Toate categoriile</option>
+              <option>Familie</option>
+              <option>Succesiuni</option>
+            </select>
+          </div>
+          <div class="surface list">
+            <table>
+              <thead>
+                <tr>
+                  <th>Titlu</th>
+                  <th>Limbi</th>
+                  <th>Stare</th>
+                  <th>Actualizat</th>
+                  <th><span class="sr" style="position: absolute; left: -9999px">Acțiuni</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="cards" id="cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITOR -->
+      <section class="view" id="v-editor">
+        <div class="wrap">
+          <a class="back" href="#articles"
+            ><svg class="ico" style="width: 16px; height: 16px"><use href="#i-left" /></svg
+            >Articole</a
+          >
+          <div class="ed-head">
+            <h1>Editare articol</h1>
+            <span class="pill draft">Ciornă</span>
+            <div class="ed-actions">
+              <button class="btn">
+                <svg class="ico"><use href="#i-save" /></svg>Salvează ciorna
+              </button>
+              <button class="btn btn-primary">
+                <svg class="ico"><use href="#i-send" /></svg>Publică
+              </button>
+            </div>
+          </div>
+          <div class="ed-grid">
+            <div>
+              <div class="panel">
+                <h2>Setări</h2>
+                <div class="grid2">
+                  <div class="f" style="margin: 0">
+                    <label class="l" for="cat">Categorie</label
+                    ><select class="select" id="cat">
+                      <option>Succesiuni</option>
+                      <option>Familie</option>
+                    </select>
+                  </div>
+                  <div class="f" style="margin: 0">
+                    <label class="l" for="dt">Data publicării</label
+                    ><input class="input" id="dt" type="date" value="2026-11-29" />
+                  </div>
+                </div>
+              </div>
+              <div class="panel">
+                <h2>Conținut</h2>
+                <div class="seg" role="tablist" id="seg">
+                  <button class="on" data-l="ro" role="tab" aria-selected="true">
+                    RO <span class="st">✓</span>
+                  </button>
+                  <button data-l="ru" role="tab" aria-selected="false">
+                    RU <span class="dot" title="Modificări nesalvate"></span>
+                  </button>
+                  <button data-l="en" role="tab" aria-selected="false">
+                    EN <span class="st">gol</span>
+                  </button>
+                </div>
+                <div id="lang-ro">
+                  <div class="file">
+                    <svg class="ico"><use href="#i-file" /></svg>
+                    <div>
+                      mostenirea-termen.docx<small>Încărcat azi, 18:42 · 612 cuvinte</small>
+                    </div>
+                    <label class="btn btn-sm" style="cursor: pointer"
+                      ><svg class="ico"><use href="#i-refresh" /></svg>Înlocuiește<input
+                        type="file"
+                        accept=".docx"
+                        hidden
+                    /></label>
+                  </div>
+                  <div class="warn">
+                    <b>2 observații</b>
+                    <ul>
+                      <li>Imaginile au fost redimensionate la 1600 px.</li>
+                      <li>Stilul „Stil personalizat” a devenit text normal.</li>
+                    </ul>
+                  </div>
+                  <div class="f">
+                    <label class="l" for="ti">Titlu</label
+                    ><input
+                      class="input"
+                      id="ti"
+                      value="Moștenirea: de ce contează termenul de șase luni"
+                    />
+                  </div>
+                  <div class="f">
+                    <label class="l" for="ex">Rezumat</label
+                    ><textarea class="input" id="ex">
+Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat.</textarea>
+                    <div class="hint">Apare în lista de articole. Maximum 220 de caractere.</div>
+                  </div>
+                  <details>
+                    <summary style="cursor: pointer; color: var(--soft); font-size: 14px">
+                      Opțiuni avansate
+                    </summary>
+                    <div class="f" style="margin-top: 12px">
+                      <label class="l" for="sl">Adresa paginii</label
+                      ><input class="input" id="sl" value="termenul-de-sase-luni" />
+                      <div class="hint">otiliabotnaru.md/blog/termenul-de-sase-luni/</div>
+                    </div>
+                  </details>
+                </div>
+                <div id="lang-en" hidden>
+                  <label class="drop"
+                    ><svg class="ico"><use href="#i-upload" /></svg
+                    ><b class="dz-desk">Trageți aici documentul Word</b
+                    ><b class="dz-touch" hidden>Atingeți pentru a alege documentul Word</b
+                    ><span
+                      >sau faceți clic pentru a alege un fișier .docx · puteți alege mai multe limbi
+                      odată</span
+                    ><input type="file" accept=".docx" multiple hidden
+                  /></label>
+                  <p class="hint" style="text-align: center; margin-top: 10px">
+                    <a href="#" style="color: var(--ink)">Descarcă modelul Word</a>
+                  </p>
+                </div>
+              </div>
+              <div class="panel danger-zone">
+                <h2>Zonă periculoasă</h2>
+                <div class="dz">
+                  <button class="btn btn-danger">
+                    <svg class="ico"><use href="#i-eyeoff" /></svg>Retrage de pe site
+                  </button>
+                  <button class="btn btn-danger">
+                    <svg class="ico"><use href="#i-trash" /></svg>Șterge versiunea RO
+                  </button>
+                  <button class="btn btn-danger">
+                    <svg class="ico"><use href="#i-trash" /></svg>Șterge articolul
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="preview" id="preview">
+              <button class="prev-toggle" id="prevToggle" aria-expanded="true">
+                Previzualizare <svg class="ico"><use href="#i-down" /></svg>
+              </button>
+              <div class="panel paper">
+                <h1>Moștenirea: de ce contează termenul de șase luni</h1>
+                <div class="pmeta">Succesiuni · 29 noiembrie 2026 · 3 min de citit</div>
+                <div class="body">
+                  <p>
+                    După decesul unei persoane apropiate, ultimul lucru la care ne gândim sunt
+                    procedurile. Totuși, legea stabilește un termen în care moștenitorii trebuie
+                    să-și manifeste voința de a accepta moștenirea.
+                  </p>
+                  <h2>Cum se acceptă moștenirea</h2>
+                  <p>
+                    Există două căi principale: acceptarea expresă, la notar, și acceptarea tacită,
+                    prin intrarea în posesia bunurilor.
+                  </p>
+                  <blockquote>
+                    Cel mai simplu dosar de succesiune este cel deschis la timp.
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="savebar">
+            <button class="btn">
+              <svg class="ico"><use href="#i-save" /></svg>Salvează
+            </button>
+            <button class="btn btn-primary">
+              <svg class="ico"><use href="#i-send" /></svg>Publică
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="view" id="v-messages">
+        <div class="wrap">
+          <div class="phead">
+            <div>
+              <h1>Mesaje</h1>
+              <p>2 necitite</p>
+            </div>
+          </div>
+          <div class="surface">
+            <article class="msg unread">
+              <h3>Ion Popescu</h3>
+              <span class="when">azi, 14:12</span>
+              <div class="contact">
+                <a href="#"
+                  ><svg class="ico"><use href="#i-mail" /></svg>ion.popescu@exemplu.md</a
+                ><a href="#"
+                  ><svg class="ico"><use href="#i-phone" /></svg>+373 69 000 000</a
+                ><span>Succesiuni</span>
+              </div>
+              <p>
+                Bună ziua, tatăl meu a decedat acum patru luni și nu am depus încă cererea la notar.
+                Ce documente îmi trebuie?
+              </p>
+              <div class="acts">
+                <button class="btn btn-sm">
+                  <svg class="ico"><use href="#i-mail-open" /></svg>Marchează citit</button
+                ><button class="btn btn-sm btn-danger">
+                  <svg class="ico"><use href="#i-trash" /></svg>Șterge
+                </button>
+              </div>
+            </article>
+            <article class="msg">
+              <h3>Maria Rusu</h3>
+              <span class="when">27 noiembrie</span>
+              <div class="contact">
+                <a href="#"
+                  ><svg class="ico"><use href="#i-mail" /></svg>maria.rusu@exemplu.md</a
+                ><span>Familie</span>
+              </div>
+              <p>Aș dori o consultație privind pensia de întreținere pentru copil.</p>
+              <div class="acts">
+                <button class="btn btn-sm">
+                  <svg class="ico"><use href="#i-mail" /></svg>Marchează necitit</button
+                ><button class="btn btn-sm btn-danger">
+                  <svg class="ico"><use href="#i-trash" /></svg>Șterge
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section class="view" id="v-users">
+        <div class="wrap">
+          <div class="phead">
+            <div>
+              <h1>Utilizatori</h1>
+              <p>Conturi cu acces la panou</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <form class="panel" autocomplete="off" onsubmit="return false;">
+              <h2>Cont nou</h2>
+              <div class="f">
+                <label class="l" for="nu">Nume utilizator</label
+                ><input
+                  class="input"
+                  id="nu"
+                  name="new-username"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="ex. maria"
+                />
+              </div>
+              <div class="f">
+                <label class="l" for="np">Parolă temporară</label>
+                <div class="pw">
+                  <input
+                    class="input"
+                    id="np"
+                    name="new-password"
+                    autocomplete="new-password"
+                    value="kV7-pq2M-x9Lr"
+                  /><button
+                    type="button"
+                    class="iconbtn bordered"
+                    title="Generează altă parolă"
+                    aria-label="Generează altă parolă"
+                  >
+                    <svg class="ico"><use href="#i-refresh" /></svg></button
+                  ><button
+                    type="button"
+                    class="iconbtn bordered"
+                    title="Copiază"
+                    aria-label="Copiază parola"
+                  >
+                    <svg class="ico"><use href="#i-copy" /></svg>
+                  </button>
+                </div>
+                <div class="hint">
+                  Trimiteți-o colegului. Va fi obligat să o schimbe la prima autentificare.
+                </div>
+              </div>
+              <div class="f">
+                <label class="l" for="nr">Rol</label
+                ><select class="select" id="nr">
+                  <option>Editor — doar articole</option>
+                  <option>Administrator — articole și conturi</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" style="width: 100%">
+                <svg class="ico"><use href="#i-plus" /></svg>Creează contul
+              </button>
+            </form>
+            <div class="surface ulist">
+              <div class="u">
+                <div class="name">
+                  <span class="avatar">A</span>
+                  <div>
+                    admin<span class="you">Dvs.</span
+                    ><small>Ultima autentificare: azi, 18:40</small>
+                  </div>
+                </div>
+                <select class="select" aria-label="Rol" disabled>
+                  <option>Administrator</option></select
+                ><label class="switch"
+                  ><input type="checkbox" checked disabled /><span></span>Activ</label
+                >
+                <div class="actions">
+                  <button class="iconbtn" title="Resetează parola" aria-label="Resetează parola">
+                    <svg class="ico"><use href="#i-key" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="u">
+                <div class="name">
+                  <span class="avatar">M</span>
+                  <div>maria<small>Ultima autentificare: 27 noiembrie</small></div>
+                </div>
+                <select class="select" aria-label="Rol">
+                  <option>Editor</option>
+                  <option>Administrator</option></select
+                ><label class="switch"><input type="checkbox" checked /><span></span>Activ</label>
+                <div class="actions">
+                  <button class="iconbtn" title="Resetează parola" aria-label="Resetează parola">
+                    <svg class="ico"><use href="#i-key" /></svg></button
+                  ><button
+                    class="iconbtn"
+                    style="color: var(--danger)"
+                    title="Șterge contul"
+                    aria-label="Șterge contul"
+                  >
+                    <svg class="ico"><use href="#i-trash" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="view" id="v-account">
+        <div class="wrap" style="max-width: 520px">
+          <div class="phead">
+            <div>
+              <h1>Contul meu</h1>
+              <p>Conectat ca admin · Administrator</p>
+            </div>
+          </div>
+          <form class="panel" onsubmit="return false;">
+            <h2>Schimbă parola</h2>
+            <div class="f">
+              <label class="l" for="p0">Parola actuală</label
+              ><input class="input" id="p0" type="password" autocomplete="current-password" />
+            </div>
+            <div class="f">
+              <label class="l" for="p1">Parola nouă</label
+              ><input class="input" id="p1" type="password" autocomplete="new-password" />
+              <div class="hint">Cel puțin 10 caractere.</div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%">Actualizează parola</button>
+          </form>
+          <div class="panel">
+            <button class="btn" style="width: 100%">
+              <svg class="ico"><use href="#i-logout" /></svg>Deconectare
+            </button>
+          </div>
+        </div>
+      </section>
+      <p class="demo">Referință de design pentru panoul de administrare. Datele sunt exemple.</p>
+    </main>
+
+    <div class="switcher" aria-label="Pagini de referință">
+      <a href="#articles" data-v="articles">Listă</a><a href="#editor" data-v="editor">Editor</a
+      ><a href="#messages" data-v="messages">Mesaje</a><a href="#users" data-v="users">Conturi</a>
     </div>
-    <button class="iconbtn bordered burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Deschide meniul"><svg class="ico"><use href="#i-menu"/></svg></button>
-  </div>
-</header>
-<nav class="drawer" id="drawer" aria-label="Administrare">
-  <a href="#articles" data-v="articles"><svg class="ico"><use href="#i-file"/></svg>Articole</a>
-  <a href="#messages" data-v="messages"><svg class="ico"><use href="#i-mail"/></svg>Mesaje<span class="count">2</span></a>
-  <a href="#users" data-v="users"><svg class="ico"><use href="#i-users"/></svg>Utilizatori</a>
-  <a href="#account" data-v="account"><svg class="ico"><use href="#i-user"/></svg>Contul meu</a>
-  <div class="who"><span class="avatar">OB</span>Conectat ca admin</div>
-  <button><svg class="ico"><use href="#i-logout"/></svg>Deconectare</button>
-</nav>
 
-<main>
-<!-- ARTICLES -->
-<section class="view" id="v-articles"><div class="wrap">
-  <div class="phead">
-    <div><h1>Articole</h1><p>5 articole · 4 publicate · 1 ciornă</p></div>
-    <a class="btn btn-primary" href="#editor"><svg class="ico"><use href="#i-plus"/></svg>Articol nou</a>
-  </div>
-  <div class="toolbar">
-    <label class="field"><svg class="ico"><use href="#i-search"/></svg><input class="input" type="search" placeholder="Caută după titlu" aria-label="Caută după titlu"></label>
-    <select class="select" aria-label="Stare"><option>Toate stările</option><option>Publicate</option><option>Ciorne</option></select>
-    <select class="select" aria-label="Categorie"><option>Toate categoriile</option><option>Familie</option><option>Succesiuni</option></select>
-  </div>
-  <div class="surface list">
-    <table>
-      <thead><tr><th>Titlu</th><th>Limbi</th><th>Stare</th><th>Actualizat</th><th><span class="sr" style="position:absolute;left:-9999px">Acțiuni</span></th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <div class="cards" id="cards"></div>
-  </div>
-</div></section>
+    <script>
+      {
+        const ARTS = [
+          {
+            t: 'Test complet: diacritice ș, ț (virgulă) și ş, ţ (sedilă) în titlu — „ghilimele” & simboluri §',
+            c: 'Afaceri',
+            l: ['ro', 'ru', 'en'],
+            s: 'pub',
+            d: '29 nov. 2026',
+          },
+          {
+            t: 'Moștenirea: de ce contează termenul de șase luni',
+            c: 'Succesiuni',
+            l: ['ro', 'ru'],
+            s: 'pub',
+            d: '16 nov. 2026',
+          },
+          {
+            t: 'Divorțul: la oficiul de stare civilă sau în instanță?',
+            c: 'Familie',
+            l: ['ro'],
+            s: 'pub',
+            d: '29 oct. 2026',
+          },
+          {
+            t: 'Pensia de întreținere pentru copii: cum se calculează',
+            c: 'Familie',
+            l: ['ro', 'en'],
+            s: 'draft',
+            d: '8 oct. 2026',
+          },
+          {
+            t: 'Cumpărarea unui apartament: verificări înainte de semnare',
+            c: 'Imobiliare',
+            l: ['ro'],
+            s: 'pub',
+            d: '26 aug. 2026',
+          },
+        ];
+        const esc = (v) =>
+          String(v).replace(
+            /[&<>"']/g,
+            (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+          );
+        const ico = (n) => `<svg class="ico"><use href="#i-${n}"/></svg>`;
+        const langs = (a) =>
+          `<div class="langs">${['ro', 'ru', 'en'].map((x) => `<span class="lang${a.l.includes(x) ? ' has' : ''}" title="${x.toUpperCase()}${a.l.includes(x) ? '' : ' lipsește'}">${x.toUpperCase()}</span>`).join('')}</div>`;
+        const pill = (a) =>
+          a.s === 'pub'
+            ? `<span class="pill pub">Publicat</span>`
+            : `<span class="pill draft">Ciornă</span>`;
+        const more = (a, i, bd = '') =>
+          `<div class="menu-wrap"><button class="iconbtn${bd}" data-menu="${i}" aria-haspopup="true" aria-expanded="false" title="Mai multe" aria-label="Mai multe acțiuni">${ico('more')}</button><div class="menu" id="m${i}">${a.s === 'pub' ? `<button>${ico('eyeoff')}Retrage de pe site</button>` : `<button>${ico('send')}Publică</button>`}<hr><button class="danger">${ico('trash')}Șterge articolul</button></div></div>`;
+        document.getElementById('rows').innerHTML = ARTS.map(
+          (a, i) =>
+            `<tr><td class="t-title"><a href="#editor">${esc(a.t)}</a><small>${esc(a.c)}</small></td><td>${langs(a)}</td><td>${pill(a)}</td><td class="nowrap">${a.d}</td><td><div class="actions"><a class="iconbtn" href="#editor" title="Editează" aria-label="Editează">${ico('pencil')}</a><a class="iconbtn" href="#" title="Vezi pe site" aria-label="Vezi pe site">${ico('ext')}</a>${more(a, i)}</div></td></tr>`,
+        ).join('');
+        document.getElementById('cards').innerHTML = ARTS.map(
+          (a, i) =>
+            `<article class="card"><h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)} · ${a.d}</div><div class="row">${langs(a)}${pill(a)}</div><div class="acts"><a class="btn" href="#editor">${ico('pencil')}Editează</a><a class="iconbtn bordered" href="#" title="Vezi pe site" aria-label="Vezi pe site">${ico('ext')}</a>${more(a, 'c' + i, ' bordered')}</div></article>`,
+        ).join('');
 
-<!-- EDITOR -->
-<section class="view" id="v-editor"><div class="wrap">
-  <a class="back" href="#articles"><svg class="ico" style="width:16px;height:16px"><use href="#i-left"/></svg>Articole</a>
-  <div class="ed-head">
-    <h1>Editare articol</h1>
-    <span class="pill draft">Ciornă</span>
-    <div class="ed-actions">
-      <button class="btn"><svg class="ico"><use href="#i-save"/></svg>Salvează ciorna</button>
-      <button class="btn btn-primary"><svg class="ico"><use href="#i-send"/></svg>Publică</button>
-    </div>
-  </div>
-  <div class="ed-grid">
-    <div>
-      <div class="panel">
-        <h2>Setări</h2>
-        <div class="grid2">
-          <div class="f" style="margin:0"><label class="l" for="cat">Categorie</label><select class="select" id="cat"><option>Succesiuni</option><option>Familie</option></select></div>
-          <div class="f" style="margin:0"><label class="l" for="dt">Data publicării</label><input class="input" id="dt" type="date" value="2026-11-29"></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h2>Conținut</h2>
-        <div class="seg" role="tablist" id="seg">
-          <button class="on" data-l="ro" role="tab" aria-selected="true">RO <span class="st">✓</span></button>
-          <button data-l="ru" role="tab" aria-selected="false">RU <span class="dot" title="Modificări nesalvate"></span></button>
-          <button data-l="en" role="tab" aria-selected="false">EN <span class="st">gol</span></button>
-        </div>
-        <div id="lang-ro">
-          <div class="file"><svg class="ico"><use href="#i-file"/></svg><div>mostenirea-termen.docx<small>Încărcat azi, 18:42 · 612 cuvinte</small></div><label class="btn btn-sm" style="cursor:pointer"><svg class="ico"><use href="#i-refresh"/></svg>Înlocuiește<input type="file" accept=".docx" hidden></label></div>
-          <div class="warn"><b>2 observații</b><ul><li>Imaginile au fost redimensionate la 1600 px.</li><li>Stilul „Stil personalizat” a devenit text normal.</li></ul></div>
-          <div class="f"><label class="l" for="ti">Titlu</label><input class="input" id="ti" value="Moștenirea: de ce contează termenul de șase luni"></div>
-          <div class="f"><label class="l" for="ex">Rezumat</label><textarea class="input" id="ex">Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat.</textarea><div class="hint">Apare în lista de articole. Maximum 220 de caractere.</div></div>
-          <details><summary style="cursor:pointer;color:var(--soft);font-size:14px">Opțiuni avansate</summary><div class="f" style="margin-top:12px"><label class="l" for="sl">Adresa paginii</label><input class="input" id="sl" value="termenul-de-sase-luni"><div class="hint">otiliabotnaru.md/blog/termenul-de-sase-luni/</div></div></details>
-        </div>
-        <div id="lang-en" hidden>
-          <label class="drop"><svg class="ico"><use href="#i-upload"/></svg><b class="dz-desk">Trageți aici documentul Word</b><b class="dz-touch" hidden>Atingeți pentru a alege documentul Word</b><span>sau faceți clic pentru a alege un fișier .docx · puteți alege mai multe limbi odată</span><input type="file" accept=".docx" multiple hidden></label>
-          <p class="hint" style="text-align:center;margin-top:10px"><a href="#" style="color:var(--ink)">Descarcă modelul Word</a></p>
-        </div>
-      </div>
-      <div class="panel danger-zone">
-        <h2>Zonă periculoasă</h2>
-        <div class="dz">
-          <button class="btn btn-danger"><svg class="ico"><use href="#i-eyeoff"/></svg>Retrage de pe site</button>
-          <button class="btn btn-danger"><svg class="ico"><use href="#i-trash"/></svg>Șterge versiunea RO</button>
-          <button class="btn btn-danger"><svg class="ico"><use href="#i-trash"/></svg>Șterge articolul</button>
-        </div>
-      </div>
-    </div>
-    <div class="preview" id="preview">
-      <button class="prev-toggle" id="prevToggle" aria-expanded="true">Previzualizare <svg class="ico"><use href="#i-down"/></svg></button>
-      <div class="panel paper">
-        <h1>Moștenirea: de ce contează termenul de șase luni</h1>
-        <div class="pmeta">Succesiuni · 29 noiembrie 2026 · 3 min de citit</div>
-        <div class="body">
-          <p>După decesul unei persoane apropiate, ultimul lucru la care ne gândim sunt procedurile. Totuși, legea stabilește un termen în care moștenitorii trebuie să-și manifeste voința de a accepta moștenirea.</p>
-          <h2>Cum se acceptă moștenirea</h2>
-          <p>Există două căi principale: acceptarea expresă, la notar, și acceptarea tacită, prin intrarea în posesia bunurilor.</p>
-          <blockquote>Cel mai simplu dosar de succesiune este cel deschis la timp.</blockquote>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="savebar">
-    <button class="btn"><svg class="ico"><use href="#i-save"/></svg>Salvează</button>
-    <button class="btn btn-primary"><svg class="ico"><use href="#i-send"/></svg>Publică</button>
-  </div>
-</div></section>
+        document.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-menu]');
+          document.querySelectorAll('.menu.open').forEach((m) => {
+            if (!b || m.id !== 'm' + b.dataset.menu) {
+              m.classList.remove('open');
+              m.previousElementSibling.setAttribute('aria-expanded', 'false');
+            }
+          });
+          if (b) {
+            const m = document.getElementById('m' + b.dataset.menu);
+            const o = m.classList.toggle('open');
+            b.setAttribute('aria-expanded', o);
+          }
+          if (!e.target.closest('#drawer,#burger')) closeDrawer();
+        });
+        const drawer = document.getElementById('drawer'),
+          burger = document.getElementById('burger');
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+          burger.innerHTML = ico('menu');
+        }
+        burger.addEventListener('click', () => {
+          const o = drawer.classList.toggle('open');
+          burger.setAttribute('aria-expanded', o);
+          burger.innerHTML = ico(o ? 'x' : 'menu');
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeDrawer();
+            document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+          }
+        });
 
-<!-- MESSAGES -->
-<section class="view" id="v-messages"><div class="wrap">
-  <div class="phead"><div><h1>Mesaje</h1><p>2 necitite</p></div></div>
-  <div class="surface">
-    <article class="msg unread"><h3>Ion Popescu</h3><span class="when">azi, 14:12</span>
-      <div class="contact"><a href="#"><svg class="ico"><use href="#i-mail"/></svg>ion.popescu@exemplu.md</a><a href="#"><svg class="ico"><use href="#i-phone"/></svg>+373 69 000 000</a><span>Succesiuni</span></div>
-      <p>Bună ziua, tatăl meu a decedat acum patru luni și nu am depus încă cererea la notar. Ce documente îmi trebuie?</p>
-      <div class="acts"><button class="btn btn-sm"><svg class="ico"><use href="#i-mail-open"/></svg>Marchează citit</button><button class="btn btn-sm btn-danger"><svg class="ico"><use href="#i-trash"/></svg>Șterge</button></div></article>
-    <article class="msg"><h3>Maria Rusu</h3><span class="when">27 noiembrie</span>
-      <div class="contact"><a href="#"><svg class="ico"><use href="#i-mail"/></svg>maria.rusu@exemplu.md</a><span>Familie</span></div>
-      <p>Aș dori o consultație privind pensia de întreținere pentru copil.</p>
-      <div class="acts"><button class="btn btn-sm"><svg class="ico"><use href="#i-mail"/></svg>Marchează necitit</button><button class="btn btn-sm btn-danger"><svg class="ico"><use href="#i-trash"/></svg>Șterge</button></div></article>
-  </div>
-</div></section>
+        document.getElementById('seg').addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          document.querySelectorAll('#seg button').forEach((x) => {
+            x.classList.toggle('on', x === b);
+            x.setAttribute('aria-selected', x === b);
+          });
+          const empty = b.dataset.l === 'en';
+          document.getElementById('lang-ro').hidden = empty;
+          document.getElementById('lang-en').hidden = !empty;
+        });
+        const pt = document.getElementById('prevToggle');
+        pt.addEventListener('click', () => {
+          const c = document.getElementById('preview').classList.toggle('closed');
+          pt.setAttribute('aria-expanded', !c);
+        });
+        if (matchMedia('(hover:none)').matches) {
+          document.querySelector('.dz-desk').hidden = true;
+          document.querySelector('.dz-touch').hidden = false;
+        }
 
-<!-- USERS -->
-<section class="view" id="v-users"><div class="wrap">
-  <div class="phead"><div><h1>Utilizatori</h1><p>Conturi cu acces la panou</p></div></div>
-  <div class="two-col">
-    <form class="panel" autocomplete="off" onsubmit="return false">
-      <h2>Cont nou</h2>
-      <div class="f"><label class="l" for="nu">Nume utilizator</label><input class="input" id="nu" name="new-username" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex. maria"></div>
-      <div class="f"><label class="l" for="np">Parolă temporară</label>
-        <div class="pw"><input class="input" id="np" name="new-password" autocomplete="new-password" value="kV7-pq2M-x9Lr"><button type="button" class="iconbtn bordered" title="Generează altă parolă" aria-label="Generează altă parolă"><svg class="ico"><use href="#i-refresh"/></svg></button><button type="button" class="iconbtn bordered" title="Copiază" aria-label="Copiază parola"><svg class="ico"><use href="#i-copy"/></svg></button></div>
-        <div class="hint">Trimiteți-o colegului. Va fi obligat să o schimbe la prima autentificare.</div></div>
-      <div class="f"><label class="l" for="nr">Rol</label><select class="select" id="nr"><option>Editor — doar articole</option><option>Administrator — articole și conturi</option></select></div>
-      <button class="btn btn-primary" style="width:100%"><svg class="ico"><use href="#i-plus"/></svg>Creează contul</button>
-    </form>
-    <div class="surface ulist">
-      <div class="u"><div class="name"><span class="avatar">A</span><div>admin<span class="you">Dvs.</span><small>Ultima autentificare: azi, 18:40</small></div></div><select class="select" aria-label="Rol" disabled><option>Administrator</option></select><label class="switch"><input type="checkbox" checked disabled><span></span>Activ</label><div class="actions"><button class="iconbtn" title="Resetează parola" aria-label="Resetează parola"><svg class="ico"><use href="#i-key"/></svg></button></div></div>
-      <div class="u"><div class="name"><span class="avatar">M</span><div>maria<small>Ultima autentificare: 27 noiembrie</small></div></div><select class="select" aria-label="Rol"><option>Editor</option><option>Administrator</option></select><label class="switch"><input type="checkbox" checked><span></span>Activ</label><div class="actions"><button class="iconbtn" title="Resetează parola" aria-label="Resetează parola"><svg class="ico"><use href="#i-key"/></svg></button><button class="iconbtn" style="color:var(--danger)" title="Șterge contul" aria-label="Șterge contul"><svg class="ico"><use href="#i-trash"/></svg></button></div></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- ACCOUNT -->
-<section class="view" id="v-account"><div class="wrap" style="max-width:520px">
-  <div class="phead"><div><h1>Contul meu</h1><p>Conectat ca admin · Administrator</p></div></div>
-  <form class="panel" onsubmit="return false">
-    <h2>Schimbă parola</h2>
-    <div class="f"><label class="l" for="p0">Parola actuală</label><input class="input" id="p0" type="password" autocomplete="current-password"></div>
-    <div class="f"><label class="l" for="p1">Parola nouă</label><input class="input" id="p1" type="password" autocomplete="new-password"><div class="hint">Cel puțin 10 caractere.</div></div>
-    <button class="btn btn-primary" style="width:100%">Actualizează parola</button>
-  </form>
-  <div class="panel"><button class="btn" style="width:100%"><svg class="ico"><use href="#i-logout"/></svg>Deconectare</button></div>
-</div></section>
-<p class="demo">Referință de design pentru panoul de administrare. Datele sunt exemple.</p>
-</main>
-
-<div class="switcher" aria-label="Pagini de referință"><a href="#articles" data-v="articles">Listă</a><a href="#editor" data-v="editor">Editor</a><a href="#messages" data-v="messages">Mesaje</a><a href="#users" data-v="users">Conturi</a></div>
-
-<script>
-{
-const ARTS=[
- {t:"Test complet: diacritice ș, ț (virgulă) și ş, ţ (sedilă) în titlu — „ghilimele” & simboluri §",c:"Afaceri",l:["ro","ru","en"],s:"pub",d:"29 nov. 2026"},
- {t:"Moștenirea: de ce contează termenul de șase luni",c:"Succesiuni",l:["ro","ru"],s:"pub",d:"16 nov. 2026"},
- {t:"Divorțul: la oficiul de stare civilă sau în instanță?",c:"Familie",l:["ro"],s:"pub",d:"29 oct. 2026"},
- {t:"Pensia de întreținere pentru copii: cum se calculează",c:"Familie",l:["ro","en"],s:"draft",d:"8 oct. 2026"},
- {t:"Cumpărarea unui apartament: verificări înainte de semnare",c:"Imobiliare",l:["ro"],s:"pub",d:"26 aug. 2026"}];
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ico=n=>`<svg class="ico"><use href="#i-${n}"/></svg>`;
-const langs=a=>`<div class="langs">${["ro","ru","en"].map(x=>`<span class="lang${a.l.includes(x)?" has":""}" title="${x.toUpperCase()}${a.l.includes(x)?"":" lipsește"}">${x.toUpperCase()}</span>`).join("")}</div>`;
-const pill=a=>a.s==="pub"?`<span class="pill pub">Publicat</span>`:`<span class="pill draft">Ciornă</span>`;
-const more=(a,i,bd="")=>`<div class="menu-wrap"><button class="iconbtn${bd}" data-menu="${i}" aria-haspopup="true" aria-expanded="false" title="Mai multe" aria-label="Mai multe acțiuni">${ico("more")}</button><div class="menu" id="m${i}">${a.s==="pub"?`<button>${ico("eyeoff")}Retrage de pe site</button>`:`<button>${ico("send")}Publică</button>`}<hr><button class="danger">${ico("trash")}Șterge articolul</button></div></div>`;
-document.getElementById("rows").innerHTML=ARTS.map((a,i)=>`<tr><td class="t-title"><a href="#editor">${esc(a.t)}</a><small>${esc(a.c)}</small></td><td>${langs(a)}</td><td>${pill(a)}</td><td class="nowrap">${a.d}</td><td><div class="actions"><a class="iconbtn" href="#editor" title="Editează" aria-label="Editează">${ico("pencil")}</a><a class="iconbtn" href="#" title="Vezi pe site" aria-label="Vezi pe site">${ico("ext")}</a>${more(a,i)}</div></td></tr>`).join("");
-document.getElementById("cards").innerHTML=ARTS.map((a,i)=>`<article class="card"><h3>${esc(a.t)}</h3><div class="meta">${esc(a.c)} · ${a.d}</div><div class="row">${langs(a)}${pill(a)}</div><div class="acts"><a class="btn" href="#editor">${ico("pencil")}Editează</a><a class="iconbtn bordered" href="#" title="Vezi pe site" aria-label="Vezi pe site">${ico("ext")}</a>${more(a,"c"+i," bordered")}</div></article>`).join("");
-
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-menu]");
-  document.querySelectorAll(".menu.open").forEach(m=>{if(!b||m.id!=="m"+b.dataset.menu){m.classList.remove("open");m.previousElementSibling.setAttribute("aria-expanded","false")}});
-  if(b){const m=document.getElementById("m"+b.dataset.menu);const o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)}
-  if(!e.target.closest("#drawer,#burger"))closeDrawer();
-});
-const drawer=document.getElementById("drawer"),burger=document.getElementById("burger");
-function closeDrawer(){drawer.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.innerHTML=ico("menu")}
-burger.addEventListener("click",()=>{const o=drawer.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.innerHTML=ico(o?"x":"menu")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();document.querySelectorAll(".menu.open").forEach(m=>m.classList.remove("open"))}});
-
-document.getElementById("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll("#seg button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});
-  const empty=b.dataset.l==="en";document.getElementById("lang-ro").hidden=empty;document.getElementById("lang-en").hidden=!empty});
-const pt=document.getElementById("prevToggle");pt.addEventListener("click",()=>{const c=document.getElementById("preview").classList.toggle("closed");pt.setAttribute("aria-expanded",!c)});
-if(matchMedia("(hover:none)").matches){document.querySelector(".dz-desk").hidden=true;document.querySelector(".dz-touch").hidden=false}
-
-const VIEWS=["articles","editor","messages","users","account"];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"articles";
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-  const navV=v==="editor"?"articles":v;
-  document.querySelectorAll(".nav a,.drawer a").forEach(a=>a.classList.toggle("on",a.dataset.v===navV));
-  document.querySelectorAll(".switcher a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
-  closeDrawer();scrollTo(0,0)}
-addEventListener("hashchange",route);route();
-}
-</script>
-</body>
+        const VIEWS = ['articles', 'editor', 'messages', 'users', 'account'];
+        function route() {
+          const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'articles';
+          document
+            .querySelectorAll('.view')
+            .forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
+          const navV = v === 'editor' ? 'articles' : v;
+          document
+            .querySelectorAll('.nav a,.drawer a')
+            .forEach((a) => a.classList.toggle('on', a.dataset.v === navV));
+          document
+            .querySelectorAll('.switcher a')
+            .forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+          closeDrawer();
+          scrollTo(0, 0);
+        }
+        addEventListener('hashchange', route);
+        route();
+      }
+    </script>
+  </body>
 </html>

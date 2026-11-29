@@ -1,477 +1,1676 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otilia Botnaru — Avocat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: quiet, exact, confident — a private practice with nothing to prove.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Otilia Botnaru — Avocat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: quiet, exact, confident — a private practice with nothing to prove.
    IDEA: a clean sheet of letterhead: white paper, one ink, generous margins.
    PICTURE: her name set very large in a light weight; the "OB" monogram as a plain navy square.
    COLOUR and TYPE: white page, royal-navy blue for the name, headings, logo and buttons, near-black text, cool grey rules; Jost alone, weights 300 to 500.
    LAYOUT: wide white space, hairline grids instead of cards; no dark bands, the closing band and footer sit on a pale blue-grey. */
-:root{color-scheme:light;
-  --bg:#FFFFFF;--bg2:#F3F6FB;
-  --ink:#1D4384;--text:#232A36;--soft:#5D6676;--rule:#E1E6EE;
-  --tint:#E8EEF8;--focus:#2D6BD8}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
-html{background:#fff}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 "Jost",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{color:var(--ink);font-weight:400;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(32px,4vw,46px);font-weight:300}
-h3{font-size:22px;line-height:1.3}
-p{margin:0 0 1em}
-a{color:inherit}
-strong,b{font-weight:500}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
-.band{padding-block:clamp(64px,9vw,128px)}
-.lead{font-size:19px;color:var(--soft);max-width:58ch;font-weight:300}
-.muted{color:var(--soft)}
-.small{font-size:14.5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;font:500 15.5px "Jost",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);transition:background .2s,color .2s;letter-spacing:.01em}
-.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:transparent;color:var(--ink)}
-.btn-ghost{background:transparent;color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
-.btn-shell{background:var(--ink);color:#fff;border-color:var(--ink)}.btn-shell:hover{background:transparent;color:var(--ink)}
-.link{font-weight:500;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px;text-decoration-thickness:1px}.link:hover{text-decoration-color:currentColor}
-.mark{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--ink);color:#fff;font:500 14px/1 "Jost",sans-serif;letter-spacing:.08em;flex:none}
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg2: #f3f6fb;
+        --ink: #1d4384;
+        --text: #232a36;
+        --soft: #5d6676;
+        --rule: #e1e6ee;
+        --tint: #e8eef8;
+        --focus: #2d6bd8;
+      }
+      :root,
+      :root[data-theme='light'],
+      :root[data-theme='dark'] {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 90px;
+      }
+      html {
+        background: #fff;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          400 17px/1.7 'Jost',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        color: var(--ink);
+        font-weight: 400;
+        line-height: 1.1;
+        text-wrap: balance;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 300;
+      }
+      h3 {
+        font-size: 22px;
+        line-height: 1.3;
+      }
+      p {
+        margin: 0 0 1em;
+      }
+      a {
+        color: inherit;
+      }
+      strong,
+      b {
+        font-weight: 500;
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 max(5vw, 20px);
+      }
+      .band {
+        padding-block: clamp(64px, 9vw, 128px);
+      }
+      .lead {
+        font-size: 19px;
+        color: var(--soft);
+        max-width: 58ch;
+        font-weight: 300;
+      }
+      .muted {
+        color: var(--soft);
+      }
+      .small {
+        font-size: 14.5px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 28px;
+        font:
+          500 15.5px 'Jost',
+          sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--ink);
+        transition:
+          background 0.2s,
+          color 0.2s;
+        letter-spacing: 0.01em;
+      }
+      .btn-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-ink:hover {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn-ghost:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-shell {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      .btn-shell:hover {
+        background: transparent;
+        color: var(--ink);
+      }
+      .link {
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+        text-underline-offset: 6px;
+        text-decoration-thickness: 1px;
+      }
+      .link:hover {
+        text-decoration-color: currentColor;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: var(--ink);
+        color: #fff;
+        font:
+          500 14px/1 'Jost',
+          sans-serif;
+        letter-spacing: 0.08em;
+        flex: none;
+      }
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid rgba(29,67,132,.1);box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
-.bar{display:flex;align-items:center;gap:32px;height:78px}
-.brand{display:flex;align-items:center;gap:16px;text-decoration:none;margin-right:auto}
-.brand b{font-size:20px;font-weight:400;white-space:nowrap;display:block;line-height:1.2}
-nav.main{display:flex;gap:6px}
-nav.main a{white-space:nowrap;padding:10px 12px;text-decoration:none;font-size:15.5px;color:var(--soft)}
-nav.main a:hover{color:var(--ink)}
-nav.main a[aria-current=page]{color:var(--ink);font-weight:500}
-.lang{display:flex;gap:2px}
-.lang button{background:none;border:0;color:var(--soft);font:400 14px "Jost",sans-serif;padding:6px 8px;cursor:pointer;min-height:36px}
-.lang button.on{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:5px}
-.bar .cta{white-space:nowrap;min-height:44px}
-.menu-btn{display:none;background:rgba(255,255,255,.4);border:1px solid var(--rule);color:var(--ink);width:46px;height:46px;cursor:pointer}
-@media(max-width:1420px){.bar .cta{display:none}}
-@media(max-width:960px){
-  nav.main{position:absolute;top:78px;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid rgba(29,67,132,.1);padding:8px max(5vw,20px) 20px;display:none}
-  nav.main.open{display:flex}
-  nav.main a{padding:15px 0;font-size:18px;border-bottom:1px solid var(--rule)}
-  .menu-btn{display:block}
-}
-@media(max-width:520px){.lang{display:none}}
+      /* header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.5);
+        -webkit-backdrop-filter: blur(20px) saturate(170%);
+        backdrop-filter: blur(20px) saturate(170%);
+        border-bottom: 1px solid rgba(29, 67, 132, 0.1);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        height: 78px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .brand b {
+        font-size: 20px;
+        font-weight: 400;
+        white-space: nowrap;
+        display: block;
+        line-height: 1.2;
+      }
+      nav.main {
+        display: flex;
+        gap: 6px;
+      }
+      nav.main a {
+        white-space: nowrap;
+        padding: 10px 12px;
+        text-decoration: none;
+        font-size: 15.5px;
+        color: var(--soft);
+      }
+      nav.main a:hover {
+        color: var(--ink);
+      }
+      nav.main a[aria-current='page'] {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .lang {
+        display: flex;
+        gap: 2px;
+      }
+      .lang button {
+        background: none;
+        border: 0;
+        color: var(--soft);
+        font:
+          400 14px 'Jost',
+          sans-serif;
+        padding: 6px 8px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .lang button.on {
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      .bar .cta {
+        white-space: nowrap;
+        min-height: 44px;
+      }
+      .menu-btn {
+        display: none;
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid var(--rule);
+        color: var(--ink);
+        width: 46px;
+        height: 46px;
+        cursor: pointer;
+      }
+      @media (max-width: 1420px) {
+        .bar .cta {
+          display: none;
+        }
+      }
+      @media (max-width: 960px) {
+        nav.main {
+          position: absolute;
+          top: 78px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: rgba(255, 255, 255, 0.72);
+          -webkit-backdrop-filter: blur(20px) saturate(170%);
+          backdrop-filter: blur(20px) saturate(170%);
+          border-bottom: 1px solid rgba(29, 67, 132, 0.1);
+          padding: 8px max(5vw, 20px) 20px;
+          display: none;
+        }
+        nav.main.open {
+          display: flex;
+        }
+        nav.main a {
+          padding: 15px 0;
+          font-size: 18px;
+          border-bottom: 1px solid var(--rule);
+        }
+        .menu-btn {
+          display: block;
+        }
+      }
+      @media (max-width: 520px) {
+        .lang {
+          display: none;
+        }
+      }
 
-/* hero */
-.hero{padding:clamp(64px,10vw,140px) 0 0}
-.hero .role{font-size:16px;color:var(--soft);margin-bottom:20px}
-.hero h1{font-size:clamp(58px,11vw,152px);font-weight:300;line-height:.95;letter-spacing:-.035em}
-.hero .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;margin-top:clamp(40px,5vw,64px);padding-top:32px;border-top:1px solid var(--ink)}
-.hero .under p{font-size:20px;font-weight:300;color:var(--soft);max-width:48ch;margin:0}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-@media(max-width:820px){.hero .under{grid-template-columns:1fr;gap:28px}.hero .acts{justify-content:flex-start}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.facts div{padding:26px 28px 26px 0;font-size:15px;color:var(--soft)}
-.facts div+div{padding-left:28px;border-left:1px solid var(--rule)}
-.facts b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
-@media(max-width:760px){.facts{grid-template-columns:1fr}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+      /* hero */
+      .hero {
+        padding: clamp(64px, 10vw, 140px) 0 0;
+      }
+      .hero .role {
+        font-size: 16px;
+        color: var(--soft);
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-size: clamp(58px, 11vw, 152px);
+        font-weight: 300;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+      }
+      .hero .under {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 48px;
+        align-items: end;
+        margin-top: clamp(40px, 5vw, 64px);
+        padding-top: 32px;
+        border-top: 1px solid var(--ink);
+      }
+      .hero .under p {
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--soft);
+        max-width: 48ch;
+        margin: 0;
+      }
+      .hero .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: flex-end;
+      }
+      @media (max-width: 820px) {
+        .hero .under {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .hero .acts {
+          justify-content: flex-start;
+        }
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: clamp(56px, 7vw, 96px);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .facts div {
+        padding: 26px 28px 26px 0;
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .facts div + div {
+        padding-left: 28px;
+        border-left: 1px solid var(--rule);
+      }
+      .facts b {
+        display: block;
+        color: var(--ink);
+        font-size: 17px;
+        margin-bottom: 2px;
+      }
+      @media (max-width: 760px) {
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .facts div + div {
+          padding-left: 0;
+          border-left: 0;
+          border-top: 1px solid var(--rule);
+        }
+      }
 
-/* section heads */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
-.head p{margin:0}
-@media(max-width:820px){.head{grid-template-columns:1fr;gap:18px;margin-bottom:40px}}
+      /* section heads */
+      .head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: end;
+        margin-bottom: 56px;
+      }
+      .head p {
+        margin: 0;
+      }
+      @media (max-width: 820px) {
+        .head {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          margin-bottom: 40px;
+        }
+      }
 
-/* practice grid */
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.cell{display:flex;flex-direction:column;padding:34px 32px 30px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;transition:background .2s}
-.cell:hover{background:var(--bg2)}
-.cell h3{margin-bottom:12px}
-.cell p{color:var(--soft);font-size:15.5px;margin-bottom:24px}
-.cell span{margin-top:auto;font-size:14.5px;font-weight:500}
-@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.grid3{grid-template-columns:1fr}.cell{padding:26px 22px}}
+      /* practice grid */
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--rule);
+        border-left: 1px solid var(--rule);
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        padding: 34px 32px 30px;
+        border-right: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .cell:hover {
+        background: var(--bg2);
+      }
+      .cell h3 {
+        margin-bottom: 12px;
+      }
+      .cell p {
+        color: var(--soft);
+        font-size: 15.5px;
+        margin-bottom: 24px;
+      }
+      .cell span {
+        margin-top: auto;
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      @media (max-width: 900px) {
+        .grid3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 580px) {
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .cell {
+          padding: 26px 22px;
+        }
+      }
 
-/* steps */
-.paper2{background:var(--bg2)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.step{padding-top:24px;border-top:1px solid var(--ink)}
-.step .n{font-size:15px;color:var(--soft);display:block;margin-bottom:28px}
-.step h3{margin-bottom:10px}
-.step p{color:var(--soft);font-size:15.5px}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.steps{grid-template-columns:1fr}}
+      /* steps */
+      .paper2 {
+        background: var(--bg2);
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .step {
+        padding-top: 24px;
+        border-top: 1px solid var(--ink);
+      }
+      .step .n {
+        font-size: 15px;
+        color: var(--soft);
+        display: block;
+        margin-bottom: 28px;
+      }
+      .step h3 {
+        margin-bottom: 10px;
+      }
+      .step p {
+        color: var(--soft);
+        font-size: 15.5px;
+      }
+      @media (max-width: 900px) {
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 540px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
 
-/* blog */
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
-.post{display:flex;flex-direction:column;text-decoration:none;border-top:1px solid var(--rule);padding-top:24px}
-.post .meta{font-size:14px;color:var(--soft);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-.post h3{font-size:23px;margin-bottom:12px}
-.post p{color:var(--soft);font-size:15.5px;margin-bottom:20px}
-.post .more{margin-top:auto;font-size:14.5px;font-weight:500}
-.post:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-@media(max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.posts{grid-template-columns:1fr}}
-.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;padding:16px 0 56px;border-bottom:1px solid var(--rule);margin-bottom:48px;text-decoration:none}
-.feature .post{border:0;padding:0}
-.feature h2{font-size:clamp(32px,4vw,46px)}
-.feature p{color:var(--soft);font-size:18px;font-weight:300}
-.feature:hover h2{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
-@media(max-width:820px){.feature{grid-template-columns:1fr;gap:16px}}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:40px}
-.chip{background:none;border:1px solid var(--rule);color:var(--soft);padding:0 18px;min-height:42px;font:400 14.5px "Jost",sans-serif;cursor:pointer}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.search{margin-left:auto;min-height:44px;width:min(100%,280px);padding:0 2px;border:0;border-bottom:1px solid var(--soft);background:transparent;color:var(--text);font:16px "Jost",sans-serif}
-.search:focus{outline:none;border-bottom-color:var(--ink)}
-@media(max-width:600px){.search{margin-left:0;width:100%}}
-.empty{padding:40px 0;color:var(--soft)}
+      /* blog */
+      .posts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 48px 40px;
+      }
+      .post {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        border-top: 1px solid var(--rule);
+        padding-top: 24px;
+      }
+      .post .meta {
+        font-size: 14px;
+        color: var(--soft);
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .post h3 {
+        font-size: 23px;
+        margin-bottom: 12px;
+      }
+      .post p {
+        color: var(--soft);
+        font-size: 15.5px;
+        margin-bottom: 20px;
+      }
+      .post .more {
+        margin-top: auto;
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .post:hover h3 {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 1px;
+      }
+      @media (max-width: 900px) {
+        .posts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .posts {
+          grid-template-columns: 1fr;
+        }
+      }
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 48px;
+        padding: 16px 0 56px;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 48px;
+        text-decoration: none;
+      }
+      .feature .post {
+        border: 0;
+        padding: 0;
+      }
+      .feature h2 {
+        font-size: clamp(32px, 4vw, 46px);
+      }
+      .feature p {
+        color: var(--soft);
+        font-size: 18px;
+        font-weight: 300;
+      }
+      .feature:hover h2 {
+        text-decoration: underline;
+        text-underline-offset: 8px;
+        text-decoration-thickness: 1px;
+      }
+      @media (max-width: 820px) {
+        .feature {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+      .chip {
+        background: none;
+        border: 1px solid var(--rule);
+        color: var(--soft);
+        padding: 0 18px;
+        min-height: 42px;
+        font:
+          400 14.5px 'Jost',
+          sans-serif;
+        cursor: pointer;
+      }
+      .chip:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .chip.on {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .search {
+        margin-left: auto;
+        min-height: 44px;
+        width: min(100%, 280px);
+        padding: 0 2px;
+        border: 0;
+        border-bottom: 1px solid var(--soft);
+        background: transparent;
+        color: var(--text);
+        font:
+          16px 'Jost',
+          sans-serif;
+      }
+      .search:focus {
+        outline: none;
+        border-bottom-color: var(--ink);
+      }
+      @media (max-width: 600px) {
+        .search {
+          margin-left: 0;
+          width: 100%;
+        }
+      }
+      .empty {
+        padding: 40px 0;
+        color: var(--soft);
+      }
 
-/* article */
-.article{max-width:700px;margin:0 auto}
-.article .back{display:inline-block;font-size:15px;color:var(--soft);margin-bottom:40px;text-decoration:none}
-.article .back:hover{color:var(--ink)}
-.article h1{font-size:clamp(36px,5vw,56px);font-weight:300;margin-bottom:24px;letter-spacing:-.02em}
-.article .meta{color:var(--soft);font-size:15px;display:flex;gap:20px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:40px}
-.body{font-size:18px;line-height:1.8}
-.body h2{font-size:28px;font-weight:400;margin:48px 0 14px}
-.body h3{font-size:22px;margin:32px 0 10px}
-.body ul,.body ol{padding-left:1.2em;margin:0 0 1.2em}.body li{margin-bottom:.45em}
-.body blockquote{margin:36px 0;padding:0 0 0 24px;border-left:2px solid var(--ink);font-size:22px;font-weight:300;line-height:1.5}
-.body table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 1.4em}
-.body td,.body th{border-bottom:1px solid var(--rule);padding:12px 8px;text-align:left;vertical-align:top}
-.body th{font-weight:500}
-.body img{max-width:100%;height:auto}
-.note{margin-top:48px;padding:24px 26px;background:var(--bg2);font-size:15px;color:var(--soft)}
-.signoff{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:28px;border-top:1px solid var(--rule)}
-.signoff b{display:block;font-size:17px}
+      /* article */
+      .article {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .article .back {
+        display: inline-block;
+        font-size: 15px;
+        color: var(--soft);
+        margin-bottom: 40px;
+        text-decoration: none;
+      }
+      .article .back:hover {
+        color: var(--ink);
+      }
+      .article h1 {
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 300;
+        margin-bottom: 24px;
+        letter-spacing: -0.02em;
+      }
+      .article .meta {
+        color: var(--soft);
+        font-size: 15px;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 40px;
+      }
+      .body {
+        font-size: 18px;
+        line-height: 1.8;
+      }
+      .body h2 {
+        font-size: 28px;
+        font-weight: 400;
+        margin: 48px 0 14px;
+      }
+      .body h3 {
+        font-size: 22px;
+        margin: 32px 0 10px;
+      }
+      .body ul,
+      .body ol {
+        padding-left: 1.2em;
+        margin: 0 0 1.2em;
+      }
+      .body li {
+        margin-bottom: 0.45em;
+      }
+      .body blockquote {
+        margin: 36px 0;
+        padding: 0 0 0 24px;
+        border-left: 2px solid var(--ink);
+        font-size: 22px;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+      .body table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 16px;
+        margin: 0 0 1.4em;
+      }
+      .body td,
+      .body th {
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .body th {
+        font-weight: 500;
+      }
+      .body img {
+        max-width: 100%;
+        height: auto;
+      }
+      .note {
+        margin-top: 48px;
+        padding: 24px 26px;
+        background: var(--bg2);
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .signoff {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 48px;
+        padding-top: 28px;
+        border-top: 1px solid var(--rule);
+      }
+      .signoff b {
+        display: block;
+        font-size: 17px;
+      }
 
-/* inner pages */
-.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
-.split-c{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-@media(max-width:860px){.split,.split-c{grid-template-columns:1fr}}
-.pagehead{padding-top:clamp(64px,8vw,110px);padding-bottom:clamp(40px,5vw,60px);background:linear-gradient(var(--rule),var(--rule)) bottom center/calc(100% - 2*max(5vw,20px)) 1px no-repeat}
-.pagehead h1{font-size:clamp(46px,7vw,88px);font-weight:300;letter-spacing:-.03em;margin-bottom:22px}
-.quote{font-size:clamp(24px,2.8vw,32px);font-weight:300;line-height:1.4;text-wrap:balance}
-.vals{border-top:1px solid var(--ink)}
-.vals div{padding:24px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px}
-.vals b{font-size:19px}
-.vals p{margin:0;color:var(--soft)}
-@media(max-width:560px){.vals div{grid-template-columns:1fr;gap:6px}}
-.area{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);padding:52px 0;border-bottom:1px solid var(--rule)}
-.area h2{font-size:clamp(28px,3.2vw,38px)}
-.area ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.area li{padding:13px 0;border-top:1px solid var(--rule);font-size:16px}
-@media(max-width:820px){.area{grid-template-columns:1fr}.area ul{grid-template-columns:1fr}}
+      /* inner pages */
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 6vw, 96px);
+      }
+      .split-c {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      }
+      @media (max-width: 860px) {
+        .split,
+        .split-c {
+          grid-template-columns: 1fr;
+        }
+      }
+      .pagehead {
+        padding-top: clamp(64px, 8vw, 110px);
+        padding-bottom: clamp(40px, 5vw, 60px);
+        background: linear-gradient(var(--rule), var(--rule)) bottom
+          center/calc(100% - 2 * max(5vw, 20px)) 1px no-repeat;
+      }
+      .pagehead h1 {
+        font-size: clamp(46px, 7vw, 88px);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        margin-bottom: 22px;
+      }
+      .quote {
+        font-size: clamp(24px, 2.8vw, 32px);
+        font-weight: 300;
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+      .vals {
+        border-top: 1px solid var(--ink);
+      }
+      .vals div {
+        padding: 24px 0;
+        border-bottom: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .vals b {
+        font-size: 19px;
+      }
+      .vals p {
+        margin: 0;
+        color: var(--soft);
+      }
+      @media (max-width: 560px) {
+        .vals div {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+      .area {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(24px, 5vw, 80px);
+        padding: 52px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .area h2 {
+        font-size: clamp(28px, 3.2vw, 38px);
+      }
+      .area ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 32px;
+      }
+      .area li {
+        padding: 13px 0;
+        border-top: 1px solid var(--rule);
+        font-size: 16px;
+      }
+      @media (max-width: 820px) {
+        .area {
+          grid-template-columns: 1fr;
+        }
+        .area ul {
+          grid-template-columns: 1fr;
+        }
+      }
 
-/* contact */
-form .f{display:grid;gap:6px;margin-bottom:22px}
-label{font-size:14.5px;font-weight:500}
-input,select,textarea{font:16px "Jost",sans-serif;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--soft);padding:10px 0;min-height:46px;border-radius:0;width:100%}
-select{background:var(--bg)}
-textarea{min-height:130px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-bottom:1px solid var(--ink);box-shadow:0 1px 0 var(--ink)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-@media(max-width:600px){.two{grid-template-columns:1fr;gap:0}}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:400;color:var(--soft);margin:6px 0 26px}
-.check input{width:20px;min-height:20px;height:20px;margin-top:3px;accent-color:#1D4384;flex:none}
-.err{color:#A12B2B;font-size:14px}
-.ok{padding:32px;border:1px solid var(--ink)}
-.ok h3{margin-bottom:8px}
-.card{border-left:1px solid var(--rule);padding-left:clamp(24px,4vw,56px)}
-.card dl{margin:0;display:grid;gap:26px}
-.card dt{font-size:14px;color:var(--soft);margin-bottom:2px}
-.card dd{margin:0;font-size:20px}
-.card .ph{font-size:13.5px;color:var(--soft);margin-top:32px}
-@media(max-width:860px){.card{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:32px}}
-details{border-bottom:1px solid var(--rule)}
-details:first-of-type{border-top:1px solid var(--ink)}
-summary{cursor:pointer;padding:22px 40px 22px 0;font-size:19px;list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:26px;font-weight:300;color:var(--soft);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft);padding-bottom:18px;max-width:64ch}
+      /* contact */
+      form .f {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 22px;
+      }
+      label {
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      input,
+      select,
+      textarea {
+        font:
+          16px 'Jost',
+          sans-serif;
+        color: var(--text);
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--soft);
+        padding: 10px 0;
+        min-height: 46px;
+        border-radius: 0;
+        width: 100%;
+      }
+      select {
+        background: var(--bg);
+      }
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-bottom: 1px solid var(--ink);
+        box-shadow: 0 1px 0 var(--ink);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 28px;
+      }
+      @media (max-width: 600px) {
+        .two {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+      }
+      .check {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--soft);
+        margin: 6px 0 26px;
+      }
+      .check input {
+        width: 20px;
+        min-height: 20px;
+        height: 20px;
+        margin-top: 3px;
+        accent-color: #1d4384;
+        flex: none;
+      }
+      .err {
+        color: #a12b2b;
+        font-size: 14px;
+      }
+      .ok {
+        padding: 32px;
+        border: 1px solid var(--ink);
+      }
+      .ok h3 {
+        margin-bottom: 8px;
+      }
+      .card {
+        border-left: 1px solid var(--rule);
+        padding-left: clamp(24px, 4vw, 56px);
+      }
+      .card dl {
+        margin: 0;
+        display: grid;
+        gap: 26px;
+      }
+      .card dt {
+        font-size: 14px;
+        color: var(--soft);
+        margin-bottom: 2px;
+      }
+      .card dd {
+        margin: 0;
+        font-size: 20px;
+      }
+      .card .ph {
+        font-size: 13.5px;
+        color: var(--soft);
+        margin-top: 32px;
+      }
+      @media (max-width: 860px) {
+        .card {
+          border-left: 0;
+          padding-left: 0;
+          border-top: 1px solid var(--rule);
+          padding-top: 32px;
+        }
+      }
+      details {
+        border-bottom: 1px solid var(--rule);
+      }
+      details:first-of-type {
+        border-top: 1px solid var(--ink);
+      }
+      summary {
+        cursor: pointer;
+        padding: 22px 40px 22px 0;
+        font-size: 19px;
+        list-style: none;
+        position: relative;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '+';
+        position: absolute;
+        right: 4px;
+        top: 16px;
+        font-size: 26px;
+        font-weight: 300;
+        color: var(--soft);
+        transition: transform 0.2s;
+      }
+      details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      details p {
+        color: var(--soft);
+        padding-bottom: 18px;
+        max-width: 64ch;
+      }
 
-/* cta band */
-.ctaband{background:var(--tint);color:var(--text)}
-.ctaband .wrap{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
-.ctaband h2{max-width:20ch}
-.ctaband p{color:var(--soft);margin:16px 0 0;max-width:50ch;font-weight:300}
+      /* cta band */
+      .ctaband {
+        background: var(--tint);
+        color: var(--text);
+      }
+      .ctaband .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .ctaband h2 {
+        max-width: 20ch;
+      }
+      .ctaband p {
+        color: var(--soft);
+        margin: 16px 0 0;
+        max-width: 50ch;
+        font-weight: 300;
+      }
 
-/* admin */
-.drop{display:block;border:1px dashed var(--soft);padding:52px 28px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
-.drop:hover,.drop.over{border-color:var(--ink);background:var(--bg2)}
-.drop h3{margin-bottom:6px}
-.drop input{display:none}
-.adm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;margin-top:48px}
-@media(max-width:900px){.adm{grid-template-columns:1fr}}
-.preview{border:1px solid var(--rule);padding:clamp(20px,3vw,36px);max-height:640px;overflow:auto}
-.preview .body{font-size:16.5px}
-.list{border-top:1px solid var(--ink);margin-top:16px}
-.list div{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
-.list button{background:none;border:1px solid var(--rule);color:var(--soft);min-height:38px;padding:0 14px;cursor:pointer;font:14px "Jost",sans-serif}
-.list button:hover{border-color:var(--ink);color:var(--ink)}
-.tag{font-size:13px;color:var(--soft);white-space:nowrap}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:14px 22px;font-size:15px;opacity:0;transition:.3s;pointer-events:none;z-index:50;max-width:90vw}
-.toast.on{opacity:1;transform:translateX(-50%)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+      /* admin */
+      .drop {
+        display: block;
+        border: 1px dashed var(--soft);
+        padding: 52px 28px;
+        text-align: center;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .drop:hover,
+      .drop.over {
+        border-color: var(--ink);
+        background: var(--bg2);
+      }
+      .drop h3 {
+        margin-bottom: 6px;
+      }
+      .drop input {
+        display: none;
+      }
+      .adm {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 56px;
+        margin-top: 48px;
+      }
+      @media (max-width: 900px) {
+        .adm {
+          grid-template-columns: 1fr;
+        }
+      }
+      .preview {
+        border: 1px solid var(--rule);
+        padding: clamp(20px, 3vw, 36px);
+        max-height: 640px;
+        overflow: auto;
+      }
+      .preview .body {
+        font-size: 16.5px;
+      }
+      .list {
+        border-top: 1px solid var(--ink);
+        margin-top: 16px;
+      }
+      .list div {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
+        font-size: 15.5px;
+      }
+      .list button {
+        background: none;
+        border: 1px solid var(--rule);
+        color: var(--soft);
+        min-height: 38px;
+        padding: 0 14px;
+        cursor: pointer;
+        font:
+          14px 'Jost',
+          sans-serif;
+      }
+      .list button:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .tag {
+        font-size: 13px;
+        color: var(--soft);
+        white-space: nowrap;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 14px 22px;
+        font-size: 15px;
+        opacity: 0;
+        transition: 0.3s;
+        pointer-events: none;
+        z-index: 50;
+        max-width: 90vw;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translateX(-50%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
 
-/* footer */
-footer{background:var(--bg2);color:var(--soft);font-size:15px;border-top:1px solid var(--rule)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:40px;padding-top:72px;padding-bottom:40px}
-footer .fb{display:flex;align-items:center;gap:16px;color:var(--ink);font-size:20px;margin-bottom:16px}
-footer h4{color:var(--ink);font:500 15px "Jost",sans-serif;margin:0 0 12px}
-footer a{display:block;text-decoration:none;padding:5px 0}footer a:hover{color:var(--ink)}
-footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px}
-@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
-.view{display:none}.view.on{display:block}
-</style>
-</head>
-<body>
+      /* footer */
+      footer {
+        background: var(--bg2);
+        color: var(--soft);
+        font-size: 15px;
+        border-top: 1px solid var(--rule);
+      }
+      footer .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        padding-top: 72px;
+        padding-bottom: 40px;
+      }
+      footer .fb {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: var(--ink);
+        font-size: 20px;
+        margin-bottom: 16px;
+      }
+      footer h4 {
+        color: var(--ink);
+        font:
+          500 15px 'Jost',
+          sans-serif;
+        margin: 0 0 12px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 5px 0;
+      }
+      footer a:hover {
+        color: var(--ink);
+      }
+      footer .legal {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--rule);
+        padding-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13.5px;
+      }
+      @media (max-width: 760px) {
+        footer .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .view {
+        display: none;
+      }
+      .view.on {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#acasa" aria-label="Otilia Botnaru, pagina principală">
+          <span class="mark" aria-hidden="true">OB</span>
+          <b>Otilia Botnaru</b>
+        </a>
+        <nav class="main" id="nav" aria-label="Navigare principală">
+          <a href="#acasa" data-r="acasa">Acasă</a>
+          <a href="#despre" data-r="despre">Despre mine</a>
+          <a href="#domenii" data-r="domenii">Domenii de practică</a>
+          <a href="#blog" data-r="blog">Blog juridic</a>
+          <a href="#contact" data-r="contact">Contact</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Limba site-ului">
+          <button class="on" aria-pressed="true">RO</button
+          ><button aria-pressed="false" data-soon>RU</button
+          ><button aria-pressed="false" data-soon>EN</button>
+        </div>
+        <a class="btn btn-ink cta" href="#contact">Programează o consultație</a>
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Deschide meniul"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#acasa" aria-label="Otilia Botnaru, pagina principală">
-      <span class="mark" aria-hidden="true">OB</span>
-      <b>Otilia Botnaru</b>
-    </a>
-    <nav class="main" id="nav" aria-label="Navigare principală">
-      <a href="#acasa" data-r="acasa">Acasă</a>
-      <a href="#despre" data-r="despre">Despre mine</a>
-      <a href="#domenii" data-r="domenii">Domenii de practică</a>
-      <a href="#blog" data-r="blog">Blog juridic</a>
-      <a href="#contact" data-r="contact">Contact</a>
-    </nav>
-    <div class="lang" role="group" aria-label="Limba site-ului">
-      <button class="on" aria-pressed="true">RO</button><button aria-pressed="false" data-soon>RU</button><button aria-pressed="false" data-soon>EN</button>
-    </div>
-    <a class="btn btn-ink cta" href="#contact">Programează o consultație</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Deschide meniul">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.5"/></svg>
-    </button>
-  </div>
-</header>
+    <main>
+      <!-- ACASĂ -->
+      <section class="view" id="v-acasa">
+        <div class="hero">
+          <div class="wrap">
+            <div class="role">Cabinet de avocat în Chișinău</div>
+            <h1>Otilia Botnaru</h1>
+            <div class="under">
+              <p>
+                Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în
+                afaceri. Vă explic clar opțiunile și vă reprezint ferm, de la prima consultație până
+                la soluția finală.
+              </p>
+              <div class="acts">
+                <a class="btn btn-ink" href="#contact">Programează o consultație</a>
+                <a class="btn btn-ghost" href="#domenii">Domenii de practică</a>
+              </div>
+            </div>
+            <div class="facts">
+              <div><b>Consultații în română și rusă</b>La birou, telefonic sau online</div>
+              <div><b>Răspuns în 24 de ore</b>În zilele lucrătoare, la orice solicitare</div>
+              <div>
+                <b>Confidențialitate deplină</b>Secretul profesional protejează tot ce îmi spuneți
+              </div>
+            </div>
+          </div>
+        </div>
 
-<main>
-<!-- ACASĂ -->
-<section class="view" id="v-acasa">
-  <div class="hero">
-    <div class="wrap">
-      <div class="role">Cabinet de avocat în Chișinău</div>
-      <h1>Otilia Botnaru</h1>
-      <div class="under">
-        <p>Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în afaceri. Vă explic clar opțiunile și vă reprezint ferm, de la prima consultație până la soluția finală.</p>
-        <div class="acts">
-          <a class="btn btn-ink" href="#contact">Programează o consultație</a>
-          <a class="btn btn-ghost" href="#domenii">Domenii de practică</a>
+        <section class="band">
+          <div class="wrap">
+            <div class="head">
+              <h2>Domenii în care vă pot ajuta</h2>
+              <p class="lead">
+                Fiecare dosar începe cu o întrebare simplă: ce rezultat vă doriți? De acolo
+                construim împreună strategia potrivită.
+              </p>
+            </div>
+            <div class="grid3" id="homeAreas"></div>
+          </div>
+        </section>
+
+        <section class="band paper2">
+          <div class="wrap">
+            <div class="head">
+              <h2>Cum lucrăm împreună</h2>
+              <p class="lead">
+                Un proces clar, fără surprize, în care știți în orice moment ce urmează și cât
+                costă.
+              </p>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <span class="n">Pasul 1</span>
+                <h3>Prima discuție</h3>
+                <p>Îmi povestiți situația, iar eu vă spun sincer dacă și cum vă pot ajuta.</p>
+              </div>
+              <div class="step">
+                <span class="n">Pasul 2</span>
+                <h3>Analiza actelor</h3>
+                <p>Studiez documentele, termenele și riscurile, apoi vă prezint opțiunile reale.</p>
+              </div>
+              <div class="step">
+                <span class="n">Pasul 3</span>
+                <h3>Strategia și onorariul</h3>
+                <p>
+                  Stabilim pașii, calendarul și onorariul, într-un contract de asistență juridică.
+                </p>
+              </div>
+              <div class="step">
+                <span class="n">Pasul 4</span>
+                <h3>Reprezentarea</h3>
+                <p>Vă reprezint în negocieri, la notar, în instanță sau în fața autorităților.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="band">
+          <div class="wrap">
+            <div class="head">
+              <h2>Din blogul juridic</h2>
+              <p class="lead">
+                Explicații pe înțelesul tuturor despre situațiile juridice cu care oamenii se
+                confruntă cel mai des. <a class="link" href="#blog">Toate articolele</a>
+              </p>
+            </div>
+            <div class="posts" id="homePosts"></div>
+          </div>
+        </section>
+        <div data-cta></div>
+      </section>
+
+      <!-- DESPRE -->
+      <section class="view" id="v-despre">
+        <div class="wrap pagehead">
+          <h1>Despre mine</h1>
+          <p class="lead">
+            Sunt avocat în Chișinău și lucrez direct cu fiecare client. Nu deleg dosarele și nu
+            promit rezultate pe care legea nu le poate garanta.
+          </p>
+        </div>
+        <section class="band">
+          <div class="wrap split">
+            <div>
+              <p class="quote">
+                „Un client bine informat ia decizii mai bune. Rolul meu este să-i ofer claritate,
+                apoi să-i apăr interesele cu toată rigoarea.”
+              </p>
+            </div>
+            <div class="body" style="font-size: 17.5px">
+              <p>
+                Am ales avocatura pentru că dreptul, bine aplicat, schimbă concret viața oamenilor:
+                o moștenire primită la timp, un contract care nu lasă loc de interpretări, un copil
+                care primește întreținerea cuvenită.
+              </p>
+              <p>
+                Lucrez cu persoane fizice și cu mici afaceri, iar majoritatea clienților vin prin
+                recomandare. Fiecare dosar primește aceeași atenție, indiferent de mărime, pentru că
+                pentru omul din fața mea este, de cele mai multe ori, cea mai importantă problemă
+                din acel moment.
+              </p>
+              <p>
+                Prefer soluțiile negociate atunci când protejează interesul clientului, dar nu evit
+                instanța atunci când ea este calea corectă.
+              </p>
+              <p class="small muted" style="margin-top: 28px">
+                Secțiunea „Parcurs profesional” (studii, admitere în profesie, experiență) se
+                completează cu datele reale ale doamnei Botnaru.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="band paper2">
+          <div class="wrap split">
+            <h2>Principiile după care lucrez</h2>
+            <div class="vals">
+              <div>
+                <b>Confidențialitate</b>
+                <p>
+                  Tot ce îmi spuneți rămâne între noi. Secretul profesional al avocatului este o
+                  obligație legală, nu doar o promisiune.
+                </p>
+              </div>
+              <div>
+                <b>Claritate</b>
+                <p>
+                  Vă explic situația fără jargon: ce șanse aveți, ce riscuri există și ce costuri
+                  implică fiecare variantă.
+                </p>
+              </div>
+              <div>
+                <b>Rigoare</b>
+                <p>
+                  Termenele procedurale nu iartă. Fiecare act este verificat, fiecare termen
+                  urmărit.
+                </p>
+              </div>
+              <div>
+                <b>Disponibilitate</b>
+                <p>Răspund personal la mesaje și vă țin la curent cu fiecare etapă a dosarului.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div data-cta></div>
+      </section>
+
+      <!-- DOMENII -->
+      <section class="view" id="v-domenii">
+        <div class="wrap pagehead">
+          <h1>Domenii de practică</h1>
+          <p class="lead">
+            Asistență juridică, redactare de acte și reprezentare în fața instanțelor de judecată, a
+            notarilor și a autorităților publice din Republica Moldova.
+          </p>
+        </div>
+        <div class="wrap" id="areasFull" style="padding-bottom: 72px"></div>
+        <div data-cta></div>
+      </section>
+
+      <!-- BLOG -->
+      <section class="view" id="v-blog">
+        <div class="wrap pagehead">
+          <h1>Blog juridic</h1>
+          <p class="lead">
+            Articole scurte despre drepturile și obligațiile dumneavoastră, explicate clar.
+            Informațiile au caracter general și nu înlocuiesc o consultație.
+          </p>
+        </div>
+        <div class="wrap" style="padding-top: 40px; padding-bottom: 100px">
+          <div class="tools" id="cats"></div>
+          <div id="blogList"></div>
+        </div>
+      </section>
+
+      <!-- ARTICOL -->
+      <section class="view" id="v-articol">
+        <div class="wrap band"><article class="article" id="articleBox"></article></div>
+        <div data-cta></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="view" id="v-contact">
+        <div class="wrap pagehead">
+          <h1>Contact</h1>
+          <p class="lead">
+            Descrieți pe scurt situația, iar eu revin cu un răspuns în cel mult o zi lucrătoare
+            pentru a stabili o consultație.
+          </p>
+        </div>
+        <section class="band">
+          <div class="wrap split split-c">
+            <div id="formBox">
+              <form id="cform" novalidate>
+                <div class="two">
+                  <div class="f">
+                    <label for="c-name">Nume și prenume</label
+                    ><input id="c-name" autocomplete="name" required /><span
+                      class="err"
+                      data-for="c-name"
+                    ></span>
+                  </div>
+                  <div class="f">
+                    <label for="c-phone">Telefon</label
+                    ><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel" /><span
+                      class="err"
+                      data-for="c-phone"
+                    ></span>
+                  </div>
+                </div>
+                <div class="two">
+                  <div class="f">
+                    <label for="c-email">E-mail</label
+                    ><input id="c-email" type="email" autocomplete="email" required /><span
+                      class="err"
+                      data-for="c-email"
+                    ></span>
+                  </div>
+                  <div class="f">
+                    <label for="c-area">Domeniu</label
+                    ><select id="c-area"></select>
+                  </div>
+                </div>
+                <div class="f">
+                  <label for="c-msg">Pe scurt, despre situația dumneavoastră</label
+                  ><textarea id="c-msg" required></textarea
+                  ><span class="err" data-for="c-msg"></span>
+                </div>
+                <label class="check"
+                  ><input type="checkbox" id="c-ok" /><span
+                    >Sunt de acord ca datele mele să fie folosite doar pentru a fi contactat(ă) în
+                    legătură cu această solicitare.</span
+                  ></label
+                >
+                <span
+                  class="err"
+                  data-for="c-ok"
+                  style="display: block; margin: -16px 0 18px"
+                ></span>
+                <button class="btn btn-ink" type="submit">Trimite solicitarea</button>
+              </form>
+            </div>
+            <aside class="card">
+              <dl>
+                <div>
+                  <dt>Telefon</dt>
+                  <dd>+373 XX XXX XXX</dd>
+                </div>
+                <div>
+                  <dt>E-mail</dt>
+                  <dd>contact@botnaru.md</dd>
+                </div>
+                <div>
+                  <dt>Birou</dt>
+                  <dd>str. de completat, Chișinău</dd>
+                </div>
+                <div>
+                  <dt>Program</dt>
+                  <dd>Luni – vineri, 9:00 – 18:00</dd>
+                </div>
+              </dl>
+              <p class="ph">
+                Datele de contact și programul sunt exemple și se înlocuiesc cu cele reale.
+              </p>
+            </aside>
+          </div>
+        </section>
+        <section class="band paper2">
+          <div class="wrap split">
+            <h2>Întrebări frecvente</h2>
+            <div>
+              <details>
+                <summary>Cât costă o consultație?</summary>
+                <p>
+                  Onorariul pentru consultația inițială se comunică la programare. Pentru dosarele
+                  care continuă, onorariul se stabilește în scris, în contractul de asistență
+                  juridică, înainte de începerea lucrului.
+                </p>
+              </details>
+              <details>
+                <summary>Ce documente să aduc la prima întâlnire?</summary>
+                <p>
+                  Actul de identitate și toate documentele legate de situație: contracte, hotărâri,
+                  notificări, corespondență. Dacă nu sunteți sigur ce este relevant, aduceți tot ce
+                  aveți.
+                </p>
+              </details>
+              <details>
+                <summary>Oferiți consultații online?</summary>
+                <p>
+                  Da. Consultațiile se pot desfășura prin apel video, iar documentele se pot
+                  transmite în prealabil prin e-mail.
+                </p>
+              </details>
+              <details>
+                <summary>În ce limbi pot fi consultat(ă)?</summary>
+                <p>În limba română și în limba rusă.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="view" id="v-admin">
+        <div class="wrap pagehead">
+          <h1>Administrare blog</h1>
+          <p class="lead">
+            Încărcați un document Word (.docx). Titlurile, paragrafele, listele, citatele și
+            tabelele devin automat un articol. Verificați previzualizarea, apoi publicați.
+          </p>
+        </div>
+        <div class="wrap band" style="padding-top: 48px">
+          <label class="drop" id="drop" for="file">
+            <h3>Trageți aici documentul Word</h3>
+            <p class="muted" style="margin: 0">
+              sau faceți clic pentru a alege un fișier .docx de pe calculator
+            </p>
+            <input
+              type="file"
+              id="file"
+              accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            />
+          </label>
+          <div class="adm">
+            <div>
+              <h3 style="margin-bottom: 18px">Detaliile articolului</h3>
+              <form id="aform">
+                <div class="f">
+                  <label for="a-title">Titlu</label
+                  ><input id="a-title" placeholder="Se preia din primul titlu al documentului" />
+                </div>
+                <div class="two">
+                  <div class="f">
+                    <label for="a-cat">Categorie</label
+                    ><select id="a-cat"></select>
+                  </div>
+                  <div class="f">
+                    <label for="a-date">Data publicării</label><input id="a-date" type="date" />
+                  </div>
+                </div>
+                <div class="f">
+                  <label for="a-ex">Rezumat</label
+                  ><textarea
+                    id="a-ex"
+                    style="min-height: 90px"
+                    placeholder="Se preia din primul paragraf"
+                  ></textarea>
+                </div>
+                <button class="btn btn-ink" type="submit" id="pub" disabled>
+                  Publică articolul
+                </button>
+              </form>
+              <h3 style="margin: 56px 0 0">Articole publicate</h3>
+              <div class="list" id="adminList"></div>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 18px">Previzualizare</h3>
+              <div class="preview" id="preview">
+                <p class="muted">Previzualizarea apare aici după ce încărcați un document.</p>
+              </div>
+              <p class="small muted" style="margin-top: 12px">
+                Demonstrație: articolele încărcate aici rămân doar în acest browser. În versiunea
+                finală, panoul va avea autentificare, iar articolele se vor salva pe server.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <div class="fb"><span class="mark" aria-hidden="true">OB</span>Otilia Botnaru</div>
+          <p style="max-width: 40ch">
+            Avocat în Chișinău. Asistență juridică și reprezentare pentru persoane fizice și mici
+            afaceri.
+          </p>
+        </div>
+        <div>
+          <h4>Pagini</h4>
+          <a href="#despre">Despre mine</a><a href="#domenii">Domenii de practică</a
+          ><a href="#blog">Blog juridic</a><a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="#contact">+373 XX XXX XXX</a><a href="#contact">contact@botnaru.md</a
+          ><a href="#admin">Administrare</a>
+        </div>
+        <div class="legal">
+          <span>© 2026 Otilia Botnaru. Toate drepturile rezervate.</span
+          ><span
+            >Informațiile de pe acest site au caracter general și nu constituie consultanță
+            juridică.</span
+          >
         </div>
       </div>
-      <div class="facts">
-        <div><b>Consultații în română și rusă</b>La birou, telefonic sau online</div>
-        <div><b>Răspuns în 24 de ore</b>În zilele lucrătoare, la orice solicitare</div>
-        <div><b>Confidențialitate deplină</b>Secretul profesional protejează tot ce îmi spuneți</div>
-      </div>
-    </div>
-  </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>Domenii în care vă pot ajuta</h2><p class="lead">Fiecare dosar începe cu o întrebare simplă: ce rezultat vă doriți? De acolo construim împreună strategia potrivită.</p></div>
-      <div class="grid3" id="homeAreas"></div>
-    </div>
-  </section>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script>
+      {
+        const AREAS = [
+          {
+            id: 'familie',
+            t: 'Dreptul familiei',
+            s: 'Divorț, partajul bunurilor, pensie de întreținere, stabilirea domiciliului copilului.',
+            items: [
+              'Divorț la oficiul de stare civilă sau în instanță',
+              'Partajul bunurilor comune',
+              'Pensie de întreținere pentru copii',
+              'Stabilirea domiciliului copilului',
+              'Program de vizită al părintelui',
+              'Contracte matrimoniale',
+            ],
+          },
+          {
+            id: 'succesiuni',
+            t: 'Succesiuni',
+            s: 'Acceptarea moștenirii, testamente, repunerea în termen, împărțirea masei succesorale.',
+            items: [
+              'Consultanță la deschiderea succesiunii',
+              'Redactarea testamentelor',
+              'Repunerea în termenul de acceptare',
+              'Împărțirea moștenirii între moștenitori',
+              'Contestarea testamentelor',
+              'Litigii între moștenitori',
+            ],
+          },
+          {
+            id: 'civil',
+            t: 'Drept civil și contracte',
+            s: 'Redactarea și verificarea contractelor, recuperarea datoriilor, despăgubiri.',
+            items: [
+              'Redactarea și analiza contractelor',
+              'Recuperarea creanțelor',
+              'Acțiuni în despăgubire',
+              'Contracte de împrumut și garanții',
+              'Notificări și somații',
+              'Reprezentare în litigii civile',
+            ],
+          },
+          {
+            id: 'imobiliare',
+            t: 'Imobiliare',
+            s: 'Verificarea bunurilor imobile înainte de cumpărare, tranzacții, litigii privind proprietatea.',
+            items: [
+              'Verificarea istoricului juridic al bunului',
+              'Asistență la tranzacții notariale',
+              'Contracte de locațiune',
+              'Litigii privind dreptul de proprietate',
+              'Partajul bunurilor imobile',
+              'Relația cu registrul bunurilor imobile',
+            ],
+          },
+          {
+            id: 'munca',
+            t: 'Dreptul muncii',
+            s: 'Contestarea concedierii, salarii neachitate, contracte individuale de muncă.',
+            items: [
+              'Contestarea concedierii',
+              'Recuperarea salariilor restante',
+              'Redactarea contractelor de muncă',
+              'Regulamente interne pentru angajatori',
+              'Răspunderea materială',
+              'Negocierea încetării raportului de muncă',
+            ],
+          },
+          {
+            id: 'afaceri',
+            t: 'Consultanță pentru afaceri',
+            s: 'Înființarea societăților, contracte comerciale, asistență juridică permanentă.',
+            items: [
+              'Înființarea și modificarea SRL-urilor',
+              'Contracte comerciale',
+              'Asistență juridică lunară',
+              'Relații cu partenerii și furnizorii',
+              'Recuperarea creanțelor comerciale',
+              'Conformitate și documente interne',
+            ],
+          },
+        ];
+        const CATS = ['Familie', 'Succesiuni', 'Imobiliare', 'Muncă', 'Afaceri'];
 
-  <section class="band paper2">
-    <div class="wrap">
-      <div class="head"><h2>Cum lucrăm împreună</h2><p class="lead">Un proces clar, fără surprize, în care știți în orice moment ce urmează și cât costă.</p></div>
-      <div class="steps">
-        <div class="step"><span class="n">Pasul 1</span><h3>Prima discuție</h3><p>Îmi povestiți situația, iar eu vă spun sincer dacă și cum vă pot ajuta.</p></div>
-        <div class="step"><span class="n">Pasul 2</span><h3>Analiza actelor</h3><p>Studiez documentele, termenele și riscurile, apoi vă prezint opțiunile reale.</p></div>
-        <div class="step"><span class="n">Pasul 3</span><h3>Strategia și onorariul</h3><p>Stabilim pașii, calendarul și onorariul, într-un contract de asistență juridică.</p></div>
-        <div class="step"><span class="n">Pasul 4</span><h3>Reprezentarea</h3><p>Vă reprezint în negocieri, la notar, în instanță sau în fața autorităților.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>Din blogul juridic</h2><p class="lead">Explicații pe înțelesul tuturor despre situațiile juridice cu care oamenii se confruntă cel mai des. <a class="link" href="#blog">Toate articolele</a></p></div>
-      <div class="posts" id="homePosts"></div>
-    </div>
-  </section>
-  <div data-cta></div>
-</section>
-
-<!-- DESPRE -->
-<section class="view" id="v-despre">
-  <div class="wrap pagehead">
-    <h1>Despre mine</h1>
-    <p class="lead">Sunt avocat în Chișinău și lucrez direct cu fiecare client. Nu deleg dosarele și nu promit rezultate pe care legea nu le poate garanta.</p>
-  </div>
-  <section class="band">
-    <div class="wrap split">
-      <div><p class="quote">„Un client bine informat ia decizii mai bune. Rolul meu este să-i ofer claritate, apoi să-i apăr interesele cu toată rigoarea.”</p></div>
-      <div class="body" style="font-size:17.5px">
-        <p>Am ales avocatura pentru că dreptul, bine aplicat, schimbă concret viața oamenilor: o moștenire primită la timp, un contract care nu lasă loc de interpretări, un copil care primește întreținerea cuvenită.</p>
-        <p>Lucrez cu persoane fizice și cu mici afaceri, iar majoritatea clienților vin prin recomandare. Fiecare dosar primește aceeași atenție, indiferent de mărime, pentru că pentru omul din fața mea este, de cele mai multe ori, cea mai importantă problemă din acel moment.</p>
-        <p>Prefer soluțiile negociate atunci când protejează interesul clientului, dar nu evit instanța atunci când ea este calea corectă.</p>
-        <p class="small muted" style="margin-top:28px">Secțiunea „Parcurs profesional” (studii, admitere în profesie, experiență) se completează cu datele reale ale doamnei Botnaru.</p>
-      </div>
-    </div>
-  </section>
-  <section class="band paper2">
-    <div class="wrap split">
-      <h2>Principiile după care lucrez</h2>
-      <div class="vals">
-        <div><b>Confidențialitate</b><p>Tot ce îmi spuneți rămâne între noi. Secretul profesional al avocatului este o obligație legală, nu doar o promisiune.</p></div>
-        <div><b>Claritate</b><p>Vă explic situația fără jargon: ce șanse aveți, ce riscuri există și ce costuri implică fiecare variantă.</p></div>
-        <div><b>Rigoare</b><p>Termenele procedurale nu iartă. Fiecare act este verificat, fiecare termen urmărit.</p></div>
-        <div><b>Disponibilitate</b><p>Răspund personal la mesaje și vă țin la curent cu fiecare etapă a dosarului.</p></div>
-      </div>
-    </div>
-  </section>
-  <div data-cta></div>
-</section>
-
-<!-- DOMENII -->
-<section class="view" id="v-domenii">
-  <div class="wrap pagehead">
-    <h1>Domenii de practică</h1>
-    <p class="lead">Asistență juridică, redactare de acte și reprezentare în fața instanțelor de judecată, a notarilor și a autorităților publice din Republica Moldova.</p>
-  </div>
-  <div class="wrap" id="areasFull" style="padding-bottom:72px"></div>
-  <div data-cta></div>
-</section>
-
-<!-- BLOG -->
-<section class="view" id="v-blog">
-  <div class="wrap pagehead">
-    <h1>Blog juridic</h1>
-    <p class="lead">Articole scurte despre drepturile și obligațiile dumneavoastră, explicate clar. Informațiile au caracter general și nu înlocuiesc o consultație.</p>
-  </div>
-  <div class="wrap" style="padding-top:40px;padding-bottom:100px">
-    <div class="tools" id="cats"></div>
-    <div id="blogList"></div>
-  </div>
-</section>
-
-<!-- ARTICOL -->
-<section class="view" id="v-articol">
-  <div class="wrap band"><article class="article" id="articleBox"></article></div>
-  <div data-cta></div>
-</section>
-
-<!-- CONTACT -->
-<section class="view" id="v-contact">
-  <div class="wrap pagehead">
-    <h1>Contact</h1>
-    <p class="lead">Descrieți pe scurt situația, iar eu revin cu un răspuns în cel mult o zi lucrătoare pentru a stabili o consultație.</p>
-  </div>
-  <section class="band">
-    <div class="wrap split split-c">
-      <div id="formBox">
-        <form id="cform" novalidate>
-          <div class="two">
-            <div class="f"><label for="c-name">Nume și prenume</label><input id="c-name" autocomplete="name" required><span class="err" data-for="c-name"></span></div>
-            <div class="f"><label for="c-phone">Telefon</label><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" data-for="c-phone"></span></div>
-          </div>
-          <div class="two">
-            <div class="f"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" required><span class="err" data-for="c-email"></span></div>
-            <div class="f"><label for="c-area">Domeniu</label><select id="c-area"></select></div>
-          </div>
-          <div class="f"><label for="c-msg">Pe scurt, despre situația dumneavoastră</label><textarea id="c-msg" required></textarea><span class="err" data-for="c-msg"></span></div>
-          <label class="check"><input type="checkbox" id="c-ok"><span>Sunt de acord ca datele mele să fie folosite doar pentru a fi contactat(ă) în legătură cu această solicitare.</span></label>
-          <span class="err" data-for="c-ok" style="display:block;margin:-16px 0 18px"></span>
-          <button class="btn btn-ink" type="submit">Trimite solicitarea</button>
-        </form>
-      </div>
-      <aside class="card">
-        <dl>
-          <div><dt>Telefon</dt><dd>+373 XX XXX XXX</dd></div>
-          <div><dt>E-mail</dt><dd>contact@botnaru.md</dd></div>
-          <div><dt>Birou</dt><dd>str. de completat, Chișinău</dd></div>
-          <div><dt>Program</dt><dd>Luni – vineri, 9:00 – 18:00</dd></div>
-        </dl>
-        <p class="ph">Datele de contact și programul sunt exemple și se înlocuiesc cu cele reale.</p>
-      </aside>
-    </div>
-  </section>
-  <section class="band paper2">
-    <div class="wrap split">
-      <h2>Întrebări frecvente</h2>
-      <div>
-        <details><summary>Cât costă o consultație?</summary><p>Onorariul pentru consultația inițială se comunică la programare. Pentru dosarele care continuă, onorariul se stabilește în scris, în contractul de asistență juridică, înainte de începerea lucrului.</p></details>
-        <details><summary>Ce documente să aduc la prima întâlnire?</summary><p>Actul de identitate și toate documentele legate de situație: contracte, hotărâri, notificări, corespondență. Dacă nu sunteți sigur ce este relevant, aduceți tot ce aveți.</p></details>
-        <details><summary>Oferiți consultații online?</summary><p>Da. Consultațiile se pot desfășura prin apel video, iar documentele se pot transmite în prealabil prin e-mail.</p></details>
-        <details><summary>În ce limbi pot fi consultat(ă)?</summary><p>În limba română și în limba rusă.</p></details>
-      </div>
-    </div>
-  </section>
-</section>
-
-<!-- ADMIN -->
-<section class="view" id="v-admin">
-  <div class="wrap pagehead">
-    <h1>Administrare blog</h1>
-    <p class="lead">Încărcați un document Word (.docx). Titlurile, paragrafele, listele, citatele și tabelele devin automat un articol. Verificați previzualizarea, apoi publicați.</p>
-  </div>
-  <div class="wrap band" style="padding-top:48px">
-    <label class="drop" id="drop" for="file">
-      <h3>Trageți aici documentul Word</h3>
-      <p class="muted" style="margin:0">sau faceți clic pentru a alege un fișier .docx de pe calculator</p>
-      <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-    </label>
-    <div class="adm">
-      <div>
-        <h3 style="margin-bottom:18px">Detaliile articolului</h3>
-        <form id="aform">
-          <div class="f"><label for="a-title">Titlu</label><input id="a-title" placeholder="Se preia din primul titlu al documentului"></div>
-          <div class="two">
-            <div class="f"><label for="a-cat">Categorie</label><select id="a-cat"></select></div>
-            <div class="f"><label for="a-date">Data publicării</label><input id="a-date" type="date"></div>
-          </div>
-          <div class="f"><label for="a-ex">Rezumat</label><textarea id="a-ex" style="min-height:90px" placeholder="Se preia din primul paragraf"></textarea></div>
-          <button class="btn btn-ink" type="submit" id="pub" disabled>Publică articolul</button>
-        </form>
-        <h3 style="margin:56px 0 0">Articole publicate</h3>
-        <div class="list" id="adminList"></div>
-      </div>
-      <div>
-        <h3 style="margin-bottom:18px">Previzualizare</h3>
-        <div class="preview" id="preview"><p class="muted">Previzualizarea apare aici după ce încărcați un document.</p></div>
-        <p class="small muted" style="margin-top:12px">Demonstrație: articolele încărcate aici rămân doar în acest browser. În versiunea finală, panoul va avea autentificare, iar articolele se vor salva pe server.</p>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div><div class="fb"><span class="mark" aria-hidden="true">OB</span>Otilia Botnaru</div><p style="max-width:40ch">Avocat în Chișinău. Asistență juridică și reprezentare pentru persoane fizice și mici afaceri.</p></div>
-    <div><h4>Pagini</h4><a href="#despre">Despre mine</a><a href="#domenii">Domenii de practică</a><a href="#blog">Blog juridic</a><a href="#contact">Contact</a></div>
-    <div><h4>Contact</h4><a href="#contact">+373 XX XXX XXX</a><a href="#contact">contact@botnaru.md</a><a href="#admin">Administrare</a></div>
-    <div class="legal"><span>© 2026 Otilia Botnaru. Toate drepturile rezervate.</span><span>Informațiile de pe acest site au caracter general și nu constituie consultanță juridică.</span></div>
-  </div>
-</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script>
-{
-const AREAS=[
- {id:"familie",t:"Dreptul familiei",s:"Divorț, partajul bunurilor, pensie de întreținere, stabilirea domiciliului copilului.",items:["Divorț la oficiul de stare civilă sau în instanță","Partajul bunurilor comune","Pensie de întreținere pentru copii","Stabilirea domiciliului copilului","Program de vizită al părintelui","Contracte matrimoniale"]},
- {id:"succesiuni",t:"Succesiuni",s:"Acceptarea moștenirii, testamente, repunerea în termen, împărțirea masei succesorale.",items:["Consultanță la deschiderea succesiunii","Redactarea testamentelor","Repunerea în termenul de acceptare","Împărțirea moștenirii între moștenitori","Contestarea testamentelor","Litigii între moștenitori"]},
- {id:"civil",t:"Drept civil și contracte",s:"Redactarea și verificarea contractelor, recuperarea datoriilor, despăgubiri.",items:["Redactarea și analiza contractelor","Recuperarea creanțelor","Acțiuni în despăgubire","Contracte de împrumut și garanții","Notificări și somații","Reprezentare în litigii civile"]},
- {id:"imobiliare",t:"Imobiliare",s:"Verificarea bunurilor imobile înainte de cumpărare, tranzacții, litigii privind proprietatea.",items:["Verificarea istoricului juridic al bunului","Asistență la tranzacții notariale","Contracte de locațiune","Litigii privind dreptul de proprietate","Partajul bunurilor imobile","Relația cu registrul bunurilor imobile"]},
- {id:"munca",t:"Dreptul muncii",s:"Contestarea concedierii, salarii neachitate, contracte individuale de muncă.",items:["Contestarea concedierii","Recuperarea salariilor restante","Redactarea contractelor de muncă","Regulamente interne pentru angajatori","Răspunderea materială","Negocierea încetării raportului de muncă"]},
- {id:"afaceri",t:"Consultanță pentru afaceri",s:"Înființarea societăților, contracte comerciale, asistență juridică permanentă.",items:["Înființarea și modificarea SRL-urilor","Contracte comerciale","Asistență juridică lunară","Relații cu partenerii și furnizorii","Recuperarea creanțelor comerciale","Conformitate și documente interne"]}
-];
-const CATS=["Familie","Succesiuni","Imobiliare","Muncă","Afaceri"];
-
-const POSTS=[
-{slug:"termenul-de-sase-luni",cat:"Succesiuni",date:"2026-11-16",title:"Moștenirea: de ce contează termenul de șase luni",ex:"Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat.",body:`
+        const POSTS = [
+          {
+            slug: 'termenul-de-sase-luni',
+            cat: 'Succesiuni',
+            date: '2026-11-16',
+            title: 'Moștenirea: de ce contează termenul de șase luni',
+            ex: 'Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat.',
+            body: `
 <p>După decesul unei persoane apropiate, ultimul lucru la care ne gândim sunt procedurile. Totuși, legea stabilește un termen în care moștenitorii trebuie să-și manifeste voința de a accepta moștenirea, iar acest termen este, de regulă, de <strong>șase luni de la data deschiderii succesiunii</strong>, adică de la data decesului.</p>
 <h2>Cum se acceptă moștenirea</h2>
 <p>Există două căi principale:</p>
@@ -482,8 +1681,15 @@ const POSTS=[
 <h2>Dacă termenul a expirat</h2>
 <p>Nu totul este pierdut. Instanța poate prelungi termenul atunci când moștenitorul dovedește că l-a ratat din motive întemeiate, de exemplu pentru că nu a știut de deces. Cererea trebuie depusă cât mai repede după ce motivul a dispărut. O altă cale este acordul scris al celorlalți moștenitori care au acceptat deja moștenirea.</p>
 <blockquote>Cel mai simplu dosar de succesiune este cel deschis la timp.</blockquote>
-<p>Dacă aveți dubii privind termenul sau privind cine are calitatea de moștenitor, o consultație la început vă poate scuti de un proces mai târziu.</p>`},
-{slug:"divort-stare-civila-sau-instanta",cat:"Familie",date:"2026-10-29",title:"Divorțul: la oficiul de stare civilă sau în instanță?",ex:"Calea pe care o urmați depinde de trei întrebări: sunteți de acord amândoi, aveți copii minori și există neînțelegeri privind bunurile?",body:`
+<p>Dacă aveți dubii privind termenul sau privind cine are calitatea de moștenitor, o consultație la început vă poate scuti de un proces mai târziu.</p>`,
+          },
+          {
+            slug: 'divort-stare-civila-sau-instanta',
+            cat: 'Familie',
+            date: '2026-10-29',
+            title: 'Divorțul: la oficiul de stare civilă sau în instanță?',
+            ex: 'Calea pe care o urmați depinde de trei întrebări: sunteți de acord amândoi, aveți copii minori și există neînțelegeri privind bunurile?',
+            body: `
 <p>În Republica Moldova căsătoria poate fi desfăcută fie la organul de stare civilă, fie de instanța de judecată. Alegerea nu ține de preferință, ci de situația concretă a soților.</p>
 <h2>Divorțul la oficiul de stare civilă</h2>
 <p>Este calea cea mai simplă și mai rapidă. Este posibilă atunci când:</p>
@@ -494,8 +1700,15 @@ const POSTS=[
 <p>În aceeași acțiune pot fi soluționate și alte cereri:</p>
 <ul><li>stabilirea domiciliului copiilor;</li><li>pensia de întreținere;</li><li>partajul bunurilor comune;</li><li>revenirea la numele de familie purtat înainte de căsătorie.</li></ul>
 <h2>Sfatul meu</h2>
-<p>Chiar și într-un divorț amiabil, merită să puneți în scris înțelegerile privind copiii și bunurile. O înțelegere clară acum previne un proces lung peste câțiva ani.</p>`},
-{slug:"pensia-de-intretinere",cat:"Familie",date:"2026-10-08",title:"Pensia de întreținere pentru copii: cum se calculează",ex:"Legea stabilește cote din venitul părintelui, dar instanța poate fixa și o sumă concretă. Ce trebuie să știți înainte de a depune cererea.",body:`
+<p>Chiar și într-un divorț amiabil, merită să puneți în scris înțelegerile privind copiii și bunurile. O înțelegere clară acum previne un proces lung peste câțiva ani.</p>`,
+          },
+          {
+            slug: 'pensia-de-intretinere',
+            cat: 'Familie',
+            date: '2026-10-08',
+            title: 'Pensia de întreținere pentru copii: cum se calculează',
+            ex: 'Legea stabilește cote din venitul părintelui, dar instanța poate fixa și o sumă concretă. Ce trebuie să știți înainte de a depune cererea.',
+            body: `
 <p>Ambii părinți sunt obligați să-și întrețină copiii minori, indiferent dacă sunt sau nu căsătoriți și indiferent cu cine locuiește copilul. Atunci când părintele care nu locuiește cu copilul nu contribuie de bunăvoie, pensia de întreținere poate fi stabilită prin acord notarial sau prin hotărâre judecătorească.</p>
 <h2>Cotele prevăzute de lege</h2>
 <table><tr><th>Numărul copiilor</th><th>Cota din câștig și alte venituri</th></tr><tr><td>Un copil</td><td>1/4</td></tr><tr><td>Doi copii</td><td>1/3</td></tr><tr><td>Trei sau mai mulți copii</td><td>1/2</td></tr></table>
@@ -504,8 +1717,15 @@ const POSTS=[
 <p>Dacă părintele are venituri neregulate, variabile sau le primește în natură, ori nu are deloc venituri oficiale, instanța poate stabili pensia într-o sumă bănească fixă, plătită lunar.</p>
 <h2>Din ce moment se datorează</h2>
 <p>Pensia se încasează, de regulă, de la data depunerii cererii. Pentru perioade anterioare se poate cere doar în anumite condiții, dacă se dovedește că ați încercat să obțineți întreținerea, iar celălalt părinte s-a eschivat. De aceea, nu amânați depunerea cererii.</p>
-<blockquote>Pensia de întreținere este dreptul copilului, nu al părintelui. Nu se poate renunța la ea în numele copilului.</blockquote>`},
-{slug:"concedierea-drepturi",cat:"Muncă",date:"2026-09-17",title:"Ați fost concediat? Cinci lucruri de verificat imediat",ex:"Termenul pentru a contesta concedierea este scurt. Iată ce verificați în ordinul de concediere și cum vă protejați drepturile.",body:`
+<blockquote>Pensia de întreținere este dreptul copilului, nu al părintelui. Nu se poate renunța la ea în numele copilului.</blockquote>`,
+          },
+          {
+            slug: 'concedierea-drepturi',
+            cat: 'Muncă',
+            date: '2026-09-17',
+            title: 'Ați fost concediat? Cinci lucruri de verificat imediat',
+            ex: 'Termenul pentru a contesta concedierea este scurt. Iată ce verificați în ordinul de concediere și cum vă protejați drepturile.',
+            body: `
 <p>Concedierea este una dintre cele mai stresante situații profesionale. Reacția firească este să lăsăm lucrurile să treacă. Dar termenul pentru a contesta concedierea în instanță este scurt, de regulă de o lună de la data la care ați primit ordinul.</p>
 <h2>1. Ați primit ordinul în scris?</h2>
 <p>Concedierea se face printr-un ordin scris, care trebuie să indice temeiul legal. Cereți o copie și notați data la care ați primit-o.</p>
@@ -517,8 +1737,15 @@ const POSTS=[
 <ul><li>salariul pentru zilele lucrate;</li><li>compensația pentru concediul nefolosit;</li><li>indemnizația de eliberare din serviciu, acolo unde legea o prevede.</li></ul>
 <h2>5. Sunteți într-o categorie protejată?</h2>
 <p>Legea interzice sau limitează concedierea anumitor categorii de salariați, de exemplu femeile gravide sau persoanele aflate în concediu medical.</p>
-<p>Dacă unul dintre răspunsuri vă ridică semne de întrebare, păstrați toate documentele și cereți o consultație cât mai repede, înainte să expire termenul.</p>`},
-{slug:"cumpararea-unui-apartament",cat:"Imobiliare",date:"2026-08-26",title:"Cumpărarea unui apartament: verificări înainte de semnare",ex:"Contractul se încheie la notar, dar verificările importante le faceți dumneavoastră, înainte de a plăti avansul.",body:`
+<p>Dacă unul dintre răspunsuri vă ridică semne de întrebare, păstrați toate documentele și cereți o consultație cât mai repede, înainte să expire termenul.</p>`,
+          },
+          {
+            slug: 'cumpararea-unui-apartament',
+            cat: 'Imobiliare',
+            date: '2026-08-26',
+            title: 'Cumpărarea unui apartament: verificări înainte de semnare',
+            ex: 'Contractul se încheie la notar, dar verificările importante le faceți dumneavoastră, înainte de a plăti avansul.',
+            body: `
 <p>Contractul de vânzare-cumpărare a unui bun imobil se încheie în formă autentică notarială. Notarul verifică legalitatea actului, însă multe riscuri pot fi descoperite doar dacă vă interesați din timp.</p>
 <h2>Extrasul din registrul bunurilor imobile</h2>
 <p>Cereți un extras actualizat. Din el aflați cine este proprietarul, dacă bunul este în proprietate comună și dacă există interdicții, sechestre sau ipoteci.</p>
@@ -530,140 +1757,356 @@ const POSTS=[
 <p>Cereți certificate că nu există datorii la gaz, energie electrică, apă, încălzire și asociația de proprietari.</p>
 <h2>Avansul, doar în scris</h2>
 <p>Nu achitați niciun avans fără un document scris care să arate clar suma, scopul plății și ce se întâmplă cu banii dacă tranzacția nu mai are loc.</p>
-<blockquote>Câteva ore de verificări înainte de tranzacție costă mult mai puțin decât un proces după ea.</blockquote>`}
-];
+<blockquote>Câteva ore de verificări înainte de tranzacție costă mult mai puțin decât un proces după ea.</blockquote>`,
+          },
+        ];
 
-const $=s=>document.querySelector(s);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MONTHS=["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"];
-const fdate=d=>{const x=new Date(d+"T12:00");return isNaN(x)?"":`${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`};
-const mins=h=>Math.max(2,Math.round(h.replace(/<[^>]+>/g," ").split(/\s+/).length/200));
-const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+        const $ = (s) => document.querySelector(s);
+        const esc = (v) =>
+          String(v ?? '').replace(
+            /[&<>"']/g,
+            (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+          );
+        const MONTHS = [
+          'ianuarie',
+          'februarie',
+          'martie',
+          'aprilie',
+          'mai',
+          'iunie',
+          'iulie',
+          'august',
+          'septembrie',
+          'octombrie',
+          'noiembrie',
+          'decembrie',
+        ];
+        const fdate = (d) => {
+          const x = new Date(d + 'T12:00');
+          return isNaN(x) ? '' : `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}`;
+        };
+        const mins = (h) =>
+          Math.max(2, Math.round(h.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
+        const toast = (t) => {
+          const e = $('#toast');
+          e.textContent = t;
+          e.classList.add('on');
+          clearTimeout(e._t);
+          e._t = setTimeout(() => e.classList.remove('on'), 2600);
+        };
 
-let uploaded=[];
-try{uploaded=JSON.parse(localStorage.getItem("ob-posts")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("ob-posts",JSON.stringify(uploaded))}catch(e){}};
-const all=()=>[...uploaded,...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
+        let uploaded = [];
+        try {
+          uploaded = JSON.parse(localStorage.getItem('ob-posts') || '[]');
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem('ob-posts', JSON.stringify(uploaded));
+          } catch (e) {}
+        };
+        const all = () => [...uploaded, ...POSTS].sort((a, b) => b.date.localeCompare(a.date));
 
-const postCard=p=>`<a class="post" href="#articol-${esc(p.slug)}"><div class="meta"><span>${esc(p.cat)}</span><span>${fdate(p.date)}</span><span>${mins(p.body)} min de citit</span></div><h3>${esc(p.title)}</h3><p>${esc(p.ex)}</p><span class="more">Citește articolul</span></a>`;
+        const postCard = (p) =>
+          `<a class="post" href="#articol-${esc(p.slug)}"><div class="meta"><span>${esc(p.cat)}</span><span>${fdate(p.date)}</span><span>${mins(p.body)} min de citit</span></div><h3>${esc(p.title)}</h3><p>${esc(p.ex)}</p><span class="more">Citește articolul</span></a>`;
 
-// static renders
-$("#homeAreas").innerHTML=AREAS.map(a=>`<a class="cell" href="#${a.id}"><h3>${a.t}</h3><p>${a.s}</p><span>Detalii</span></a>`).join("");
-$("#areasFull").innerHTML=AREAS.map(a=>`<div class="area" id="${a.id}"><div><h2>${a.t}</h2><p class="muted" style="margin-top:14px">${a.s}</p><a class="link small" style="display:inline-block;margin-top:6px" href="#contact" data-area="${a.t}">Solicită o consultație</a></div><ul>${a.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
-$("#c-area").innerHTML=`<option value="">Alegeți domeniul</option>`+AREAS.map(a=>`<option>${a.t}</option>`).join("")+`<option>Altceva</option>`;
-$("#a-cat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
-document.querySelectorAll("[data-cta]").forEach(el=>el.outerHTML=`<section class="band ctaband"><div class="wrap"><div><h2>Aveți o situație juridică pe care vreți să o lămuriți?</h2><p>Scrieți-mi câteva rânduri despre ce s-a întâmplat. Vă răspund personal și stabilim împreună următorul pas.</p></div><a class="btn btn-shell" href="#contact">Programează o consultație</a></div></section>`);
+        // static renders
+        $('#homeAreas').innerHTML = AREAS.map(
+          (a) =>
+            `<a class="cell" href="#${a.id}"><h3>${a.t}</h3><p>${a.s}</p><span>Detalii</span></a>`,
+        ).join('');
+        $('#areasFull').innerHTML = AREAS.map(
+          (a) =>
+            `<div class="area" id="${a.id}"><div><h2>${a.t}</h2><p class="muted" style="margin-top:14px">${a.s}</p><a class="link small" style="display:inline-block;margin-top:6px" href="#contact" data-area="${a.t}">Solicită o consultație</a></div><ul>${a.items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`,
+        ).join('');
+        $('#c-area').innerHTML =
+          `<option value="">Alegeți domeniul</option>` +
+          AREAS.map((a) => `<option>${a.t}</option>`).join('') +
+          `<option>Altceva</option>`;
+        $('#a-cat').innerHTML = CATS.map((c) => `<option>${c}</option>`).join('');
+        document
+          .querySelectorAll('[data-cta]')
+          .forEach(
+            (el) =>
+              (el.outerHTML = `<section class="band ctaband"><div class="wrap"><div><h2>Aveți o situație juridică pe care vreți să o lămuriți?</h2><p>Scrieți-mi câteva rânduri despre ce s-a întâmplat. Vă răspund personal și stabilim împreună următorul pas.</p></div><a class="btn btn-shell" href="#contact">Programează o consultație</a></div></section>`),
+          );
 
-function renderHome(){$("#homePosts").innerHTML=all().slice(0,3).map(postCard).join("")}
+        function renderHome() {
+          $('#homePosts').innerHTML = all().slice(0, 3).map(postCard).join('');
+        }
 
-let cat="Toate",q="";
-function renderBlog(){
-  const list=all();
-  $("#cats").innerHTML=["Toate",...CATS].map(c=>`<button class="chip${c===cat?" on":""}" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")+`<input class="search" id="q" type="search" placeholder="Caută în articole" aria-label="Caută în articole" value="${esc(q)}">`;
-  const f=list.filter(p=>(cat==="Toate"||p.cat===cat)&&(!q||(p.title+" "+p.ex+" "+p.body).toLowerCase().includes(q.toLowerCase())));
-  if(!f.length){$("#blogList").innerHTML=`<p class="empty">Niciun articol nu corespunde căutării. Încercați alt cuvânt sau alegeți „Toate”.</p>`;return}
-  const [first,...rest]=f;
-  $("#blogList").innerHTML=`<a class="feature" href="#articol-${esc(first.slug)}"><div><div class="post"><div class="meta" style="margin:0 0 16px"><span>${esc(first.cat)}</span><span>${fdate(first.date)}</span><span>${mins(first.body)} min de citit</span></div></div><h2>${esc(first.title)}</h2></div><div><p>${esc(first.ex)}</p><span class="link">Citește articolul</span></div></a><div class="posts">${rest.map(postCard).join("")}</div>`;
-}
-$("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;renderBlog()}});
-$("#cats").addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;const pos=e.target.selectionStart;renderBlog();const n=$("#q");n.focus();n.setSelectionRange(pos,pos)}});
+        let cat = 'Toate',
+          q = '';
+        function renderBlog() {
+          const list = all();
+          $('#cats').innerHTML =
+            ['Toate', ...CATS]
+              .map(
+                (c) =>
+                  `<button class="chip${c === cat ? ' on' : ''}" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`,
+              )
+              .join('') +
+            `<input class="search" id="q" type="search" placeholder="Caută în articole" aria-label="Caută în articole" value="${esc(q)}">`;
+          const f = list.filter(
+            (p) =>
+              (cat === 'Toate' || p.cat === cat) &&
+              (!q || (p.title + ' ' + p.ex + ' ' + p.body).toLowerCase().includes(q.toLowerCase())),
+          );
+          if (!f.length) {
+            $('#blogList').innerHTML =
+              `<p class="empty">Niciun articol nu corespunde căutării. Încercați alt cuvânt sau alegeți „Toate”.</p>`;
+            return;
+          }
+          const [first, ...rest] = f;
+          $('#blogList').innerHTML =
+            `<a class="feature" href="#articol-${esc(first.slug)}"><div><div class="post"><div class="meta" style="margin:0 0 16px"><span>${esc(first.cat)}</span><span>${fdate(first.date)}</span><span>${mins(first.body)} min de citit</span></div></div><h2>${esc(first.title)}</h2></div><div><p>${esc(first.ex)}</p><span class="link">Citește articolul</span></div></a><div class="posts">${rest.map(postCard).join('')}</div>`;
+        }
+        $('#cats').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-cat]');
+          if (b) {
+            cat = b.dataset.cat;
+            renderBlog();
+          }
+        });
+        $('#cats').addEventListener('input', (e) => {
+          if (e.target.id === 'q') {
+            q = e.target.value;
+            const pos = e.target.selectionStart;
+            renderBlog();
+            const n = $('#q');
+            n.focus();
+            n.setSelectionRange(pos, pos);
+          }
+        });
 
-function renderArticle(slug){
-  const p=all().find(x=>x.slug===slug);
-  if(!p){$("#articleBox").innerHTML=`<a class="back" href="#blog">Înapoi la blog</a><h1>Articolul nu a fost găsit</h1><p class="lead">Este posibil să fi fost mutat sau șters. <a class="link" href="#blog">Vedeți toate articolele</a>.</p>`;return}
-  $("#articleBox").innerHTML=`<a class="back" href="#blog">Înapoi la blog</a><h1>${esc(p.title)}</h1><div class="meta"><span>${esc(p.cat)}</span><span>${fdate(p.date)}</span><span>${mins(p.body)} min de citit</span></div><div class="body">${p.body}</div><div class="signoff"><span class="mark" aria-hidden="true">OB</span><div><b>Otilia Botnaru</b><div class="small muted">Avocat, Chișinău</div></div></div><p class="note">Acest articol are caracter informativ și nu constituie consultanță juridică. Fiecare situație are particularitățile ei. Pentru o analiză a cazului dumneavoastră, <a class="link" href="#contact">programați o consultație</a>.</p>`;
-  document.title=p.title+" — Otilia Botnaru";
-}
+        function renderArticle(slug) {
+          const p = all().find((x) => x.slug === slug);
+          if (!p) {
+            $('#articleBox').innerHTML =
+              `<a class="back" href="#blog">Înapoi la blog</a><h1>Articolul nu a fost găsit</h1><p class="lead">Este posibil să fi fost mutat sau șters. <a class="link" href="#blog">Vedeți toate articolele</a>.</p>`;
+            return;
+          }
+          $('#articleBox').innerHTML =
+            `<a class="back" href="#blog">Înapoi la blog</a><h1>${esc(p.title)}</h1><div class="meta"><span>${esc(p.cat)}</span><span>${fdate(p.date)}</span><span>${mins(p.body)} min de citit</span></div><div class="body">${p.body}</div><div class="signoff"><span class="mark" aria-hidden="true">OB</span><div><b>Otilia Botnaru</b><div class="small muted">Avocat, Chișinău</div></div></div><p class="note">Acest articol are caracter informativ și nu constituie consultanță juridică. Fiecare situație are particularitățile ei. Pentru o analiză a cazului dumneavoastră, <a class="link" href="#contact">programați o consultație</a>.</p>`;
+          document.title = p.title + ' — Otilia Botnaru';
+        }
 
-// router
-const VIEWS=["acasa","despre","domenii","blog","contact","admin"];
-function route(){
-  const h=(location.hash||"#acasa").slice(1);
-  let v=h.startsWith("articol-")?"articol":VIEWS.includes(h)?h:"acasa";
-  const areaHit=AREAS.find(a=>a.id===h);if(areaHit)v="domenii";
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-  const cur=v==="articol"?"blog":v;
-  document.querySelectorAll("nav.main a").forEach(a=>a.dataset.r===cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  document.title="Otilia Botnaru — Avocat";
-  if(v==="acasa")renderHome();
-  if(v==="blog")renderBlog();
-  if(v==="articol")renderArticle(h.slice(8));
-  if(v==="admin")renderAdmin();
-  $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
-  if(areaHit)document.getElementById(h).scrollIntoView();else window.scrollTo(0,0);
-}
-addEventListener("hashchange",route);
-$("#menuBtn").addEventListener("click",()=>{const o=$("#nav").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)});
-document.querySelectorAll("[data-soon]").forEach(b=>b.addEventListener("click",()=>toast("Versiunea în limba "+(b.textContent==="RU"?"rusă":"engleză")+" va fi disponibilă la lansare.")));
-document.addEventListener("click",e=>{const a=e.target.closest("[data-area]");if(a)setTimeout(()=>$("#c-area").value=a.dataset.area,0)});
+        // router
+        const VIEWS = ['acasa', 'despre', 'domenii', 'blog', 'contact', 'admin'];
+        function route() {
+          const h = (location.hash || '#acasa').slice(1);
+          let v = h.startsWith('articol-') ? 'articol' : VIEWS.includes(h) ? h : 'acasa';
+          const areaHit = AREAS.find((a) => a.id === h);
+          if (areaHit) v = 'domenii';
+          document
+            .querySelectorAll('.view')
+            .forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
+          const cur = v === 'articol' ? 'blog' : v;
+          document
+            .querySelectorAll('nav.main a')
+            .forEach((a) =>
+              a.dataset.r === cur
+                ? a.setAttribute('aria-current', 'page')
+                : a.removeAttribute('aria-current'),
+            );
+          document.title = 'Otilia Botnaru — Avocat';
+          if (v === 'acasa') renderHome();
+          if (v === 'blog') renderBlog();
+          if (v === 'articol') renderArticle(h.slice(8));
+          if (v === 'admin') renderAdmin();
+          $('#nav').classList.remove('open');
+          $('#menuBtn').setAttribute('aria-expanded', 'false');
+          if (areaHit) document.getElementById(h).scrollIntoView();
+          else window.scrollTo(0, 0);
+        }
+        addEventListener('hashchange', route);
+        $('#menuBtn').addEventListener('click', () => {
+          const o = $('#nav').classList.toggle('open');
+          $('#menuBtn').setAttribute('aria-expanded', o);
+        });
+        document
+          .querySelectorAll('[data-soon]')
+          .forEach((b) =>
+            b.addEventListener('click', () =>
+              toast(
+                'Versiunea în limba ' +
+                  (b.textContent === 'RU' ? 'rusă' : 'engleză') +
+                  ' va fi disponibilă la lansare.',
+              ),
+            ),
+          );
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest('[data-area]');
+          if (a) setTimeout(() => ($('#c-area').value = a.dataset.area), 0);
+        });
 
-// contact form
-$("#cform").addEventListener("submit",e=>{
-  e.preventDefault();
-  const v=id=>$("#"+id).value.trim(),err={};
-  if(!v("c-name"))err["c-name"]="Introduceți numele.";
-  if(!/^\S+@\S+\.\S+$/.test(v("c-email")))err["c-email"]="Introduceți o adresă de e-mail validă, de exemplu nume@exemplu.md.";
-  if(v("c-msg").length<10)err["c-msg"]="Scrieți câteva cuvinte despre situație.";
-  if(!$("#c-ok").checked)err["c-ok"]="Este nevoie de acordul dumneavoastră pentru a vă putea contacta.";
-  document.querySelectorAll("#cform .err").forEach(s=>s.textContent=err[s.dataset.for]||"");
-  const first=Object.keys(err)[0];if(first){$("#"+first).focus();return}
-  $("#formBox").innerHTML=`<div class="ok"><h3>Mulțumesc, ${esc(v("c-name").split(" ")[0])}.</h3><p style="margin:0">Solicitarea a fost înregistrată. Vă răspund la ${esc(v("c-email"))} în cel mult o zi lucrătoare.</p><p class="small" style="margin:14px 0 0;opacity:.7">Demonstrație: formularul va fi conectat la e-mailul cabinetului la lansare.</p></div>`;
-});
+        // contact form
+        $('#cform').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = (id) => $('#' + id).value.trim(),
+            err = {};
+          if (!v('c-name')) err['c-name'] = 'Introduceți numele.';
+          if (!/^\S+@\S+\.\S+$/.test(v('c-email')))
+            err['c-email'] = 'Introduceți o adresă de e-mail validă, de exemplu nume@exemplu.md.';
+          if (v('c-msg').length < 10) err['c-msg'] = 'Scrieți câteva cuvinte despre situație.';
+          if (!$('#c-ok').checked)
+            err['c-ok'] = 'Este nevoie de acordul dumneavoastră pentru a vă putea contacta.';
+          document
+            .querySelectorAll('#cform .err')
+            .forEach((s) => (s.textContent = err[s.dataset.for] || ''));
+          const first = Object.keys(err)[0];
+          if (first) {
+            $('#' + first).focus();
+            return;
+          }
+          $('#formBox').innerHTML =
+            `<div class="ok"><h3>Mulțumesc, ${esc(v('c-name').split(' ')[0])}.</h3><p style="margin:0">Solicitarea a fost înregistrată. Vă răspund la ${esc(v('c-email'))} în cel mult o zi lucrătoare.</p><p class="small" style="margin:14px 0 0;opacity:.7">Demonstrație: formularul va fi conectat la e-mailul cabinetului la lansare.</p></div>`;
+        });
 
-// admin
-let draft=null;
-$("#a-date").value=new Date().toISOString().slice(0,10);
-function renderAdmin(){
-  $("#adminList").innerHTML=all().map(p=>`<div><span><a class="link" href="#articol-${esc(p.slug)}">${esc(p.title)}</a><br><span class="small muted">${fdate(p.date)}</span></span>${p.up?`<button data-del="${esc(p.slug)}">Șterge</button>`:`<span class="tag">Exemplu</span>`}</div>`).join("");
-}
-$("#adminList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;uploaded=uploaded.filter(p=>p.slug!==b.dataset.del);save();renderAdmin();toast("Articolul a fost șters.")});
-const slugify=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"articol";
-function clean(html){
-  const d=new DOMParser().parseFromString(`<div>${html}</div>`,"text/html").body.firstChild;
-  d.querySelectorAll("script,style,iframe,object,embed,link,meta").forEach(n=>n.remove());
-  d.querySelectorAll("*").forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)}));
-  d.querySelectorAll("p").forEach(p=>{if(!p.textContent.trim()&&!p.querySelector("img"))p.remove()});
-  return d;
-}
-async function handle(file){
-  if(!file)return;
-  if(!/\.docx$/i.test(file.name)){toast("Alegeți un fișier .docx. Fișierele .doc vechi se salvează mai întâi ca .docx din Word.");return}
-  if(!window.mammoth){toast("Convertorul nu s-a încărcat. Reîncărcați pagina și încercați din nou.");return}
-  $("#preview").innerHTML=`<p class="muted">Se convertește documentul…</p>`;
-  try{
-    const r=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()},{styleMap:["p[style-name='Title'] => h1:fresh","p[style-name='Subtitle'] => p.lead:fresh","p[style-name='Quote'] => blockquote:fresh","p[style-name='Intense Quote'] => blockquote:fresh"]});
-    const d=clean(r.value);
-    const h=d.querySelector("h1")||d.querySelector("h2");
-    let title=h?h.textContent.trim():file.name.replace(/\.docx$/i,"");
-    if(h)h.remove();
-    d.querySelectorAll("h1").forEach(x=>{const n=document.createElement("h2");n.innerHTML=x.innerHTML;x.replaceWith(n)});
-    const fp=d.querySelector("p");
-    const ex=fp?fp.textContent.trim().slice(0,220):"";
-    draft={body:d.innerHTML};
-    $("#a-title").value=title;$("#a-ex").value=ex;$("#pub").disabled=false;
-    $("#preview").innerHTML=`<h2 style="font-size:34px;font-weight:300;margin-bottom:18px"></h2><div class="body">${draft.body}</div>`;
-    $("#preview h2").textContent=title;
-    toast(`„${file.name}” a fost convertit. Verificați previzualizarea.`);
-  }catch(err){$("#preview").innerHTML=`<p class="err">Documentul nu a putut fi citit. Verificați că este un fișier Word valid și încercați din nou.</p>`}
-}
-$("#file").addEventListener("change",e=>handle(e.target.files[0]));
-const dz=$("#drop");
-["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("over")}));
-["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("over")}));
-dz.addEventListener("drop",e=>handle(e.dataTransfer.files[0]));
-$("#a-title").addEventListener("input",()=>{const h=$("#preview h2");if(h)h.textContent=$("#a-title").value});
-$("#aform").addEventListener("submit",e=>{
-  e.preventDefault();if(!draft)return;
-  const title=$("#a-title").value.trim()||"Articol fără titlu";
-  let slug=slugify(title),i=2;while(all().some(p=>p.slug===slug))slug=slugify(title)+"-"+i++;
-  uploaded.unshift({slug,title,cat:$("#a-cat").value,date:$("#a-date").value||new Date().toISOString().slice(0,10),ex:$("#a-ex").value.trim(),body:draft.body,up:true});
-  save();draft=null;$("#pub").disabled=true;$("#file").value="";$("#a-title").value="";$("#a-ex").value="";
-  $("#preview").innerHTML=`<p>Articolul a fost publicat. <a class="link" href="#articol-${esc(slug)}">Vedeți-l pe site</a>.</p>`;
-  renderAdmin();toast("Articolul a fost publicat pe blog.");
-});
+        // admin
+        let draft = null;
+        $('#a-date').value = new Date().toISOString().slice(0, 10);
+        function renderAdmin() {
+          $('#adminList').innerHTML = all()
+            .map(
+              (p) =>
+                `<div><span><a class="link" href="#articol-${esc(p.slug)}">${esc(p.title)}</a><br><span class="small muted">${fdate(p.date)}</span></span>${p.up ? `<button data-del="${esc(p.slug)}">Șterge</button>` : `<span class="tag">Exemplu</span>`}</div>`,
+            )
+            .join('');
+        }
+        $('#adminList').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-del]');
+          if (!b) return;
+          uploaded = uploaded.filter((p) => p.slug !== b.dataset.del);
+          save();
+          renderAdmin();
+          toast('Articolul a fost șters.');
+        });
+        const slugify = (s) =>
+          s
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[̀-ͯ]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')
+            .slice(0, 60) || 'articol';
+        function clean(html) {
+          const d = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html').body
+            .firstChild;
+          d.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach((n) =>
+            n.remove(),
+          );
+          d.querySelectorAll('*').forEach((n) =>
+            [...n.attributes].forEach((a) => {
+              if (
+                /^on/i.test(a.name) ||
+                (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))
+              )
+                n.removeAttribute(a.name);
+            }),
+          );
+          d.querySelectorAll('p').forEach((p) => {
+            if (!p.textContent.trim() && !p.querySelector('img')) p.remove();
+          });
+          return d;
+        }
+        async function handle(file) {
+          if (!file) return;
+          if (!/\.docx$/i.test(file.name)) {
+            toast(
+              'Alegeți un fișier .docx. Fișierele .doc vechi se salvează mai întâi ca .docx din Word.',
+            );
+            return;
+          }
+          if (!window.mammoth) {
+            toast('Convertorul nu s-a încărcat. Reîncărcați pagina și încercați din nou.');
+            return;
+          }
+          $('#preview').innerHTML = `<p class="muted">Se convertește documentul…</p>`;
+          try {
+            const r = await mammoth.convertToHtml(
+              { arrayBuffer: await file.arrayBuffer() },
+              {
+                styleMap: [
+                  "p[style-name='Title'] => h1:fresh",
+                  "p[style-name='Subtitle'] => p.lead:fresh",
+                  "p[style-name='Quote'] => blockquote:fresh",
+                  "p[style-name='Intense Quote'] => blockquote:fresh",
+                ],
+              },
+            );
+            const d = clean(r.value);
+            const h = d.querySelector('h1') || d.querySelector('h2');
+            let title = h ? h.textContent.trim() : file.name.replace(/\.docx$/i, '');
+            if (h) h.remove();
+            d.querySelectorAll('h1').forEach((x) => {
+              const n = document.createElement('h2');
+              n.innerHTML = x.innerHTML;
+              x.replaceWith(n);
+            });
+            const fp = d.querySelector('p');
+            const ex = fp ? fp.textContent.trim().slice(0, 220) : '';
+            draft = { body: d.innerHTML };
+            $('#a-title').value = title;
+            $('#a-ex').value = ex;
+            $('#pub').disabled = false;
+            $('#preview').innerHTML =
+              `<h2 style="font-size:34px;font-weight:300;margin-bottom:18px"></h2><div class="body">${draft.body}</div>`;
+            $('#preview h2').textContent = title;
+            toast(`„${file.name}” a fost convertit. Verificați previzualizarea.`);
+          } catch (err) {
+            $('#preview').innerHTML =
+              `<p class="err">Documentul nu a putut fi citit. Verificați că este un fișier Word valid și încercați din nou.</p>`;
+          }
+        }
+        $('#file').addEventListener('change', (e) => handle(e.target.files[0]));
+        const dz = $('#drop');
+        ['dragenter', 'dragover'].forEach((t) =>
+          dz.addEventListener(t, (e) => {
+            e.preventDefault();
+            dz.classList.add('over');
+          }),
+        );
+        ['dragleave', 'drop'].forEach((t) =>
+          dz.addEventListener(t, (e) => {
+            e.preventDefault();
+            dz.classList.remove('over');
+          }),
+        );
+        dz.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
+        $('#a-title').addEventListener('input', () => {
+          const h = $('#preview h2');
+          if (h) h.textContent = $('#a-title').value;
+        });
+        $('#aform').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!draft) return;
+          const title = $('#a-title').value.trim() || 'Articol fără titlu';
+          let slug = slugify(title),
+            i = 2;
+          while (all().some((p) => p.slug === slug)) slug = slugify(title) + '-' + i++;
+          uploaded.unshift({
+            slug,
+            title,
+            cat: $('#a-cat').value,
+            date: $('#a-date').value || new Date().toISOString().slice(0, 10),
+            ex: $('#a-ex').value.trim(),
+            body: draft.body,
+            up: true,
+          });
+          save();
+          draft = null;
+          $('#pub').disabled = true;
+          $('#file').value = '';
+          $('#a-title').value = '';
+          $('#a-ex').value = '';
+          $('#preview').innerHTML =
+            `<p>Articolul a fost publicat. <a class="link" href="#articol-${esc(slug)}">Vedeți-l pe site</a>.</p>`;
+          renderAdmin();
+          toast('Articolul a fost publicat pe blog.');
+        });
 
-route();
-}
-</script>
-</body>
+        route();
+      }
+    </script>
+  </body>
 </html>
