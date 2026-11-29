@@ -1,4 +1,4 @@
-import { expect, request, test } from '@playwright/test';
+import { expect, request as pwRequest, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -52,8 +52,54 @@ test('header language switcher on home, about and article', async ({ page }) => 
   }
 });
 
+const PUBLIC_PATHS = [
+  '/',
+  '/despre/',
+  '/domenii/',
+  '/blog/',
+  '/contact/',
+  '/ru/',
+  '/ru/despre/',
+  '/ru/domenii/',
+  '/ru/blog/',
+  '/ru/contact/',
+  '/en/',
+  '/en/despre/',
+  '/en/domenii/',
+  '/en/blog/',
+  '/en/contact/',
+  '/does-not-exist/',
+  '/ru/does-not-exist/',
+  '/en/does-not-exist/',
+];
+
+test('public HTML never exposes /admin links', async ({ page }) => {
+  await page.goto('/blog/');
+  const article = page.locator('main a[href*="/blog/"]').first();
+  const paths = [...PUBLIC_PATHS];
+  if ((await article.count()) > 0) {
+    const href = await article.getAttribute('href');
+    if (href) paths.push(href.startsWith('/') ? href : `/${href}`);
+  }
+  const anon = await pwRequest.newContext();
+  for (const p of paths) {
+    const res = await anon.get(p);
+    const html = await res.text();
+    expect(html, p).not.toMatch(/href=["'][^"']*\/admin\//);
+    expect(html, p).not.toMatch(/\/admin\/[^"'\s<]*/);
+  }
+  await anon.dispose();
+});
+
+test('tab title is always Otilia Botnaru on public pages', async ({ page }) => {
+  for (const p of ['/', '/ru/', '/en/despre/', '/ru/blog/']) {
+    await page.goto(p);
+    await expect(page).toHaveTitle('Otilia Botnaru');
+  }
+});
+
 test('localized 404 pages', async ({ page }) => {
-  const anon = await request.newContext();
+  const anon = await pwRequest.newContext();
   expect((await anon.get('/ru/does-not-exist/')).status()).toBe(404);
   expect((await anon.get('/en/does-not-exist/')).status()).toBe(404);
 

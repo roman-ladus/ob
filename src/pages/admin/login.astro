@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import '../../styles/admin-responsive.css';
 import PageHead from '../../components/PageHead.astro';
 import Logo from '../../components/Logo.astro';
 import Toast from '../../components/Toast.astro';
@@ -17,7 +18,7 @@ if (Astro.locals.user) {
     <PageHead title="Autentificare" description="Panou de administrare." path="/admin/login/" noindex={true} />
   </head>
   <body>
-    <main class="wrap adm-login">
+    <main class="wrap adm-login adm-solo-page">
       <Logo class="brand-lg adm-login-logo" />
       <h1 style="font-weight:300;margin-bottom:8px">Autentificare</h1>
       <p class="muted" style="margin-bottom: 32px">Introduceți datele contului de administrare.</p>

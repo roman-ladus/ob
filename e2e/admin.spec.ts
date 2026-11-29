@@ -1,6 +1,7 @@
 import { expect, request, test, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ADMIN_USER, authState } from './auth';
 
 function attachConsoleGuard(page: Page) {
   const errors: string[] = [];
@@ -11,13 +12,10 @@ function attachConsoleGuard(page: Page) {
   return errors;
 }
 
-const ADMIN_USER = 'ciadmin';
-let adminPass = 'ci-admin-pass-12345';
-
 async function loginAdmin(page: Page) {
   await page.goto('/admin/login/');
   await page.getByLabel('Utilizator').fill(ADMIN_USER);
-  await page.getByLabel('Parolă').fill(adminPass);
+  await page.getByLabel('Parolă').fill(authState.password);
   await page.getByRole('button', { name: 'Intră în panou' }).click();
   const err = page.locator('#login-err');
   await Promise.race([
@@ -27,9 +25,9 @@ async function loginAdmin(page: Page) {
     }),
   ]);
   if (page.url().includes('/admin/change-password')) {
-    adminPass = 'CiAdminPass12345';
-    await page.locator('#new-password').fill(adminPass);
-    await page.locator('#new-password2').fill(adminPass);
+    authState.password = 'CiAdminPass12345';
+    await page.locator('#new-password').fill(authState.password);
+    await page.locator('#new-password2').fill(authState.password);
     await page.getByRole('button', { name: 'Salvează și continuă' }).click();
     await expect(page).toHaveURL(/\/admin\/articles\//, { timeout: 20_000 });
   }
@@ -64,11 +62,11 @@ test.describe('admin UI', () => {
     const critical = errors.filter((e) => !/favicon|404.*\.(map|ico)/i.test(e));
     expect(critical).toEqual([]);
 
-    const artifacts = path.join(process.cwd(), 'e2e', 'artifacts');
+    const artifacts = path.join(process.cwd(), 'e2e', 'artifacts', 'admin');
     fs.mkdirSync(artifacts, { recursive: true });
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.screenshot({
-      path: path.join(artifacts, 'editor-delete-buttons.png'),
+      path: path.join(artifacts, 'editor-delete-buttons-1366.png'),
       fullPage: false,
     });
   });

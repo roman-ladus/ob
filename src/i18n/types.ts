@@ -51,7 +51,6 @@ export type UiStrings = {
     tagline: string;
     pages: string;
     contact: string;
-    admin: string;
     legal1: string;
     legal2: string;
   };

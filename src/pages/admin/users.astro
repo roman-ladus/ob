@@ -13,11 +13,11 @@ const list = await getDb().select().from(users).orderBy(users.username);
 ---
 
 <AdminLayout title="Utilizatori" current="users">
-  <div class="wrap band" style="padding-top:48px">
+  <div class="wrap band adm-page">
     <h1 style="font-weight:300">Utilizatori</h1>
     <p class="muted">Conturi cu acces la panoul de administrare.</p>
 
-    <form id="user-create" style="margin-top:40px;max-width:480px">
+    <form id="user-create" class="adm-user-create" style="margin-top:40px;max-width:480px">
       <h3 style="font-weight:400;margin-bottom:18px">Cont nou</h3>
       <div class="f">
         <label for="u-name">Utilizator</label>
@@ -39,7 +39,7 @@ const list = await getDb().select().from(users).orderBy(users.username);
       <button class="btn btn-ink" type="submit">Creează utilizator</button>
     </form>
 
-    <table class="adm-table" style="margin-top:48px">
+    <table class="adm-table adm-users-table" style="margin-top:48px">
       <thead>
         <tr>
           <th>Utilizator</th>
@@ -76,6 +76,32 @@ const list = await getDb().select().from(users).orderBy(users.username);
         ))}
       </tbody>
     </table>
+
+    <div class="adm-users-cards">
+      {list.map((u) => (
+        <div class="adm-user-card" data-id={u.id}>
+          <strong>{u.username}</strong>
+          {u.mustChangePassword && <span class="tag"> · schimbare parolă</span>}
+          <p class="small muted" style="margin:8px 0">
+            Rol: {u.role === 'admin' ? 'Administrator' : 'Editor'} · {u.active ? 'Activ' : 'Inactiv'}
+          </p>
+          <p class="small muted">
+            Ultima autentificare: {u.lastLoginAt ? formatDateRo(u.lastLoginAt) : '—'}
+          </p>
+          <div class="adm-user-card__actions">
+            <select class="u-role" disabled={u.id === user.id}>
+              <option value="editor" selected={u.role === 'editor'}>Editor</option>
+              <option value="admin" selected={u.role === 'admin'}>Administrator</option>
+            </select>
+            <label class="small" style="display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:400">
+              <input type="checkbox" class="u-active" checked={u.active} disabled={u.id === user.id} />
+              Activ
+            </label>
+            <button type="button" class="btn u-save">Salvează</button>
+          </div>
+        </div>
+      ))}
+    </div>
   </div>
   <script define:vars={{ apiUrl: url('/api/admin/users'), selfId: user.id }}>
     document.getElementById('user-create')?.addEventListener('submit', async (e) => {
@@ -99,10 +125,10 @@ const list = await getDb().select().from(users).orderBy(users.username);
       window.location.reload();
     });
 
-    document.querySelector('tbody')?.addEventListener('click', async (e) => {
+    document.querySelector('.adm-users-table tbody, .adm-users-cards')?.addEventListener('click', async (e) => {
       const btn = e.target.closest('.u-save');
       if (!btn) return;
-      const tr = btn.closest('tr');
+      const tr = btn.closest('tr') ?? btn.closest('[data-id]');
       const id = Number(tr.dataset.id);
       const res = await fetch(apiUrl, {
         method: 'POST',

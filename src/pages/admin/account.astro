@@ -6,7 +6,7 @@ const user = Astro.locals.user!;
 ---
 
 <AdminLayout title="Contul meu" current="account">
-  <div class="wrap band" style="padding-top:48px;max-width:520px">
+  <div class="wrap band adm-page adm-solo-page">
     <h1 style="font-weight:300">Contul meu</h1>
     <p class="muted">
       Autentificat ca <b>{user.username}</b> ({user.role === 'admin' ? 'administrator' : 'editor'}).

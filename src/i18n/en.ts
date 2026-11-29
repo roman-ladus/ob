@@ -197,7 +197,6 @@ export const enStrings: UiStrings = {
       'Lawyer in Chișinău. Legal assistance and representation for individuals and small businesses.',
     pages: 'Pages',
     contact: 'Contact',
-    admin: 'Administration',
     legal1: '© 2026 Otilia Botnaru. All rights reserved.',
     legal2:
       'Information on this website is general in nature and does not constitute legal advice.',
@@ -279,7 +278,7 @@ export const enStrings: UiStrings = {
     faq: [...contactFaq],
   },
   meta: {
-    siteTitle: 'Otilia Botnaru — Lawyer',
+    siteTitle: 'Otilia Botnaru',
     homeDesc:
       'Attentive, discreet legal assistance in civil, family, employment, and business law. Law office in Chișinău.',
   },

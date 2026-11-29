@@ -21,8 +21,9 @@ const {
   noindex = false,
   hreflang = [],
 } = Astro.props;
-const fullTitle = title.includes(site.name) ? title : `${title}${site.titleSuffix}`;
 const canonical = canonicalUrl(path);
+const documentTitle = site.name;
+const socialTitle = title;
 const ogImage = new URL(url('/favicon.svg'), Astro.site ?? canonical).href;
 const ogLocale =
   locale === 'ro' ? 'ro_MD' : locale === 'ru' ? 'ru_RU' : 'en_GB';
@@ -30,7 +31,7 @@ const ogLocale =
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{fullTitle}</title>
+<title>{documentTitle}</title>
 <meta name="description" content={description} />
 <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
 <link rel="canonical" href={canonical} />
@@ -41,13 +42,13 @@ const ogLocale =
 }
 {noindex && <meta name="robots" content="noindex" />}
 <meta property="og:type" content="website" />
-<meta property="og:title" content={fullTitle} />
+<meta property="og:title" content={socialTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={ogLocale} />
 <meta property="og:image" content={ogImage} />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:title" content={socialTitle} />
 <meta name="twitter:description" content={description} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

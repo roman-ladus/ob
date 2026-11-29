@@ -13,6 +13,7 @@ export type AdminPostRow = {
   updatedAt: Date;
   langs: ('ro' | 'ru' | 'en')[];
   titleRo: string | null;
+  slugRo: string | null;
 };
 
 export async function listPostsForAdmin(opts?: {
@@ -44,6 +45,7 @@ export async function listPostsForAdmin(opts?: {
       updatedAt: posts.updatedAt,
       langs: sql<string | null>`group_concat(distinct ${translations.lang})`,
       titleRo: sql<string | null>`max(case when ${translations.lang} = 'ro' then ${translations.title} end)`,
+      slugRo: sql<string | null>`max(case when ${translations.lang} = 'ro' then ${translations.slug} end)`,
     })
     .from(posts)
     .leftJoin(translations, eq(translations.postId, posts.id))
@@ -60,6 +62,7 @@ export async function listPostsForAdmin(opts?: {
     updatedAt: r.updatedAt,
     langs: (r.langs?.split(',').filter(Boolean) ?? []) as ('ro' | 'ru' | 'en')[],
     titleRo: r.titleRo,
+    slugRo: r.slugRo,
   }));
 }
 

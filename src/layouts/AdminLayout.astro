@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/admin-responsive.css';
 import PageHead from '../components/PageHead.astro';
-import Logo from '../components/Logo.astro';
 import Toast from '../components/Toast.astro';
 import AdminApiClient from '../components/AdminApiClient.astro';
 import AdminConfirm from '../components/AdminConfirm.astro';
@@ -39,11 +39,14 @@ const nav = [
   <head>
     <PageHead title={title} description={description} path="/admin/" noindex={true} />
   </head>
-  <body>
-    <header class="adm-top">
-      <div class="wrap">
-        <Logo showName={false} />
-        <nav class="adm-nav" aria-label="Administrare">
+  <body class="adm-body">
+    <header class="adm-top" id="adm-top">
+      <div class="wrap adm-top-inner">
+        <a class="adm-brand" href={url('/admin/articles/')} aria-label="Panou de administrare">
+          <span class="mark" aria-hidden="true">OB</span>
+          <span class="adm-brand-label">Panou</span>
+        </a>
+        <nav class="adm-nav adm-nav--desktop" aria-label="Administrare">
           {
             nav.map((item) => (
               <a href={item.href} class:list={[current === item.key && 'on']}>
@@ -54,14 +57,43 @@ const nav = [
               </a>
             ))
           }
+        </nav>
+        <div class="adm-top-user adm-top-user--desktop">
+          {user && <span class="adm-user">{user.username}</span>}
           <button type="button" class="adm-logout" id="adm-logout">
             Deconectare
           </button>
-        </nav>
-        {user && <span class="adm-user">{user.username}</span>}
+        </div>
+        <button
+          type="button"
+          class="adm-menu-btn"
+          id="adm-menu-btn"
+          aria-expanded="false"
+          aria-controls="adm-menu"
+          aria-label="Meniu panou"
+        >
+          <span class="adm-menu-icon" aria-hidden="true"></span>
+        </button>
       </div>
+      <nav class="adm-menu" id="adm-menu" aria-label="Meniu mobil" hidden>
+        {
+          nav.map((item) => (
+            <a href={item.href} class:list={['adm-menu-link', current === item.key && 'on']}>
+              {item.label}
+              {item.key === 'messages' && unread > 0 && (
+                <span class="adm-pill" title="Mesaje necitite">{unread}</span>
+              )}
+            </a>
+          ))
+        }
+        <hr class="adm-menu-divider" />
+        {user && <span class="adm-menu-user muted small">{user.username}</span>}
+        <button type="button" class="adm-menu-link adm-logout" id="adm-logout-mobile">
+          Deconectare
+        </button>
+      </nav>
     </header>
-    <main>
+    <main class="adm-main">
       <slot />
     </main>
     <Toast />
@@ -78,8 +110,7 @@ const nav = [
       }
       window.showToast = showToast;
 
-      const logoutBtn = document.getElementById('adm-logout');
-      logoutBtn?.addEventListener('click', async () => {
+      async function doLogout() {
         try {
           const res = await fetch(apiLogout, {
             method: 'POST',
@@ -96,6 +127,36 @@ const nav = [
           console.error('Deconectare — eroare rețea', networkErr);
           showToast('Deconectarea a eșuat.');
         }
+      }
+      document.getElementById('adm-logout')?.addEventListener('click', doLogout);
+      document.getElementById('adm-logout-mobile')?.addEventListener('click', doLogout);
+
+      const menuBtn = document.getElementById('adm-menu-btn');
+      const menu = document.getElementById('adm-menu');
+      const header = document.getElementById('adm-top');
+
+      function setMenuOpen(open) {
+        menuBtn?.setAttribute('aria-expanded', String(open));
+        menu?.toggleAttribute('hidden', !open);
+        header?.classList.toggle('menu-open', open);
+        if (open) {
+          menu?.querySelector('a, button')?.focus();
+        } else {
+          menuBtn?.focus();
+        }
+      }
+
+      menuBtn?.addEventListener('click', () => setMenuOpen(menu?.hasAttribute('hidden')));
+      menu?.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setMenuOpen(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && header?.classList.contains('menu-open')) setMenuOpen(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (!header?.classList.contains('menu-open')) return;
+        const t = e.target;
+        if (t instanceof Node && !header.contains(t)) setMenuOpen(false);
       });
     </script>
   </body>

@@ -197,7 +197,6 @@ export const roStrings: UiStrings = {
       'Avocat în Chișinău. Asistență juridică și reprezentare pentru persoane fizice și mici afaceri.',
     pages: 'Pagini',
     contact: 'Contact',
-    admin: 'Administrare',
     legal1: '© 2026 Otilia Botnaru. Toate drepturile rezervate.',
     legal2:
       'Informațiile de pe acest site au caracter general și nu constituie consultanță juridică.',
@@ -282,7 +281,7 @@ export const roStrings: UiStrings = {
     faq: [...contactFaq],
   },
   meta: {
-    siteTitle: 'Otilia Botnaru — Avocat',
+    siteTitle: 'Otilia Botnaru',
     homeDesc:
       'Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în afaceri. Cabinet de avocat în Chișinău.',
   },

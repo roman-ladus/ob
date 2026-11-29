@@ -145,6 +145,8 @@ function runEditorCore() {
     const btns = [
       'btn-draft',
       'btn-publish',
+      'btn-draft-sticky',
+      'btn-publish-sticky',
       'btn-unpublish',
       'btn-delete',
       'btn-delete-lang',
@@ -239,6 +241,34 @@ function runEditorCore() {
 
   writeStateToForm();
 
+  document.body.classList.add('adm-has-sticky');
+
+  const touchPrimary = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const dropEl = $('drop');
+  if (touchPrimary && dropEl) {
+    dropEl.classList.add('drop--touch');
+  }
+
+  const previewPanel = $('preview-panel');
+  const previewToggle = $('preview-toggle');
+  function setPreviewOpen(open: boolean) {
+    if (!previewPanel) return;
+    previewPanel.dataset.collapsed = open ? 'false' : 'true';
+    previewToggle?.setAttribute('aria-expanded', String(open));
+    if (previewToggle) {
+      previewToggle.textContent = open ? 'Ascunde previzualizarea' : 'Arată previzualizarea';
+    }
+  }
+  previewToggle?.addEventListener('click', () => {
+    const collapsed = previewPanel?.dataset.collapsed === 'true';
+    setPreviewOpen(collapsed);
+  });
+  if (touchPrimary) setPreviewOpen(true);
+
+  function openPreviewAfterUpload() {
+    setPreviewOpen(true);
+  }
+
   window.addEventListener('beforeunload', (e) => {
     readFormToState();
     if (LANGS.some(isLangDirty)) {
@@ -259,7 +289,7 @@ function runEditorCore() {
     });
   });
 
-  $('btn-draft')?.addEventListener('click', async () => {
+  async function onSaveDraft() {
     if (busy) return;
     setBusy(true);
     try {
@@ -276,9 +306,9 @@ function runEditorCore() {
     } finally {
       setBusy(false);
     }
-  });
+  }
 
-  $('btn-publish')?.addEventListener('click', async () => {
+  async function onPublish() {
     if (busy) return;
     setBusy(true);
     try {
@@ -298,7 +328,12 @@ function runEditorCore() {
     } finally {
       setBusy(false);
     }
-  });
+  }
+
+  $('btn-draft')?.addEventListener('click', onSaveDraft);
+  $('btn-publish')?.addEventListener('click', onPublish);
+  $('btn-draft-sticky')?.addEventListener('click', onSaveDraft);
+  $('btn-publish-sticky')?.addEventListener('click', onPublish);
 
   $('btn-unpublish')?.addEventListener('click', async () => {
     if (busy) return;
@@ -459,7 +494,10 @@ function runEditorCore() {
         summaryEl.hidden = false;
         summaryEl.textContent = lines.join(' · ');
       }
-      if (lines.length) window.showToast?.('Documente convertite. Verificați previzualizarea.');
+      if (lines.length) {
+        window.showToast?.('Documente convertite. Verificați previzualizarea.');
+        openPreviewAfterUpload();
+      }
     } finally {
       setBusy(false);
       if (fileInput) fileInput.value = '';
@@ -472,19 +510,21 @@ function runEditorCore() {
   fileInput?.setAttribute('multiple', '');
 
   const dz = $('drop');
-  ['dragenter', 'dragover'].forEach((t) =>
-    dz?.addEventListener(t, (e) => {
-      e.preventDefault();
-      dz.classList.add('over');
-    }),
-  );
-  ['dragleave', 'drop'].forEach((t) =>
-    dz?.addEventListener(t, (e) => {
-      e.preventDefault();
-      dz.classList.remove('over');
-    }),
-  );
-  dz?.addEventListener('drop', (e) => handleFiles(e.dataTransfer?.files));
+  if (!touchPrimary) {
+    ['dragenter', 'dragover'].forEach((t) =>
+      dz?.addEventListener(t, (e) => {
+        e.preventDefault();
+        dz.classList.add('over');
+      }),
+    );
+    ['dragleave', 'drop'].forEach((t) =>
+      dz?.addEventListener(t, (e) => {
+        e.preventDefault();
+        dz.classList.remove('over');
+      }),
+    );
+    dz?.addEventListener('drop', (e) => handleFiles(e.dataTransfer?.files));
+  }
 
   document.body.dataset.editorReady = '1';
 }

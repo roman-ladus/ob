@@ -1,7 +1,6 @@
 export const site = {
   name: 'Otilia Botnaru',
-  titleSuffix: ' — Avocat',
-  defaultTitle: 'Otilia Botnaru — Avocat',
+  defaultTitle: 'Otilia Botnaru',
   city: 'Chișinău',
   country: 'MD',
   phone: '+373 XX XXX XXX',
