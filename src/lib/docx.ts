@@ -3,6 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import mammoth from 'mammoth';
 import sharp from 'sharp';
+import { EXCERPT_MAX_CHARS } from '../config/app';
 import { DATA_DIR } from '../db/client';
 import { sanitizeArticleHtml } from './sanitize';
 import { slugifyTitle } from './slug';
@@ -51,7 +52,7 @@ function firstParagraphText(html: string): string {
   return m[1].replace(/<[^>]+>/g, '').trim();
 }
 
-function excerptFromText(text: string, max = 220): string {
+function excerptFromText(text: string, max = EXCERPT_MAX_CHARS): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
   const sp = cut.lastIndexOf(' ');

@@ -6,7 +6,7 @@ import { convertDocxBuffer } from '../../../lib/docx';
 import { guardOrigin, json, jsonError, requireUser } from '../../../lib/admin';
 import { loadEnv } from '../../../lib/env';
 
-const MAX_BYTES = 15 * 1024 * 1024;
+import { UPLOAD_MAX_BYTES } from '../../../config/app';
 
 export const POST: APIRoute = async (context) => {
   const blocked = guardOrigin(context, loadEnv().SITE_URL);
@@ -38,7 +38,7 @@ export const POST: APIRoute = async (context) => {
   }
 
   const buf = Buffer.from(await file.arrayBuffer());
-  if (buf.length > MAX_BYTES) return jsonError('Fișierul este prea mare (max. 15 MB).', 400);
+  if (buf.length > UPLOAD_MAX_BYTES) return jsonError('Fișierul este prea mare (max. 15 MB).', 400);
 
   const env = loadEnv();
   let siteHost: string;
