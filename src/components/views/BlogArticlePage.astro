@@ -24,7 +24,7 @@ const row = await getTranslationBySlug(locale, slug!, {
 });
 
 if (!row) {
-  return Astro.redirect(localizedPath(locale, '/blog/'));
+  throw new Error(`BlogArticlePage: missing translation for ${locale}/${slug}`);
 }
 
 const isDraft = row.post.status !== 'published';

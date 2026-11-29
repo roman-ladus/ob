@@ -22,5 +22,11 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --legacy-peer-deps
+      - run: npm run check:inline-scripts
       - run: npm run build
       - run: npm test
+      - run: npm run fixtures:docx
+      - run: npx playwright install chromium --with-deps
+      - run: npm run test:e2e
+        env:
+          E2E_PORT: '4333'

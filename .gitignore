@@ -26,3 +26,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+test-results/
+playwright-report/
+e2e/.server-meta.json
+test-fixtures/

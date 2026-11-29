@@ -37,7 +37,7 @@ const user = Astro.locals.user!;
       <button type="button" class="btn" id="logout-here">Deconectare</button>
     </p>
   </div>
-  <script define:vars={{ apiChange: url('/api/auth/change-password'), apiLogout: url('/api/auth/logout') }}>
+  <script define:vars={{ apiChange: url('/api/auth/change-password'), apiLogout: url('/api/auth/logout'), loginUrl: url('/admin/login/'), articlesUrl: url('/admin/articles/') }}>
     const hint = document.getElementById('hint');
     document.getElementById('newp')?.addEventListener('input', (e) => {
       const v = e.target.value;
@@ -70,7 +70,7 @@ const user = Astro.locals.user!;
         return;
       }
       window.showToast?.('Parola a fost schimbată.');
-      window.location.href = data.redirect || '/admin/articles/';
+      window.location.href = data.redirect || articlesUrl;
     });
 
     document.getElementById('logout-here')?.addEventListener('click', async () => {
@@ -84,7 +84,7 @@ const user = Astro.locals.user!;
         window.showToast?.(message);
         return;
       }
-      window.location.href = data.redirect || `${import.meta.env.BASE_URL}admin/login/`;
+      window.location.href = data.redirect || loginUrl;
     });
   </script>
 </AdminLayout>

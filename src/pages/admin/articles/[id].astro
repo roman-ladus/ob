@@ -27,11 +27,26 @@ const initial = {
   en: byLang.en ?? null,
 };
 
+const articleLabel = byLang.ro?.title ?? byLang.en?.title ?? byLang.ru?.title ?? `Articol #${id}`;
+
+const editorData = {
+  postId: id,
+  postStatus: post.status,
+  articleLabel,
+  initial,
+  urls: {
+    upload: `${url('/api/admin/upload')}?postId=${id}`,
+    translation: url(`/api/admin/posts/${id}/translation`),
+    posts: url('/api/admin/posts'),
+    articles: url('/admin/articles/'),
+  },
+};
+
 const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(cid, 'ro') }));
 ---
 
 <AdminLayout title={`Articol #${id}`} current="articles">
-  <div class="wrap band" style="padding-top:48px">
+  <div class="wrap band" style="padding-top:48px" id="article-editor-root" data-config={JSON.stringify(editorData)}>
     <p class="small muted" style="margin-bottom:8px">
       <a class="link" href={url('/admin/articles/')}>Înapoi la listă</a>
       {post.status === 'published' && post.publishedAt && (
@@ -39,15 +54,17 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
       )}
     </p>
     <h1 style="font-weight:300;margin-bottom:24px">
-      {byLang.ro?.title ?? `Articol #${id}`}
+      {articleLabel}
       <span class="tag" style="margin-left:12px">{post.status === 'published' ? 'Publicat' : 'Ciornă'}</span>
+      <span class="adm-spinner" id="editor-spinner" hidden aria-live="polite"> Se salvează…</span>
     </h1>
 
     <label class="drop" id="drop" for="file">
-      <h3>Trageți aici documentul Word</h3>
-      <p class="muted" style="margin:0">sau faceți clic pentru a alege un fișier .docx</p>
-      <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+      <h3>Trageți aici documentele Word</h3>
+      <p class="muted" style="margin:0">sau faceți clic pentru a alege unul sau mai multe fișiere .docx (RO, RU, EN)</p>
+      <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple />
     </label>
+  <p id="upload-summary" class="small muted" style="margin:12px 0 0" hidden></p>
 
     <div class="adm" style="margin-top:40px">
       <div>
@@ -87,16 +104,25 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
             <label for="excerpt">Rezumat</label>
             <textarea id="excerpt" style="min-height:90px" required></textarea>
           </div>
+          <button type="button" class="link" id="btn-delete-lang" style="color:var(--soft)">
+            Șterge această versiune
+          </button>
         </form>
 
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center">
           <button type="button" class="btn" id="btn-draft">Salvează ciorna</button>
           <button type="button" class="btn btn-ink" id="btn-publish">Publică</button>
-          <button type="button" class="link" id="btn-delete" style="margin-left:auto;color:var(--soft)">Șterge articolul</button>
+          {post.status === 'published' && (
+            <button type="button" class="btn" id="btn-unpublish">Retrage de pe site</button>
+          )}
+          <button type="button" class="link" id="btn-delete" style="margin-left:auto;color:var(--soft)">
+            Șterge articolul
+          </button>
         </div>
       </div>
 
       <div>
+        <div id="conv-warnings" class="conv-warnings" hidden></div>
         <h3 style="margin-bottom:18px;font-weight:400">Previzualizare</h3>
         <div class="preview article" id="preview">
           <h1 id="preview-title" style="font-size:clamp(28px,4vw,38px);font-weight:300"></h1>
@@ -108,205 +134,8 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
     </div>
   </div>
 
-  <script
-    define:vars={{
-      postId: id,
-      initial,
-      apiPosts: url('/api/admin/posts'),
-    }}
-  >
-    const uploadUrl = `${import.meta.env.BASE_URL}api/admin/upload?postId=${postId}`;
-    const LANGS = ['ro', 'ru', 'en'];
-    let activeLang = 'ro';
-    const state = {
-      ro: blankTr('ro'),
-      ru: blankTr('ru'),
-      en: blankTr('en'),
-    };
-
-    function blankTr(lang) {
-      const from = initial[lang];
-      return {
-        lang,
-        title: from?.title ?? '',
-        slug: from?.slug ?? '',
-        excerpt: from?.excerpt ?? '',
-        html: from?.html ?? '',
-        sourceFilename: from?.sourceFilename ?? null,
-      };
-    }
-
-    function readFormToState() {
-      state[activeLang] = {
-        ...state[activeLang],
-        title: document.getElementById('title').value.trim(),
-        slug: document.getElementById('slug').value.trim(),
-        excerpt: document.getElementById('excerpt').value.trim(),
-      };
-    }
-
-    function writeStateToForm() {
-      const s = state[activeLang];
-      document.getElementById('title').value = s.title;
-      document.getElementById('slug').value = s.slug;
-      document.getElementById('excerpt').value = s.excerpt;
-      renderPreview();
-    }
-
-    function renderPreview() {
-      const s = state[activeLang];
-      document.getElementById('preview-title').textContent = s.title || 'Fără titlu';
-      const body = document.getElementById('preview-body');
-      body.innerHTML = s.html || '<p class="muted">Niciun conținut pentru această limbă.</p>';
-    }
-
-    document.querySelectorAll('.lang-tabs button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        readFormToState();
-        activeLang = btn.dataset.lang;
-        document.querySelectorAll('.lang-tabs button').forEach((b) => b.classList.toggle('on', b === btn));
-        writeStateToForm();
-      });
-    });
-
-    ['title'].forEach((id) => {
-      document.getElementById(id)?.addEventListener('input', renderPreview);
-    });
-
-    writeStateToForm();
-
-    async function saveTranslation() {
-      readFormToState();
-      const s = state[activeLang];
-      if (!s.title || !s.excerpt) {
-        window.showToast?.('Completați titlul și rezumatul.');
-        return false;
-      }
-      if (!s.html) {
-        window.showToast?.('Încărcați un document Word sau adăugați conținut.');
-        return false;
-      }
-      const res = await fetch(`${import.meta.env.BASE_URL}api/admin/posts/${postId}/translation`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(s),
-      });
-      const { ok, data, message } = await obApiResult(res);
-      if (!ok) {
-        window.showToast?.(message);
-        return false;
-      }
-      if (data.slug) state[activeLang].slug = data.slug;
-      return true;
-    }
-
-    async function patchPost(payload) {
-      const res = await fetch(apiPosts, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: postId, ...payload }),
-      });
-      const { ok, message } = await obApiResult(res);
-      if (!ok) {
-        window.showToast?.(message);
-        return false;
-      }
-      return true;
-    }
-
-    document.getElementById('btn-draft')?.addEventListener('click', async () => {
-      const okTr = await saveTranslation();
-      if (!okTr) return;
-      const date = document.getElementById('pub-date').value;
-      const publishedAt = date ? new Date(`${date}T12:00:00`).toISOString() : null;
-      const ok = await patchPost({
-        category: document.getElementById('category').value,
-        status: 'draft',
-        publishedAt,
-      });
-      if (ok) window.showToast?.('Ciorna a fost salvată.');
-    });
-
-    document.getElementById('btn-publish')?.addEventListener('click', async () => {
-      const okTr = await saveTranslation();
-      if (!okTr) return;
-      const date = document.getElementById('pub-date').value;
-      const publishedAt = date ? new Date(`${date}T12:00:00`).toISOString() : new Date().toISOString();
-      const ok = await patchPost({
-        category: document.getElementById('category').value,
-        status: 'published',
-        publishedAt,
-      });
-      if (ok) {
-        window.showToast?.('Articolul a fost publicat.');
-        setTimeout(() => window.location.reload(), 800);
-      }
-    });
-
-    document.getElementById('btn-delete')?.addEventListener('click', async () => {
-      if (!confirm('Ștergeți definitiv acest articol?')) return;
-      const res = await fetch(apiPosts, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: postId }),
-      });
-      const { ok, message } = await obApiResult(res);
-      if (!ok) {
-        window.showToast?.(message);
-        return;
-      }
-      window.location.href = `${import.meta.env.BASE_URL}admin/articles/`;
-    });
-
-    async function handleFile(file) {
-      if (!file || !/\.docx$/i.test(file.name)) {
-        window.showToast?.('Alegeți un fișier .docx.');
-        return;
-      }
-      const fd = new FormData();
-      fd.append('file', file);
-      window.showToast?.('Se convertește documentul…');
-      const res = await fetch(uploadUrl, { method: 'POST', body: fd });
-      const { ok, data, message } = await obApiResult(res);
-      if (!ok) {
-        window.showToast?.(message);
-        return;
-      }
-      const lang = data.detectedLang && LANGS.includes(data.detectedLang) ? data.detectedLang : activeLang;
-      if (lang !== activeLang) {
-        readFormToState();
-        activeLang = lang;
-        document.querySelectorAll('.lang-tabs button').forEach((b) =>
-          b.classList.toggle('on', b.dataset.lang === lang),
-        );
-      }
-      state[activeLang] = {
-        ...state[activeLang],
-        title: data.title || state[activeLang].title,
-        slug: data.slug || state[activeLang].slug,
-        excerpt: data.excerpt || state[activeLang].excerpt,
-        html: data.html || state[activeLang].html,
-        sourceFilename: data.filename,
-      };
-      writeStateToForm();
-      if (data.warnings?.length) window.showToast?.(data.warnings[0]);
-      else window.showToast?.('Document convertit. Verificați previzualizarea.');
-    }
-
-    document.getElementById('file')?.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
-    const dz = document.getElementById('drop');
-    ['dragenter', 'dragover'].forEach((t) =>
-      dz?.addEventListener(t, (e) => {
-        e.preventDefault();
-        dz.classList.add('over');
-      }),
-    );
-    ['dragleave', 'drop'].forEach((t) =>
-      dz?.addEventListener(t, (e) => {
-        e.preventDefault();
-        dz.classList.remove('over');
-      }),
-    );
-    dz?.addEventListener('drop', (e) => handleFile(e.dataTransfer.files?.[0]));
+  <script>
+    import { initAdminEditor } from '../../../scripts/admin-editor.ts';
+    initAdminEditor();
   </script>
 </AdminLayout>

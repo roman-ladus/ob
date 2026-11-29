@@ -4,7 +4,11 @@ import PageHead from '../components/PageHead.astro';
 import Logo from '../components/Logo.astro';
 import Toast from '../components/Toast.astro';
 import AdminApiClient from '../components/AdminApiClient.astro';
+import AdminConfirm from '../components/AdminConfirm.astro';
 import { url } from '../lib/url';
+
+const apiLogout = url('/api/auth/logout');
+const loginUrl = url('/admin/login/');
 
 interface Props {
   title: string;
@@ -62,7 +66,8 @@ const nav = [
     </main>
     <Toast />
     <AdminApiClient />
-    <script>
+    <AdminConfirm />
+    <script define:vars={{ apiLogout, loginUrl }}>
       function showToast(message) {
         const el = document.getElementById('toast');
         if (!el) return;
@@ -76,7 +81,7 @@ const nav = [
       const logoutBtn = document.getElementById('adm-logout');
       logoutBtn?.addEventListener('click', async () => {
         try {
-          const res = await fetch(`${import.meta.env.BASE_URL}api/auth/logout`, {
+          const res = await fetch(apiLogout, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: '{}',
@@ -86,7 +91,7 @@ const nav = [
             showToast(message);
             return;
           }
-          window.location.href = data.redirect || `${import.meta.env.BASE_URL}admin/login/`;
+          window.location.href = data.redirect || loginUrl;
         } catch (networkErr) {
           console.error('Deconectare — eroare rețea', networkErr);
           showToast('Deconectarea a eșuat.');

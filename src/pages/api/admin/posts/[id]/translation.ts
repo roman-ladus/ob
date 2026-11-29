@@ -7,6 +7,7 @@ import { sanitizeArticleHtml } from '../../../../../lib/sanitize';
 import { slugifyTitle } from '../../../../../lib/slug';
 import { guardOrigin, json, jsonError, requireUser } from '../../../../../lib/admin';
 import { loadEnv } from '../../../../../lib/env';
+import { deleteImagesOnlyIn } from '../../../../../lib/translation-assets';
 
 const schema = z.object({
   lang: z.enum(['ro', 'ru', 'en']),
@@ -109,4 +110,48 @@ export const PUT: APIRoute = async (context) => {
   await db.update(posts).set({ updatedBy: user.id, updatedAt: now }).where(eq(posts.id, postId));
 
   return json({ ok: true, slug, wordCount: wc });
+};
+
+export const DELETE: APIRoute = async (context) => {
+  const blocked = guardOrigin(context, loadEnv().SITE_URL);
+  if (blocked) return blocked;
+  const auth = requireUser(context);
+  if (auth instanceof Response) return auth;
+  const user = auth;
+
+  const postId = Number(context.params.id);
+  if (!Number.isInteger(postId) || postId < 1) {
+    return jsonError('ID articol invalid.', 400);
+  }
+
+  const lang = context.url.searchParams.get('lang');
+  if (lang !== 'ro' && lang !== 'ru' && lang !== 'en') {
+    return jsonError('Limba este invalidă.', 400);
+  }
+
+  const db = getDb();
+  const post = (await db.select().from(posts).where(eq(posts.id, postId)).limit(1))[0];
+  if (!post) return jsonError('Articol negăsit.', 404);
+
+  const allTr = await db.select().from(translations).where(eq(translations.postId, postId));
+  const target = allTr.find((t) => t.lang === lang);
+  if (!target) return jsonError('Versiunea lingvistică nu există.', 404);
+
+  if (post.status === 'published' && allTr.length <= 1) {
+    return jsonError(
+      'Nu puteți șterge singura versiune a unui articol publicat. Retrageți articolul sau ștergeți-l complet.',
+      400,
+    );
+  }
+
+  const otherHtmls = allTr.filter((t) => t.lang !== lang).map((t) => t.html);
+  deleteImagesOnlyIn(target.html, otherHtmls);
+
+  await db.delete(translations).where(eq(translations.id, target.id));
+  await db
+    .update(posts)
+    .set({ updatedAt: new Date(), updatedBy: user.id })
+    .where(eq(posts.id, postId));
+
+  return json({ ok: true });
 };

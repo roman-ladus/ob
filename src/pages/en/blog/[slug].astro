@@ -1,9 +1,15 @@
 ---
 import BlogArticlePage from '../../../components/views/BlogArticlePage.astro';
+import NotFoundPage from '../../../components/views/NotFoundPage.astro';
+import { getTranslationBySlug } from '../../../lib/posts';
 
 export const prerender = false;
 
-const slug = Astro.params.slug;
+const slug = Astro.params.slug!;
+const viewerUser = !!Astro.locals.user;
+const row = await getTranslationBySlug('en', slug, { includeDraft: true, viewerUser });
+const missing = !row;
+if (missing) Astro.response.status = 404;
 ---
 
-<BlogArticlePage locale="en" slug={slug!} />
+{missing ? <NotFoundPage locale="en" /> : <BlogArticlePage locale="en" slug={slug} />}

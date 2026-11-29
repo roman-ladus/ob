@@ -3,14 +3,12 @@ import { eq } from 'drizzle-orm';
 import { getDb } from '../../../db/client';
 import { posts } from '../../../db/schema';
 import { convertDocxBuffer } from '../../../lib/docx';
-import { guardOrigin, json, jsonError, requireUser } from '../../../lib/admin';
+import { json, jsonError, requireUser } from '../../../lib/admin';
 import { loadEnv } from '../../../lib/env';
 
 const MAX_BYTES = 15 * 1024 * 1024;
 
 export const POST: APIRoute = async (context) => {
-  const blocked = guardOrigin(context, loadEnv().SITE_URL);
-  if (blocked) return blocked;
   const auth = requireUser(context);
   if (auth instanceof Response) return auth;
 

@@ -13,6 +13,9 @@
     "typecheck": "astro check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:inline-scripts": "node scripts/check-astro-inline-scripts.mjs",
+    "fixtures:docx": "tsx scripts/generate-fixtures.ts",
+    "test:e2e": "playwright test",
     "template:docx": "tsx scripts/generate-template.ts",
     "backup": "tsx scripts/backup.ts",
     "reset-password": "tsx scripts/reset-password.ts"
@@ -34,6 +37,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/nodemailer": "^8.0.2",
     "@types/sanitize-html": "^2.16.2",

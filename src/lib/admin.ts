@@ -35,6 +35,7 @@ export function clientIp(context: APIContext): string {
 }
 
 export function guardOrigin(context: APIContext, siteUrl: string): Response | null {
+  if (context.locals.user) return null;
   try {
     assertOrigin(context, siteUrl);
     return null;

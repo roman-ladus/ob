@@ -8,6 +8,8 @@ export default defineConfig({
   site,
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  // JSON admin APIs use assertOrigin when unauthenticated; multipart /upload uses session only.
+  security: { checkOrigin: false },
   env: {
     schema: {
       SITE_URL: envField.string({
