@@ -41,27 +41,27 @@ Open `http://localhost:4321`. On first run, migrations apply and `ADMIN_USERNAME
 
 ## Environment variables
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `SITE_URL` | yes | Public origin, e.g. `http://localhost:4321` |
-| `DOMAIN` | prod | Hostname for Caddy |
-| `SESSION_SECRET` | yes | ≥16 chars; session signing |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | first boot | Seed admin when DB has no users |
-| `OB_DATA_DIR` | optional | Default `./data` |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | optional | Outbound mail |
-| `CONTACT_TO` | with SMTP | Inbox for contact notifications |
+| Variable                                           | Required   | Description                                 |
+| -------------------------------------------------- | ---------- | ------------------------------------------- |
+| `SITE_URL`                                         | yes        | Public origin, e.g. `http://localhost:4321` |
+| `DOMAIN`                                           | prod       | Hostname for Caddy                          |
+| `SESSION_SECRET`                                   | yes        | ≥16 chars; session signing                  |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD`                | first boot | Seed admin when DB has no users             |
+| `OB_DATA_DIR`                                      | optional   | Default `./data`                            |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | optional   | Outbound mail                               |
+| `CONTACT_TO`                                       | with SMTP  | Inbox for contact notifications             |
 
 See `.env.example` for placeholders.
 
 ## Common tasks
 
-| Task | Command |
-|------|---------|
-| Dev server | `npm run dev` |
+| Task                      | Command                                                 |
+| ------------------------- | ------------------------------------------------------- |
+| Dev server                | `npm run dev`                                           |
 | Create admin (if missing) | Set `ADMIN_*` in `.env`, delete `data/site.db`, restart |
-| Reset password | `npm run reset-password -- <user> <new-password>` |
-| Backup DB + uploads | `npm run backup` |
-| Word article template | `npm run template:docx` → `public/model-articol.docx` |
+| Reset password            | `npm run reset-password -- <user> <new-password>`       |
+| Backup DB + uploads       | `npm run backup`                                        |
+| Word article template     | `npm run template:docx` → `public/model-articol.docx`   |
 
 ## Testing
 
@@ -80,11 +80,11 @@ Romanian admin guide: **`GHID-ADMIN.md`**. Contributor workflow: **`CONTRIBUTING
 
 ## Troubleshooting
 
-| Issue | What to try |
-|-------|-------------|
-| Admin login loops | Check `SESSION_SECRET`, clock, cookie over HTTPS in prod |
-| Upload fails | File must be `.docx`, under 15 MB; check `data/uploads` permissions |
-| Contact “sent” but no email | Message is always stored; set SMTP + `CONTACT_TO` for notifications |
-| `better-sqlite3` install errors | Use Node 22 LTS; on Windows close processes locking `node_modules` |
+| Issue                           | What to try                                                         |
+| ------------------------------- | ------------------------------------------------------------------- |
+| Admin login loops               | Check `SESSION_SECRET`, clock, cookie over HTTPS in prod            |
+| Upload fails                    | File must be `.docx`, under 15 MB; check `data/uploads` permissions |
+| Contact “sent” but no email     | Message is always stored; set SMTP + `CONTACT_TO` for notifications |
+| `better-sqlite3` install errors | Use Node 22 LTS; on Windows close processes locking `node_modules`  |
 
 Design references: `docs/design/README.md`. Content placeholders: `docs/CONTENT-TODO.md`.

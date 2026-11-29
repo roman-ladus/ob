@@ -31,8 +31,7 @@ const {
 
 const cls = ['iconbtn', bordered && 'bordered', className].filter(Boolean).join(' ');
 const svg = adminIconSvg(icon);
-const hasPopup =
-  ariaHaspopup === true || ariaHaspopup === 'true' ? ('true' as const) : undefined;
+const hasPopup = ariaHaspopup === true || ariaHaspopup === 'true' ? ('true' as const) : undefined;
 ---
 
 {
