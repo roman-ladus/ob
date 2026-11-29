@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  bordered?: boolean;
+}
+
+const { id, bordered } = Astro.props;
+---
+
+<div class="menu-wrap">
+  <button
+    type="button"
+    class:list={['iconbtn', bordered && 'bordered']}
+    data-menu={id}
+    aria-haspopup="true"
+    aria-expanded="false"
+    title="Mai multe"
+    aria-label="Mai multe acțiuni"
+  >
+    <Icon name="more" />
+  </button>
+  <div class="menu" id={`m${id}`}>
+    <slot />
+  </div>
+</div>

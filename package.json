@@ -29,6 +29,7 @@
     "docx": "^9.16.2",
     "drizzle-orm": "^0.45.4",
     "gray-matter": "^4.0.3",
+    "lucide-static": "^1.84.0",
     "mammoth": "^1.13.0",
     "marked": "^18.3.0",
     "nodemailer": "^10.6.1",

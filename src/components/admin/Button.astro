@@ -1,0 +1,47 @@
+---
+interface Props {
+  variant?: 'default' | 'primary' | 'danger';
+  size?: 'default' | 'sm';
+  type?: 'button' | 'submit';
+  class?: string;
+  id?: string;
+  disabled?: boolean;
+  href?: string;
+  style?: string;
+  'data-act'?: string;
+}
+
+const {
+  variant = 'default',
+  size = 'default',
+  type = 'button',
+  class: className,
+  id,
+  disabled,
+  href,
+  style,
+  ...rest
+} = Astro.props;
+
+const cls = [
+  'btn',
+  variant === 'primary' && 'btn-primary',
+  variant === 'danger' && 'btn-danger',
+  size === 'sm' && 'btn-sm',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a class={cls} href={href} id={id} style={style} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button class={cls} type={type} id={id} disabled={disabled} style={style} {...rest}>
+      <slot />
+    </button>
+  )
+}

@@ -1,129 +1,235 @@
 ---
 import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Button from '../../../components/admin/Button.astro';
+import Icon from '../../../components/admin/Icon.astro';
+import IconButton from '../../../components/admin/IconButton.astro';
+import Menu from '../../../components/admin/Menu.astro';
+import Pill from '../../../components/admin/Pill.astro';
+import SearchField from '../../../components/admin/SearchField.astro';
+import Select from '../../../components/admin/Select.astro';
 import { listPostsForAdmin } from '../../../lib/admin-posts';
+import { CATEGORY_IDS, categoryLabel, type CategoryId } from '../../../data/categories-db';
 import { formatDateRo } from '../../../lib/format';
 import { url } from '../../../lib/url';
 
 const q = Astro.url.searchParams.get('q') ?? '';
 const status = (Astro.url.searchParams.get('status') ?? 'all') as 'draft' | 'published' | 'all';
+const categoryParam = Astro.url.searchParams.get('category') ?? 'all';
+const category =
+  categoryParam === 'all' || CATEGORY_IDS.includes(categoryParam as CategoryId)
+    ? (categoryParam as CategoryId | 'all')
+    : 'all';
 
-const posts = await listPostsForAdmin({ q, status });
+const statsRows = await listPostsForAdmin({ status: 'all' });
+const total = statsRows.length;
+const publishedCount = statsRows.filter((p) => p.status === 'published').length;
+const draftCount = total - publishedCount;
+
+const posts = await listPostsForAdmin({ q, status, category });
 const LANGS = ['ro', 'ru', 'en'] as const;
 const postsApi = url('/api/admin/posts');
+
+const statLine =
+  total === 0
+    ? 'Niciun articol încă'
+    : `${total} articol${total === 1 ? '' : 'e'} · ${publishedCount} publicat${publishedCount === 1 ? '' : 'e'} · ${draftCount} ciorn${draftCount === 1 ? 'ă' : 'e'}`;
 ---
 
 <AdminLayout title="Articole" current="articles">
-  <div class="wrap band adm-page">
-    <div class="adm-toolbar adm-toolbar--stack">
-      <h1 style="font-weight:300;margin:0">Articole</h1>
-      <a class="btn btn-ink" href={url('/admin/articles/new/')}>Articol nou</a>
+  <div class="wrap" id="articles-admin">
+    <div class="phead">
+      <div>
+        <h1>Articole</h1>
+        <p>{statLine}</p>
+      </div>
+      <Button variant="primary" href={url('/admin/articles/new/')}>
+        <Icon name="plus" />
+        Articol nou
+      </Button>
     </div>
 
-    <form method="get" class="adm-filters">
-      <div class="f" style="margin-bottom:0">
-        <label for="q">Căutare</label>
-        <input id="q" name="q" value={q} placeholder="Titlu sau rezumat…" />
-      </div>
-      <div class="f" style="margin-bottom:0">
-        <label for="status">Stare</label>
-        <select id="status" name="status">
-          <option value="all" selected={status === 'all'}>Toate</option>
-          <option value="draft" selected={status === 'draft'}>Ciorne</option>
-          <option value="published" selected={status === 'published'}>Publicate</option>
-        </select>
-      </div>
-      <button class="btn adm-filters-submit" type="submit">Filtrează</button>
-    </form>
+    <div class="toolbar" data-filter-bar>
+      <SearchField
+        id="q"
+        name="q"
+        value={q}
+        placeholder="Caută după titlu"
+        aria-label="Caută după titlu"
+      />
+      <Select id="status" name="status" aria-label="Stare">
+        <option value="all" selected={status === 'all'}>Toate stările</option>
+        <option value="published" selected={status === 'published'}>Publicate</option>
+        <option value="draft" selected={status === 'draft'}>Ciorne</option>
+      </Select>
+      <Select id="category" name="category" aria-label="Categorie">
+        <option value="all" selected={category === 'all'}>Toate categoriile</option>
+        {
+          CATEGORY_IDS.map((cid) => (
+            <option value={cid} selected={category === cid}>
+              {categoryLabel(cid, 'ro')}
+            </option>
+          ))
+        }
+      </Select>
+    </div>
 
     {
       posts.length === 0 ? (
-        <p class="muted">Nu există articole. Începeți cu „Articol nou”.</p>
+        <div class="empty">Nu există articole care să corespundă filtrelor. Încercați altă căutare sau creați un articol nou.</div>
       ) : (
-        <>
-          <div class="adm-table-wrap">
-            <table class="adm-table">
-              <thead>
-                <tr>
-                  <th>Titlu (RO)</th>
-                  <th>Categorie</th>
-                  <th>Limbi</th>
-                  <th>Stare</th>
-                  <th>Actualizat</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {posts.map((p) => (
-                  <tr data-id={p.id} data-status={p.status}>
-                    <td>
-                      <a class="link" href={url(`/admin/articles/${p.id}/`)}>
-                        {p.titleRo || `Articol #${p.id}`}
-                      </a>
-                    </td>
-                    <td>{p.categoryLabel}</td>
-                    <td>
-                      <span class="adm-badges">
-                        {LANGS.map((l) => (
-                          <span class:list={['adm-badge', p.langs.includes(l) && 'filled']}>{l}</span>
-                        ))}
-                      </span>
-                    </td>
-                    <td>{p.status === 'published' ? 'Publicat' : 'Ciornă'}</td>
-                    <td class="small muted">{formatDateRo(p.updatedAt)}</td>
-                    <td>
-                      <a class="link" href={url(`/admin/articles/${p.id}/`)}>Editează</a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="adm-cards">
-            {posts.map((p) => (
-              <article class="adm-article-card" data-id={p.id} data-status={p.status}>
-                <h2 class="adm-article-card__title">
-                  <a class="link" href={url(`/admin/articles/${p.id}/`)}>
-                    {p.titleRo || `Articol #${p.id}`}
-                  </a>
-                </h2>
-                <div class="adm-article-card__meta">
-                  <span class="adm-badges">
-                    {LANGS.map((l) => (
-                      <span class:list={['adm-badge', p.langs.includes(l) && 'filled']}>{l}</span>
-                    ))}
-                  </span>
-                  <span>{p.status === 'published' ? 'Publicat' : 'Ciornă'}</span>
-                  <span>{formatDateRo(p.updatedAt)}</span>
-                </div>
-                <p class="adm-article-card__cat">{p.categoryLabel}</p>
-                <div class="adm-article-card__actions">
-                  <a class="btn" href={url(`/admin/articles/${p.id}/`)}>Editează</a>
-                  {p.status === 'published' && p.slugRo && (
-                    <a class="btn" href={url(`/blog/${p.slugRo}/`)} target="_blank" rel="noopener">
-                      Vezi pe site
-                    </a>
-                  )}
-                  <details class="adm-more">
-                    <summary aria-label="Mai multe acțiuni">⋯</summary>
-                    <div class="adm-more-menu">
-                      {p.status === 'published' ? (
-                        <button type="button" data-act="unpublish">Retrage</button>
-                      ) : (
-                        <button type="button" data-act="publish">Publică</button>
-                      )}
-                      <button type="button" data-act="delete">Șterge</button>
+        <div class="surface list">
+          <table>
+            <thead>
+              <tr>
+                <th>Titlu</th>
+                <th>Limbi</th>
+                <th>Stare</th>
+                <th>Actualizat</th>
+                <th>
+                  <span class="sr">Acțiuni</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {posts.map((p) => (
+                <tr data-id={p.id} data-status={p.status}>
+                  <td class="t-title">
+                    <a href={url(`/admin/articles/${p.id}/`)}>{p.titleRo || `Articol #${p.id}`}</a>
+                    <small>{p.categoryLabel}</small>
+                  </td>
+                  <td>
+                    <div class="langs">
+                      {LANGS.map((l) => (
+                        <span
+                          class:list={['lang', p.langs.includes(l) && 'has']}
+                          title={`${l.toUpperCase()}${p.langs.includes(l) ? '' : ' lipsește'}`}
+                        >
+                          {l.toUpperCase()}
+                        </span>
+                      ))}
                     </div>
-                  </details>
+                  </td>
+                  <td>
+                    <Pill status={p.status === 'published' ? 'published' : 'draft'} />
+                  </td>
+                  <td class="nowrap">{formatDateRo(p.updatedAt)}</td>
+                  <td>
+                    <div class="actions">
+                      <IconButton
+                        icon="pencil"
+                        href={url(`/admin/articles/${p.id}/`)}
+                        title="Editează"
+                      />
+                      {p.status === 'published' && p.slugRo && (
+                        <IconButton
+                          icon="ext"
+                          href={url(`/blog/${p.slugRo}/`)}
+                          title="Vezi pe site"
+                        />
+                      )}
+                      <Menu id={String(p.id)}>
+                        {p.status === 'published' ? (
+                          <button type="button" data-act="unpublish">
+                            <Icon name="eyeoff" />
+                            Retrage de pe site
+                          </button>
+                        ) : (
+                          <button type="button" data-act="publish">
+                            <Icon name="send" />
+                            Publică
+                          </button>
+                        )}
+                        <hr />
+                        <button type="button" class="danger" data-act="delete">
+                          <Icon name="trash" />
+                          Șterge articolul
+                        </button>
+                      </Menu>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div class="cards">
+            {posts.map((p) => (
+              <article class="card" data-id={p.id} data-status={p.status}>
+                <h3>{p.titleRo || `Articol #${p.id}`}</h3>
+                <div class="meta">{p.categoryLabel} · {formatDateRo(p.updatedAt)}</div>
+                <div class="row">
+                  <div class="langs">
+                    {LANGS.map((l) => (
+                      <span class:list={['lang', p.langs.includes(l) && 'has']}>{l.toUpperCase()}</span>
+                    ))}
+                  </div>
+                  <Pill status={p.status === 'published' ? 'published' : 'draft'} />
+                </div>
+                <div class="acts">
+                  <Button href={url(`/admin/articles/${p.id}/`)}>
+                    <Icon name="pencil" />
+                    Editează
+                  </Button>
+                  {p.status === 'published' && p.slugRo && (
+                    <IconButton
+                      icon="ext"
+                      bordered
+                      href={url(`/blog/${p.slugRo}/`)}
+                      title="Vezi pe site"
+                    />
+                  )}
+                  <Menu id={`c${p.id}`} bordered>
+                    {p.status === 'published' ? (
+                      <button type="button" data-act="unpublish">
+                        <Icon name="eyeoff" />
+                        Retrage
+                      </button>
+                    ) : (
+                      <button type="button" data-act="publish">
+                        <Icon name="send" />
+                        Publică
+                      </button>
+                    )}
+                    <hr />
+                    <button type="button" class="danger" data-act="delete">
+                      <Icon name="trash" />
+                      Șterge
+                    </button>
+                  </Menu>
                 </div>
               </article>
             ))}
           </div>
-        </>
+        </div>
       )
     }
   </div>
+
   <script define:vars={{ postsApi }}>
+    const qEl = document.getElementById('q');
+    const statusEl = document.getElementById('status');
+    const catEl = document.getElementById('category');
+    let t;
+
+    function navigate() {
+      const params = new URLSearchParams();
+      const q = qEl?.value.trim();
+      const status = statusEl?.value ?? 'all';
+      const category = catEl?.value ?? 'all';
+      if (q) params.set('q', q);
+      if (status !== 'all') params.set('status', status);
+      if (category !== 'all') params.set('category', category);
+      const qs = params.toString();
+      window.location.assign(qs ? `?${qs}` : window.location.pathname);
+    }
+
+    qEl?.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(navigate, 250);
+    });
+    statusEl?.addEventListener('change', navigate);
+    catEl?.addEventListener('change', navigate);
+
     async function patchPost(id, body) {
       const res = await fetch(postsApi, {
         method: 'PATCH',
@@ -134,11 +240,11 @@ const postsApi = url('/api/admin/posts');
       return obApiResult(res);
     }
 
-  document.querySelector('.adm-cards')?.addEventListener('click', async (e) => {
+    async function handleAction(e) {
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
-      const card = btn.closest('[data-id]');
-      const id = Number(card?.dataset.id);
+      const row = btn.closest('[data-id]');
+      const id = Number(row?.dataset.id);
       const act = btn.dataset.act;
       if (act === 'delete') {
         const ok = await window.obConfirm?.(
@@ -158,7 +264,7 @@ const postsApi = url('/api/admin/posts');
           window.showToast?.(message);
           return;
         }
-        card?.remove();
+        row?.remove();
         window.showToast?.('Articol șters.');
         return;
       }
@@ -171,6 +277,9 @@ const postsApi = url('/api/admin/posts');
         }
         window.location.reload();
       }
-    });
+    }
+
+    document.querySelector('.surface.list')?.addEventListener('click', handleAction);
+    document.querySelector('.cards')?.addEventListener('click', handleAction);
   </script>
 </AdminLayout>

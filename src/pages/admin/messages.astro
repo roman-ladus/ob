@@ -1,5 +1,7 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
+import Button from '../../components/admin/Button.astro';
+import Icon from '../../components/admin/Icon.astro';
 import { desc } from 'drizzle-orm';
 import { getDb } from '../../db/client';
 import { messages } from '../../db/schema';
@@ -7,51 +9,59 @@ import { formatDateRo } from '../../lib/format';
 import { url } from '../../lib/url';
 
 const rows = await getDb().select().from(messages).orderBy(desc(messages.createdAt)).limit(200);
+const unreadCount = rows.filter((m) => !m.readAt).length;
+const unreadLine =
+  unreadCount === 0 ? 'Toate mesajele sunt citite' : `${unreadCount} necitit${unreadCount === 1 ? '' : 'e'}`;
 ---
 
 <AdminLayout title="Mesaje contact" current="messages">
-  <div class="wrap band adm-page">
-    <h1 style="font-weight:300">Mesaje</h1>
-    <p class="muted">Solicitări primite prin formularul de contact.</p>
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <h1>Mesaje</h1>
+        <p>{unreadLine}</p>
+      </div>
+    </div>
 
     {
       rows.length === 0 ? (
-        <p class="muted" style="margin-top:32px">Nu există mesaje.</p>
+        <div class="empty">Nu există mesaje primite prin formularul de contact.</div>
       ) : (
-        <div class="adm-msg-list">
+        <div class="surface">
           {rows.map((m) => (
-            <article data-id={m.id} class:list={['adm-msg-card', !m.readAt && 'unread']}>
-              <div class="adm-msg-card__head">
-                <strong>{m.name}</strong>
-                <span class="muted">{formatDateRo(m.createdAt)}</span>
-              </div>
-              <p class="small" style="margin:0">
-                <a href={`mailto:${m.email}`}>{m.email}</a>
+            <article data-id={m.id} class:list={['msg', !m.readAt && 'unread']}>
+              <h3>{m.name}</h3>
+              <span class="when">{formatDateRo(m.createdAt)}</span>
+              <div class="contact">
+                <a href={`mailto:${m.email}`}>
+                  <Icon name="mail" />
+                  {m.email}
+                </a>
                 {m.phone && (
-                  <>
-                    {' · '}
-                    <a href={`tel:${m.phone.replace(/\s/g, '')}`}>{m.phone}</a>
-                  </>
+                  <a href={`tel:${m.phone.replace(/\s/g, '')}`}>
+                    <Icon name="phone" />
+                    {m.phone}
+                  </a>
                 )}
-              </p>
-              {(m.area || m.lang) && (
-                <p class="small muted" style="margin:8px 0 0">
-                  {[m.area, m.lang?.toUpperCase()].filter(Boolean).join(' · ')}
-                </p>
-              )}
-              <div class="adm-msg-card__body">{m.body}</div>
-              {m.body.length > 200 && (
-                <button type="button" class="adm-msg-card__toggle" data-expand>
-                  Citește tot
-                </button>
-              )}
-              <div class="adm-msg-card__actions">
+                {m.area && <span>{m.area}</span>}
+              </div>
+              <p>{m.body}</p>
+              <div class="acts">
                 {!m.readAt ? (
-                  <button type="button" class="btn" data-act="read">Marchează citit</button>
+                  <Button size="sm" data-act="read">
+                    <Icon name="mail-open" />
+                    Marchează citit
+                  </Button>
                 ) : (
-                  <button type="button" class="btn" data-act="unread">Necitit</button>
+                  <Button size="sm" data-act="unread">
+                    <Icon name="mail" />
+                    Marchează necitit
+                  </Button>
                 )}
-                <button type="button" class="btn btn-danger" data-act="delete">Șterge</button>
+                <Button size="sm" variant="danger" data-act="delete">
+                  <Icon name="trash" />
+                  Șterge
+                </Button>
               </div>
             </article>
           ))}
@@ -60,13 +70,7 @@ const rows = await getDb().select().from(messages).orderBy(desc(messages.created
     }
   </div>
   <script define:vars={{ apiUrl: url('/api/admin/messages') }}>
-    document.querySelector('.adm-msg-list')?.addEventListener('click', async (e) => {
-      const expand = e.target.closest('[data-expand]');
-      if (expand) {
-        expand.closest('.adm-msg-card')?.classList.add('expanded');
-        expand.remove();
-        return;
-      }
+    document.querySelector('.surface')?.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const row = btn.closest('[data-id]');

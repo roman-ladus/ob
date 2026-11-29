@@ -1,0 +1,22 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  type?: string;
+  class?: string;
+  value?: string;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  minlength?: number;
+  autocomplete?: string;
+  autocapitalize?: string;
+  spellcheck?: boolean | 'true' | 'false';
+  [key: string]: unknown;
+}
+
+const { class: className, ...attrs } = Astro.props;
+const cls = ['input', className].filter(Boolean).join(' ');
+---
+
+<input class={cls} {...attrs} />

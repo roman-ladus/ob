@@ -1,0 +1,17 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  class?: string;
+  disabled?: boolean;
+  'aria-label'?: string;
+  [key: string]: unknown;
+}
+
+const { class: className, ...attrs } = Astro.props;
+const cls = ['select', className].filter(Boolean).join(' ');
+---
+
+<select class={cls} {...attrs}>
+  <slot />
+</select>

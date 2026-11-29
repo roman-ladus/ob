@@ -1,10 +1,10 @@
 ---
-import '../styles/global.css';
-import '../styles/admin-responsive.css';
+import '../styles/admin.css';
 import PageHead from '../components/PageHead.astro';
 import Toast from '../components/Toast.astro';
 import AdminApiClient from '../components/AdminApiClient.astro';
 import AdminConfirm from '../components/AdminConfirm.astro';
+import Icon from '../components/admin/Icon.astro';
 import { url } from '../lib/url';
 
 const apiLogout = url('/api/auth/logout');
@@ -26,11 +26,17 @@ const user = Astro.locals.user;
 const unread = Astro.locals.unreadMessagesCount;
 const isAdmin = user?.role === 'admin';
 
+const initials = user?.username
+  ? user.username.slice(0, 2).toUpperCase()
+  : 'OB';
+
 const nav = [
-  { href: url('/admin/articles/'), label: 'Articole', key: 'articles' as const },
-  { href: url('/admin/messages/'), label: 'Mesaje', key: 'messages' as const },
-  ...(isAdmin ? [{ href: url('/admin/users/'), label: 'Utilizatori', key: 'users' as const }] : []),
-  { href: url('/admin/account/'), label: 'Contul meu', key: 'account' as const },
+  { href: url('/admin/articles/'), label: 'Articole', key: 'articles' as const, icon: 'file' as const },
+  { href: url('/admin/messages/'), label: 'Mesaje', key: 'messages' as const, icon: 'mail' as const },
+  ...(isAdmin
+    ? [{ href: url('/admin/users/'), label: 'Utilizatori', key: 'users' as const, icon: 'users' as const }]
+  : []),
+  { href: url('/admin/account/'), label: 'Contul meu', key: 'account' as const, icon: 'user' as const },
 ];
 ---
 
@@ -38,62 +44,77 @@ const nav = [
 <html lang="ro">
   <head>
     <PageHead title={title} description={description} path="/admin/" noindex={true} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="adm-body">
-    <header class="adm-top" id="adm-top">
-      <div class="wrap adm-top-inner">
-        <a class="adm-brand" href={url('/admin/articles/')} aria-label="Panou de administrare">
+  <body>
+    <header class="top" id="adm-top">
+      <div class="wrap">
+        <a class="brand" href={url('/admin/articles/')} aria-label="Panou de administrare">
           <span class="mark" aria-hidden="true">OB</span>
-          <span class="adm-brand-label">Panou</span>
+          Panou
         </a>
-        <nav class="adm-nav adm-nav--desktop" aria-label="Administrare">
+        <nav class="nav" aria-label="Administrare">
           {
             nav.map((item) => (
               <a href={item.href} class:list={[current === item.key && 'on']}>
+                <Icon name={item.icon} />
                 {item.label}
-                {item.key === 'messages' && unread > 0 && (
-                  <span class="adm-pill" title="Mesaje necitite">{unread}</span>
-                )}
+                {item.key === 'messages' && unread > 0 && <span class="count">{unread}</span>}
               </a>
             ))
           }
         </nav>
-        <div class="adm-top-user adm-top-user--desktop">
-          {user && <span class="adm-user">{user.username}</span>}
-          <button type="button" class="adm-logout" id="adm-logout">
-            Deconectare
+        <div class="me">
+          {user && (
+            <span class="who">
+              <span class="avatar">{initials}</span>
+              {user.username}
+            </span>
+          )}
+          <button type="button" class="iconbtn" id="adm-logout" title="Deconectare" aria-label="Deconectare">
+            <Icon name="logout" />
           </button>
         </div>
         <button
           type="button"
-          class="adm-menu-btn"
-          id="adm-menu-btn"
+          class="iconbtn bordered burger"
+          id="burger"
           aria-expanded="false"
-          aria-controls="adm-menu"
+          aria-controls="drawer"
           aria-label="Meniu panou"
         >
-          <span class="adm-menu-icon" aria-hidden="true"></span>
+          <Icon name="menu" />
         </button>
       </div>
-      <nav class="adm-menu" id="adm-menu" aria-label="Meniu mobil" hidden>
-        {
-          nav.map((item) => (
-            <a href={item.href} class:list={['adm-menu-link', current === item.key && 'on']}>
-              {item.label}
-              {item.key === 'messages' && unread > 0 && (
-                <span class="adm-pill" title="Mesaje necitite">{unread}</span>
-              )}
-            </a>
-          ))
-        }
-        <hr class="adm-menu-divider" />
-        {user && <span class="adm-menu-user muted small">{user.username}</span>}
-        <button type="button" class="adm-menu-link adm-logout" id="adm-logout-mobile">
-          Deconectare
-        </button>
-      </nav>
     </header>
-    <main class="adm-main">
+    <nav class="drawer" id="drawer" aria-label="Administrare mobil">
+      {
+        nav.map((item) => (
+          <a href={item.href} class:list={[current === item.key && 'on']}>
+            <Icon name={item.icon} />
+            {item.label}
+            {item.key === 'messages' && unread > 0 && <span class="count">{unread}</span>}
+          </a>
+        ))
+      }
+      {user && (
+        <div class="who">
+          <span class="avatar">{initials}</span>
+          Conectat ca {user.username}
+        </div>
+      )}
+      <button type="button" id="adm-logout-mobile">
+        <Icon name="logout" />
+        Deconectare
+      </button>
+    </nav>
+
+    <main>
       <slot />
     </main>
     <Toast />
@@ -131,32 +152,47 @@ const nav = [
       document.getElementById('adm-logout')?.addEventListener('click', doLogout);
       document.getElementById('adm-logout-mobile')?.addEventListener('click', doLogout);
 
-      const menuBtn = document.getElementById('adm-menu-btn');
-      const menu = document.getElementById('adm-menu');
-      const header = document.getElementById('adm-top');
+      const burger = document.getElementById('burger');
+      const drawer = document.getElementById('drawer');
 
-      function setMenuOpen(open) {
-        menuBtn?.setAttribute('aria-expanded', String(open));
-        menu?.toggleAttribute('hidden', !open);
-        header?.classList.toggle('menu-open', open);
-        if (open) {
-          menu?.querySelector('a, button')?.focus();
-        } else {
-          menuBtn?.focus();
-        }
+      function closeDrawer() {
+        drawer?.classList.remove('open');
+        burger?.setAttribute('aria-expanded', 'false');
       }
 
-      menuBtn?.addEventListener('click', () => setMenuOpen(menu?.hasAttribute('hidden')));
-      menu?.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => setMenuOpen(false));
+      burger?.addEventListener('click', () => {
+        const open = drawer?.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(Boolean(open)));
       });
+
+      drawer?.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', closeDrawer);
+      });
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && header?.classList.contains('menu-open')) setMenuOpen(false);
+        if (e.key === 'Escape') {
+          closeDrawer();
+          document.querySelectorAll('.menu.open').forEach((m) => m.classList.remove('open'));
+        }
       });
+
       document.addEventListener('click', (e) => {
-        if (!header?.classList.contains('menu-open')) return;
-        const t = e.target;
-        if (t instanceof Node && !header.contains(t)) setMenuOpen(false);
+        const b = e.target.closest('[data-menu]');
+        document.querySelectorAll('.menu.open').forEach((m) => {
+          if (!b || m.id !== `m${b.dataset.menu}`) {
+            m.classList.remove('open');
+            const prev = m.previousElementSibling;
+            if (prev) prev.setAttribute('aria-expanded', 'false');
+          }
+        });
+        if (b) {
+          const m = document.getElementById(`m${b.dataset.menu}`);
+          if (m) {
+            const o = m.classList.toggle('open');
+            b.setAttribute('aria-expanded', String(o));
+          }
+        }
+        if (!e.target.closest('#drawer, #burger')) closeDrawer();
       });
     </script>
   </body>

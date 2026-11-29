@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import Input from './Input.astro';
+
+interface Props {
+  id?: string;
+  name?: string;
+  value?: string;
+  placeholder?: string;
+  'aria-label'?: string;
+}
+
+const props = Astro.props;
+---
+
+<label class="field">
+  <Icon name="search" />
+  <Input type="search" class="input" {...props} />
+</label>

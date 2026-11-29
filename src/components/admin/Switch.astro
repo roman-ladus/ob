@@ -1,0 +1,18 @@
+---
+interface Props {
+  checked?: boolean;
+  disabled?: boolean;
+  name?: string;
+  id?: string;
+  label?: string;
+  class?: string;
+}
+
+const { checked, disabled, name, id, label, class: className } = Astro.props;
+---
+
+<label class:list={['switch', className]}>
+  <input type="checkbox" checked={checked} disabled={disabled} name={name} id={id} />
+  <span></span>
+  {label}
+</label>

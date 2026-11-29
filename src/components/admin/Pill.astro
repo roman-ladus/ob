@@ -1,0 +1,11 @@
+---
+interface Props {
+  status: 'published' | 'draft';
+}
+
+const { status } = Astro.props;
+const cls = status === 'published' ? 'pill pub' : 'pill draft';
+const label = status === 'published' ? 'Publicat' : 'Ciornă';
+---
+
+<span class={cls}>{label}</span>

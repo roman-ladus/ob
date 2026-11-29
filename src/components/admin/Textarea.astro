@@ -1,0 +1,17 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  class?: string;
+  value?: string;
+  required?: boolean;
+  disabled?: boolean;
+  rows?: number;
+  [key: string]: unknown;
+}
+
+const { class: className, ...attrs } = Astro.props;
+const cls = ['input', className].filter(Boolean).join(' ');
+---
+
+<textarea class={cls} {...attrs}><slot /></textarea>

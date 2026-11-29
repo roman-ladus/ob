@@ -86,11 +86,26 @@ function runEditorCore() {
     return JSON.stringify(state[lang]) !== saved[lang];
   }
 
+  function updateLangStatus() {
+    readFormToState();
+    LANGS.forEach((lang) => {
+      const st = document.querySelector(`[data-lang-status="${lang}"]`);
+      if (!st) return;
+      const s = state[lang];
+      if (hasContent(s)) {
+        st.textContent = '✓';
+      } else {
+        st.textContent = 'gol';
+      }
+    });
+  }
+
   function updateTabDots() {
-    document.querySelectorAll('.lang-tabs button').forEach((btn) => {
+    document.querySelectorAll('.seg button').forEach((btn) => {
       const lang = btn.getAttribute('data-lang') as Lang;
       btn.classList.toggle('dirty', isLangDirty(lang));
     });
+    updateLangStatus();
     dirty = LANGS.some(isLangDirty);
   }
 
@@ -133,7 +148,7 @@ function runEditorCore() {
       return;
     }
     warningsEl.hidden = false;
-    warningsEl.innerHTML = `<h4 style="font-weight:500;margin:0 0 8px">Avertismente la conversie</h4><ul>${list.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
+    warningsEl.innerHTML = `<b>${list.length} observații</b><ul>${list.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
   }
 
   function escapeHtml(s: string) {
@@ -156,7 +171,7 @@ function runEditorCore() {
       const el = $(id) as HTMLButtonElement | HTMLInputElement | null;
       if (el) el.disabled = on;
     });
-    document.querySelectorAll('.lang-tabs button').forEach((b) => {
+    document.querySelectorAll('.seg button').forEach((b) => {
       (b as HTMLButtonElement).disabled = on;
     });
     const spin = $('editor-spinner');
@@ -220,12 +235,16 @@ function runEditorCore() {
     return true;
   }
 
-  document.querySelectorAll('.lang-tabs button').forEach((btn) => {
+  document.querySelectorAll('.seg button').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (busy) return;
       readFormToState();
       activeLang = btn.getAttribute('data-lang') as Lang;
-      document.querySelectorAll('.lang-tabs button').forEach((b) => b.classList.toggle('on', b === btn));
+      document.querySelectorAll('.seg button').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
       writeStateToForm();
     });
   });
@@ -241,29 +260,29 @@ function runEditorCore() {
 
   writeStateToForm();
 
-  document.body.classList.add('adm-has-sticky');
+  document.body.classList.add('has-savebar');
 
   const touchPrimary = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  const dropEl = $('drop');
-  if (touchPrimary && dropEl) {
-    dropEl.classList.add('drop--touch');
+  if (touchPrimary) {
+    document.querySelectorAll('.dz-desk').forEach((el) => el.setAttribute('hidden', ''));
+    document.querySelectorAll('.dz-touch').forEach((el) => el.removeAttribute('hidden'));
   }
 
-  const previewPanel = $('preview-panel');
+  const previewPanel = $('preview');
   const previewToggle = $('preview-toggle');
+  const narrowPreview = window.matchMedia('(max-width: 1024px)').matches;
   function setPreviewOpen(open: boolean) {
     if (!previewPanel) return;
-    previewPanel.dataset.collapsed = open ? 'false' : 'true';
+    previewPanel.classList.toggle('closed', !open);
     previewToggle?.setAttribute('aria-expanded', String(open));
-    if (previewToggle) {
-      previewToggle.textContent = open ? 'Ascunde previzualizarea' : 'Arată previzualizarea';
-    }
   }
   previewToggle?.addEventListener('click', () => {
-    const collapsed = previewPanel?.dataset.collapsed === 'true';
-    setPreviewOpen(collapsed);
+    const isClosed = previewPanel?.classList.contains('closed');
+    setPreviewOpen(Boolean(isClosed));
   });
-  if (touchPrimary) setPreviewOpen(true);
+  if (touchPrimary || narrowPreview) {
+    setPreviewOpen(false);
+  }
 
   function openPreviewAfterUpload() {
     setPreviewOpen(true);
@@ -277,7 +296,7 @@ function runEditorCore() {
     }
   });
 
-  document.querySelectorAll('header a[href], main > .wrap a.link[href]').forEach((a) => {
+  document.querySelectorAll('header a[href], main a.back[href]').forEach((a) => {
     a.addEventListener('click', async (e) => {
       readFormToState();
       if (!LANGS.some(isLangDirty)) return;
@@ -431,9 +450,11 @@ function runEditorCore() {
     if (lang !== activeLang) {
       readFormToState();
       activeLang = lang;
-      document.querySelectorAll('.lang-tabs button').forEach((b) =>
-        b.classList.toggle('on', b.getAttribute('data-lang') === lang),
-      );
+      document.querySelectorAll('.seg button').forEach((b) => {
+        const on = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
     }
     state[lang] = {
       ...state[lang],

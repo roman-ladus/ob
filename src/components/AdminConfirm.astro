@@ -4,10 +4,10 @@
 <dialog id="adm-confirm" class="adm-confirm" aria-labelledby="adm-confirm-title">
   <form method="dialog">
     <h2 id="adm-confirm-title" class="adm-confirm-title"></h2>
-    <p id="adm-confirm-body" class="muted adm-confirm-body"></p>
+    <p id="adm-confirm-body" class="adm-confirm-body"></p>
     <div class="adm-confirm-actions">
       <button type="submit" class="btn" id="adm-confirm-cancel" value="cancel">Anulează</button>
-      <button type="submit" class="btn btn-ink" id="adm-confirm-ok" value="ok">Confirmă</button>
+      <button type="submit" class="btn btn-primary" id="adm-confirm-ok" value="ok">Confirmă</button>
     </div>
   </form>
 </dialog>
@@ -26,7 +26,7 @@
       t.textContent = title;
       b.textContent = body;
       okBtn.textContent = (opts && opts.okLabel) || (danger ? 'Șterge definitiv' : 'Confirmă');
-      okBtn.className = danger ? 'btn btn-danger' : 'btn btn-ink';
+      okBtn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
       const onClose = () => {
         dlg.removeEventListener('close', onClose);
         resolve(dlg.returnValue === 'ok');

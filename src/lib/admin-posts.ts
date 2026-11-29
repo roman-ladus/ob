@@ -19,11 +19,15 @@ export type AdminPostRow = {
 export async function listPostsForAdmin(opts?: {
   q?: string;
   status?: 'draft' | 'published' | 'all';
+  category?: CategoryId | 'all';
 }): Promise<AdminPostRow[]> {
   const db = getDb();
   const conditions = [];
   if (opts?.status && opts.status !== 'all') {
     conditions.push(eq(posts.status, opts.status));
+  }
+  if (opts?.category && opts.category !== 'all') {
+    conditions.push(eq(posts.category, opts.category));
   }
   if (opts?.q?.trim()) {
     const pattern = `%${opts.q.trim()}%`;

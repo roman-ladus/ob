@@ -7,6 +7,7 @@ import { DATA_DIR } from '../db/client';
 import { sanitizeArticleHtml } from './sanitize';
 import { slugifyTitle } from './slug';
 import { detectLanguage } from './lang-detect';
+import { decodeHtmlEntities } from './html-entities';
 
 export type DocxConversion = {
   title: string;
@@ -120,6 +121,7 @@ export async function convertDocxBuffer(
     title = filename.replace(/\.docx$/i, '').replace(/[-_]+/g, ' ');
     warnings.push('Nu am găsit un titlu clar în document — verificați și editați titlul.');
   }
+  title = decodeHtmlEntities(title);
   if (title.length > 110) {
     warnings.push('Titlul este foarte lung (peste 110 de caractere).');
   }
@@ -135,7 +137,7 @@ export async function convertDocxBuffer(
   }
 
   const fp = firstParagraphText(body);
-  const excerpt = excerptFromText(fp || title);
+  const excerpt = decodeHtmlEntities(excerptFromText(fp || title));
   const html = sanitizeArticleHtml(body, siteHost);
   const readingMinutes = Math.max(1, Math.round(wc / 200));
   const slug = slugifyTitle(title);

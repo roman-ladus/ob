@@ -52,9 +52,9 @@ test.describe('admin mobile', () => {
     await shot(page, 'articles-list-390.png');
 
     await page.getByRole('button', { name: 'Meniu panou' }).click();
-    await expect(page.locator('#adm-menu')).toBeVisible();
+    await expect(page.locator('#drawer.open')).toBeVisible();
     await shot(page, 'burger-open-390.png');
-    await page.getByRole('navigation', { name: 'Meniu mobil' }).getByRole('link', { name: 'Mesaje' }).click();
+    await page.getByRole('navigation', { name: 'Administrare mobil' }).getByRole('link', { name: 'Mesaje' }).click();
     await expect(page).toHaveURL(/\/admin\/messages\//);
     await noHorizontalOverflow(page);
     await shot(page, 'messages-390.png');

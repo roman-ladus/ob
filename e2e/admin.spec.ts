@@ -99,22 +99,22 @@ test.describe('admin UI', () => {
       path.join(fixtures, 'en.docx'),
     ]);
     await expect(page.locator('#upload-summary')).toBeVisible({ timeout: 60_000 });
-    await page.getByRole('button', { name: 'RO' }).click();
+    await page.locator('#lang-seg button[data-lang="ro"]').click();
     await expect(page.locator('#title')).toHaveValue(/română|Articol test/i, { timeout: 15_000 });
 
     await page.getByRole('button', { name: 'Salvează ciorna' }).click();
     await page.getByText('Ciorna a fost salvată', { exact: false }).waitFor({ timeout: 15_000 }).catch(() => {});
     await page.reload();
     await page.waitForSelector('body[data-editor-ready="1"]');
-    await page.getByRole('button', { name: 'RU' }).click();
+    await page.locator('#lang-seg button[data-lang="ru"]').click();
     await expect(page.locator('#title')).toHaveValue(/русском|Тестовая/i);
-    await page.getByRole('button', { name: 'EN' }).click();
+    await page.locator('#lang-seg button[data-lang="en"]').click();
     await expect(page.locator('#title')).toHaveValue(/English/i);
 
     await page.getByRole('button', { name: 'Publică' }).click();
     await page.waitForURL(/\/admin\/articles\/\d+\//, { timeout: 15_000 });
 
-    await page.getByRole('button', { name: 'RO' }).click();
+    await page.locator('#lang-seg button[data-lang="ro"]').click();
     const slugRoVal = (await page.locator('#slug').inputValue()).trim();
     expect(slugRoVal.length).toBeGreaterThan(0);
 
@@ -122,18 +122,18 @@ test.describe('admin UI', () => {
     const resRo = await publicClient.get(`/blog/${slugRoVal}/`);
     expect(resRo.status()).toBe(200);
 
-    await page.getByRole('button', { name: 'EN' }).click();
+    await page.locator('#lang-seg button[data-lang="en"]').click();
     const slugEn = (await page.locator('#slug').inputValue()).trim();
     expect((await publicClient.get(`/en/blog/${slugEn}/`)).status()).toBe(200);
 
-    await page.getByRole('button', { name: 'EN' }).click();
+    await page.locator('#lang-seg button[data-lang="en"]').click();
     await page.getByRole('button', { name: 'Șterge această versiune' }).click();
     await page.locator('#adm-confirm-ok').click();
     await page.waitForTimeout(600);
 
     await page.getByRole('button', { name: 'Retrage de pe site' }).click();
     await page.locator('#adm-confirm-ok').click();
-    await expect(page.getByRole('heading', { name: /Ciornă/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText('Ciornă', { exact: true })).toBeVisible({ timeout: 20_000 });
     await expect
       .poll(async () => (await publicClient.get(`/blog/${slugRoVal}/`)).status(), { timeout: 15_000 })
       .toBe(404);
@@ -141,7 +141,7 @@ test.describe('admin UI', () => {
 
     await page.getByRole('button', { name: 'Șterge articolul' }).click();
     await page.locator('#adm-confirm-ok').click();
-    await expect(page).toHaveURL(/\/admin\/articles\/$/);
+    await expect(page).toHaveURL(/\/admin\/articles\/?$/);
 
     await page.getByRole('button', { name: 'Deconectare' }).click();
     await expect(page).toHaveURL(/\/admin\/login\//);
@@ -152,5 +152,53 @@ test.describe('admin UI', () => {
     await expect(page).toHaveURL(/\/admin\/login\//);
 
     expect(errors).toEqual([]);
+  });
+
+  test('article filters without submit button', async ({ page }) => {
+    await loginAdmin(page);
+    await page.goto('/admin/articles/');
+    await page.getByLabel('Caută după titlu').fill('testxyz');
+    await expect(page).toHaveURL(/\?q=testxyz/, { timeout: 5000 });
+    await page.getByLabel('Stare').selectOption('draft');
+    await expect(page).toHaveURL(/status=draft/, { timeout: 5000 });
+  });
+
+  test('overflow menu closes on Escape and delete asks confirm', async ({ page }) => {
+    await loginAdmin(page);
+    await page.goto('/admin/articles/');
+    const more = page.getByRole('button', { name: 'Mai multe acțiuni' }).first();
+    if (!(await more.isVisible())) {
+      test.skip();
+      return;
+    }
+    await more.click();
+    await expect(page.locator('.menu.open')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.menu.open')).toHaveCount(0);
+    await more.click();
+    await page.locator('.menu.open .danger').click();
+    await expect(page.locator('#adm-confirm')).toBeVisible();
+    await page.locator('#adm-confirm-cancel').click();
+  });
+
+  test('user form username empty; active toggle hits API', async ({ page, request }) => {
+    await loginAdmin(page);
+    await page.goto('/admin/users/');
+    await expect(page.locator('#u-name')).toHaveValue('');
+    const row = page.locator('.u').filter({ hasNot: page.locator('.you') }).first();
+    if (!(await row.count())) return;
+    const id = await row.getAttribute('data-id');
+    const sw = row.locator('.u-active-wrap input');
+    const was = await sw.isChecked();
+    await sw.click();
+    await page.getByText('Salvat', { exact: false }).first().waitFor({ timeout: 10_000 });
+    const cookies = await page.context().cookies();
+    const cookieHeader = cookies.map((c) => `${c.name}=${c.value}`).join('; ');
+    const res = await request.post('/api/admin/users', {
+      headers: { 'Content-Type': 'application/json', Cookie: cookieHeader },
+      data: { action: 'update', id: Number(id), active: !was },
+    });
+    expect(res.ok()).toBeTruthy();
+    await sw.click();
   });
 });

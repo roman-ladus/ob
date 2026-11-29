@@ -1,8 +1,13 @@
 ---
 import AdminLayout from '../../../layouts/AdminLayout.astro';
+import Button from '../../../components/admin/Button.astro';
+import Icon from '../../../components/admin/Icon.astro';
+import Input from '../../../components/admin/Input.astro';
+import Pill from '../../../components/admin/Pill.astro';
+import Select from '../../../components/admin/Select.astro';
+import Textarea from '../../../components/admin/Textarea.astro';
 import { getPostWithTranslations } from '../../../lib/admin-posts';
 import { CATEGORY_IDS, categoryLabel } from '../../../data/categories-db';
-import { formatDateRo } from '../../../lib/format';
 import { url } from '../../../lib/url';
 
 const id = Number(Astro.params.id);
@@ -43,113 +48,151 @@ const editorData = {
 };
 
 const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(cid, 'ro') }));
+const templateUrl = url('/model-articol.docx');
 ---
 
 <AdminLayout title={`Articol #${id}`} current="articles">
-  <div class="wrap band adm-page" id="article-editor-root" data-config={JSON.stringify(editorData)}>
-    <p class="small muted" style="margin-bottom:8px">
-      <a class="link" href={url('/admin/articles/')}>Înapoi la listă</a>
-      {post.status === 'published' && post.publishedAt && (
-        <span> · Publicat {formatDateRo(post.publishedAt)}</span>
-      )}
-    </p>
-    <h1 style="font-weight:300;margin-bottom:24px">
-      {articleLabel}
-      <span class="tag" style="margin-left:12px">{post.status === 'published' ? 'Publicat' : 'Ciornă'}</span>
-      <span class="adm-spinner" id="editor-spinner" hidden aria-live="polite"> Se salvează…</span>
-    </h1>
+  <div class="wrap" id="article-editor-root" data-config={JSON.stringify(editorData)}>
+    <a class="back" href={url('/admin/articles/')}>
+      <Icon name="left" size={16} />
+      Articole
+    </a>
 
-    <div class="adm-editor-layout">
-      <label class="drop drop-order" id="drop" for="file">
-        <h3 class="drop-drag-hint">Trageți aici documentele Word</h3>
-        <h3 class="drop-touch-hint">Atingeți pentru a alege documentul Word</h3>
-        <p class="muted drop-drag-hint" style="margin:0">
-          sau faceți clic pentru a alege unul sau mai multe fișiere .docx (RO, RU, EN)
-        </p>
-        <p class="muted drop-touch-hint" style="margin:0">
-          Puteți încărca câte un fișier sau mai multe .docx (RO, RU, EN)
-        </p>
-        <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple />
-      </label>
-      <p id="upload-summary" class="small muted" style="margin:0" hidden></p>
+    <div class="ed-head">
+      <h1>Editare articol</h1>
+      <Pill status={post.status === 'published' ? 'published' : 'draft'} />
+      <span class="spinner" id="editor-spinner" hidden aria-live="polite">Se salvează…</span>
+      <div class="ed-actions">
+        <Button type="button" id="btn-draft">
+          <Icon name="save" />
+          Salvează ciorna
+        </Button>
+        <Button type="button" variant="primary" id="btn-publish">
+          <Icon name="send" />
+          Publică
+        </Button>
+      </div>
+    </div>
 
-      <div class="adm-editor-grid">
-        <div class="adm-editor-main adm-form">
-          <form id="meta-form">
-            <div class="two">
-              <div class="f">
-                <label for="category">Categorie</label>
-                <select id="category" name="category">
-                  {categories.map((c) => (
-                    <option value={c.id} selected={c.id === post.category}>{c.label}</option>
-                  ))}
-                </select>
-              </div>
-              <div class="f">
-                <label for="pub-date">Data publicării</label>
-                <input id="pub-date" type="date" value={pubDate} />
-              </div>
+    <div class="ed-grid">
+      <div>
+        <div class="panel">
+          <h2>Setări</h2>
+          <div class="grid2">
+            <div class="f" style="margin:0">
+              <label class="l" for="category">Categorie</label>
+              <Select id="category" name="category">
+                {categories.map((c) => (
+                  <option value={c.id} selected={c.id === post.category}>{c.label}</option>
+                ))}
+              </Select>
             </div>
-          </form>
-
-          <div class="lang-tabs" role="tablist">
-            <button type="button" class="on" data-lang="ro">RO</button>
-            <button type="button" data-lang="ru">RU</button>
-            <button type="button" data-lang="en">EN</button>
+            <div class="f" style="margin:0">
+              <label class="l" for="pub-date">Data publicării</label>
+              <Input id="pub-date" type="date" value={pubDate} />
+            </div>
           </div>
-
-          <form id="tr-form">
-            <div class="f">
-              <label for="title">Titlu</label>
-              <input id="title" required />
-            </div>
-            <div class="f">
-              <label for="slug">URL (slug)</label>
-              <input id="slug" required />
-            </div>
-            <div class="f">
-              <label for="excerpt">Rezumat</label>
-              <textarea id="excerpt" style="min-height:90px" required></textarea>
-            </div>
-          </form>
-
-          <div class="editor-actions editor-actions--desktop">
-            <button type="button" class="btn" id="btn-draft">Salvează ciorna</button>
-            <button type="button" class="btn btn-ink" id="btn-publish">Publică</button>
-          </div>
-
-          <section class="adm-danger-zone">
-            <h4>Zonă periculoasă</h4>
-            {post.status === 'published' && (
-              <button type="button" class="btn btn-danger" id="btn-unpublish">Retrage de pe site</button>
-            )}
-            <button type="button" class="btn btn-danger" id="btn-delete-lang">
-              Șterge această versiune
-            </button>
-            <button type="button" class="btn btn-danger" id="btn-delete">Șterge articolul</button>
-          </section>
         </div>
 
-        <div class="adm-editor-preview adm-preview-panel" id="preview-panel" data-collapsed="false">
-          <button type="button" class="btn adm-preview-toggle" id="preview-toggle" aria-expanded="true">
-            Arată previzualizarea
-          </button>
-          <div id="conv-warnings" class="conv-warnings" hidden></div>
-          <h3 style="margin-bottom:18px;font-weight:400">Previzualizare</h3>
-          <div class="preview article" id="preview">
-            <h1 id="preview-title" style="font-size:clamp(28px,4vw,38px);font-weight:300"></h1>
-            <div class="body" id="preview-body">
-              <p class="muted">Previzualizarea apare după încărcarea unui document sau editarea conținutului.</p>
+        <div class="panel">
+          <h2>Conținut</h2>
+          <div class="seg" role="tablist" id="lang-seg">
+            <button type="button" class="on" data-lang="ro" role="tab" aria-selected="true">
+              RO <span class="st" data-lang-status="ro"></span><span class="dot" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-lang="ru" role="tab" aria-selected="false">
+              RU <span class="st" data-lang-status="ru"></span><span class="dot" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-lang="en" role="tab" aria-selected="false">
+              EN <span class="st" data-lang-status="en"></span><span class="dot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div id="conv-warnings" class="warn" hidden></div>
+          <p id="upload-summary" class="hint" style="margin-top:0" hidden></p>
+
+          <label class="drop" id="drop" for="file">
+            <Icon name="upload" size={28} />
+            <b class="dz-desk">Trageți aici documentul Word</b>
+            <b class="dz-touch" hidden>Atingeți pentru a alege documentul Word</b>
+            <span class="dz-desk">sau faceți clic pentru a alege un fișier .docx · puteți alege mai multe limbi odată</span>
+            <span class="dz-touch" hidden>Fișiere .docx (RO, RU, EN)</span>
+            <input
+              type="file"
+              id="file"
+              accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              multiple
+            />
+          </label>
+          <p class="hint" style="text-align:center;margin-top:10px">
+            <a href={templateUrl} style="color:var(--ink)">Descarcă modelul Word</a>
+          </p>
+
+          <div class="f">
+            <label class="l" for="title">Titlu</label>
+            <Input id="title" required />
+          </div>
+          <div class="f">
+            <label class="l" for="excerpt">Rezumat</label>
+            <Textarea id="excerpt" required />
+            <div class="hint">Apare în lista de articole. Maximum 220 de caractere.</div>
+          </div>
+          <details>
+            <summary style="cursor:pointer;color:var(--soft);font-size:14px">Opțiuni avansate</summary>
+            <div class="f" style="margin-top:12px">
+              <label class="l" for="slug">Adresa paginii</label>
+              <Input id="slug" required />
+              <div class="hint" id="slug-hint"></div>
             </div>
+          </details>
+        </div>
+
+        <div class="panel danger-zone">
+          <h2>Zonă periculoasă</h2>
+          <div class="dz">
+            {post.status === 'published' && (
+              <Button type="button" variant="danger" id="btn-unpublish">
+                <Icon name="eyeoff" />
+                Retrage de pe site
+              </Button>
+            )}
+            <Button type="button" variant="danger" id="btn-delete-lang">
+              <Icon name="trash" />
+              Șterge această versiune
+            </Button>
+            <Button type="button" variant="danger" id="btn-delete">
+              <Icon name="trash" />
+              Șterge articolul
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview" id="preview">
+        <button type="button" class="prev-toggle" id="preview-toggle" aria-expanded="true">
+          Previzualizare
+          <Icon name="down" />
+        </button>
+        <div class="panel paper">
+          <h1 id="preview-title">Fără titlu</h1>
+          <div class="pmeta" id="preview-meta"></div>
+          <div class="body" id="preview-body">
+            <p style="color:var(--faint)">Previzualizarea apare după încărcarea unui document sau editarea conținutului.</p>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="adm-sticky-actions" aria-label="Acțiuni rapide">
-    <button type="button" class="btn" id="btn-draft-sticky">Salvează ciorna</button>
-    <button type="button" class="btn btn-ink" id="btn-publish-sticky">Publică</button>
+    <div class="savebar" aria-label="Acțiuni rapide">
+      <Button type="button" id="btn-draft-sticky">
+        <Icon name="save" />
+        Salvează
+      </Button>
+      <Button type="button" variant="primary" id="btn-publish-sticky">
+        <Icon name="send" />
+        Publică
+      </Button>
+    </div>
   </div>
 
   <script>

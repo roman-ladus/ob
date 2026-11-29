@@ -1,49 +1,64 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
+import Button from '../../components/admin/Button.astro';
+import Icon from '../../components/admin/Icon.astro';
+import Input from '../../components/admin/Input.astro';
+import Panel from '../../components/admin/Panel.astro';
 import { url } from '../../lib/url';
 
 const user = Astro.locals.user!;
+const roleLabel = user.role === 'admin' ? 'Administrator' : 'Editor';
 ---
 
 <AdminLayout title="Contul meu" current="account">
-  <div class="wrap band adm-page adm-solo-page">
-    <h1 style="font-weight:300">Contul meu</h1>
-    <p class="muted">
-      Autentificat ca <b>{user.username}</b> ({user.role === 'admin' ? 'administrator' : 'editor'}).
-    </p>
+  <div class="wrap narrow">
+    <div class="phead">
+      <div>
+        <h1>Contul meu</h1>
+        <p>
+          Conectat ca {user.username} · {roleLabel}
+        </p>
+      </div>
+    </div>
 
-    <form id="pass-form" style="margin-top:40px">
-      <h3 style="font-weight:400;margin-bottom:18px">Schimbare parolă</h3>
-      {!user.mustChangePassword && (
+    <Panel>
+      <form id="pass-form">
+        <h2>Schimbă parola</h2>
+        {!user.mustChangePassword && (
+          <div class="f">
+            <label class="l" for="cur">Parola actuală</label>
+            <Input id="cur" type="password" autocomplete="current-password" required />
+          </div>
+        )}
         <div class="f">
-          <label for="cur">Parola actuală</label>
-          <input id="cur" type="password" autocomplete="current-password" required />
+          <label class="l" for="newp">Parola nouă</label>
+          <Input id="newp" type="password" autocomplete="new-password" required minlength={10} />
+          <div class="hint">Cel puțin 10 caractere.</div>
         </div>
-      )}
-      <div class="f">
-        <label for="newp">Parolă nouă</label>
-        <input id="newp" type="password" autocomplete="new-password" required minlength="10" />
-        <span class="small muted" id="hint"></span>
-      </div>
-      <div class="f">
-        <label for="newp2">Confirmați parola</label>
-        <input id="newp2" type="password" autocomplete="new-password" required minlength="10" />
-      </div>
-      <button class="btn btn-ink" type="submit">Actualizează parola</button>
-      <p class="small err" id="acc-err" hidden></p>
-    </form>
+        <div class="f">
+          <label class="l" for="newp2">Confirmați parola</label>
+          <Input id="newp2" type="password" autocomplete="new-password" required minlength={10} />
+        </div>
+        <Button type="submit" variant="primary" class="btn-full">Actualizează parola</Button>
+        <p class="err" id="acc-err" hidden></p>
+      </form>
+    </Panel>
 
-    <p style="margin-top:48px">
-      <button type="button" class="btn" id="logout-here">Deconectare</button>
-    </p>
+    <Panel style="margin-top:16px">
+      <Button type="button" id="logout-here" class="btn-full">
+        <Icon name="logout" />
+        Deconectare
+      </Button>
+    </Panel>
   </div>
-  <script define:vars={{ apiChange: url('/api/auth/change-password'), apiLogout: url('/api/auth/logout'), loginUrl: url('/admin/login/'), articlesUrl: url('/admin/articles/') }}>
-    const hint = document.getElementById('hint');
-    document.getElementById('newp')?.addEventListener('input', (e) => {
-      const v = e.target.value;
-      hint.textContent = v.length ? '' : '';
-    });
 
+  <style>
+    .btn-full {
+      width: 100%;
+    }
+  </style>
+
+  <script define:vars={{ apiChange: url('/api/auth/change-password'), apiLogout: url('/api/auth/logout'), loginUrl: url('/admin/login/'), articlesUrl: url('/admin/articles/') }}>
     document.getElementById('pass-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const err = document.getElementById('acc-err');

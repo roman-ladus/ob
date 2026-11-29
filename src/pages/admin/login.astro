@@ -1,8 +1,9 @@
 ---
-import '../../styles/global.css';
-import '../../styles/admin-responsive.css';
+import '../../styles/admin.css';
 import PageHead from '../../components/PageHead.astro';
-import Logo from '../../components/Logo.astro';
+import Button from '../../components/admin/Button.astro';
+import Input from '../../components/admin/Input.astro';
+import Panel from '../../components/admin/Panel.astro';
 import Toast from '../../components/Toast.astro';
 import AdminApiClient from '../../components/AdminApiClient.astro';
 import { url } from '../../lib/url';
@@ -16,36 +17,59 @@ if (Astro.locals.user) {
 <html lang="ro">
   <head>
     <PageHead title="Autentificare" description="Panou de administrare." path="/admin/login/" noindex={true} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <main class="wrap adm-login adm-solo-page">
-      <Logo class="brand-lg adm-login-logo" />
-      <h1 style="font-weight:300;margin-bottom:8px">Autentificare</h1>
-      <p class="muted" style="margin-bottom: 32px">Introduceți datele contului de administrare.</p>
-      <form id="login-form">
-        <div class="f">
-          <label for="username">Utilizator</label>
-          <input id="username" name="username" autocomplete="username" required />
+    <main class="wrap narrow" style="padding:48px 0 96px">
+      <div class="phead" style="margin-bottom:32px">
+        <div>
+          <h1>Autentificare</h1>
+          <p>Introduceți datele contului de administrare.</p>
         </div>
-        <div class="f">
-          <label for="password">Parolă</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required />
-        </div>
-        <div class="f">
-          <label style="display:flex;align-items:center;gap:10px;font-weight:400">
-            <input type="checkbox" id="remember" name="remember" style="width:auto;min-height:auto" />
+      </div>
+      <Panel>
+        <form id="login-form" autocomplete="on">
+          <div class="f">
+            <label class="l" for="username">Utilizator</label>
+            <Input id="username" name="username" autocomplete="username" required />
+          </div>
+          <div class="f">
+            <label class="l" for="password">Parolă</label>
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <label class="switch" style="margin-bottom:20px">
+            <input type="checkbox" id="remember" name="remember" />
+            <span></span>
             Ține-mă minte
           </label>
-        </div>
-        <button class="btn btn-ink" type="submit" id="login-submit">Intră în panou</button>
-        <p class="small muted err" id="login-err" hidden></p>
-      </form>
-      <p class="small muted" style="margin-top: 32px">
-        <a class="link" href={url('/')}>Înapoi la site</a>
+          <Button type="submit" variant="primary" id="login-submit" class="btn-full">
+            Intră în panou
+          </Button>
+          <p class="err" id="login-err" hidden></p>
+        </form>
+      </Panel>
+      <p class="hint" style="margin-top:24px;text-align:center">
+        <a href={url('/')} style="color:var(--ink)">Înapoi la site</a>
       </p>
     </main>
     <Toast />
     <AdminApiClient />
+    <style>
+      .btn-full {
+        width: 100%;
+      }
+    </style>
     <script define:vars={{ apiLogin: url('/api/auth/login') }}>
       const form = document.getElementById('login-form');
       const err = document.getElementById('login-err');

@@ -41,5 +41,7 @@ jobs:
         if: always()
         with:
           name: admin-screenshots
-          path: e2e/artifacts/admin/
+          path: |
+            e2e/artifacts/admin/
+            e2e/artifacts/admin-reference/
           if-no-files-found: ignore

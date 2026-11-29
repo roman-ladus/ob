@@ -26,6 +26,11 @@ const updateSchema = z.object({
   resetPassword: z.string().min(10).max(200).optional(),
 });
 
+const deleteSchema = z.object({
+  action: z.literal('delete'),
+  id: z.number().int().positive(),
+});
+
 export const GET: APIRoute = async (context) => {
   const auth = requireAdmin(context);
   if (auth instanceof Response) return auth;
@@ -113,6 +118,19 @@ export const POST: APIRoute = async (context) => {
       await db.update(users).set(patch).where(eq(users.id, update.data.id));
     }
 
+    return json({ ok: true });
+  }
+
+  const del = deleteSchema.safeParse(body);
+  if (del.success) {
+    if (del.data.id === admin.id) {
+      return jsonError('Nu vă puteți șterge propriul cont.', 400);
+    }
+    const db = getDb();
+    const target = (await db.select().from(users).where(eq(users.id, del.data.id)).limit(1))[0];
+    if (!target) return jsonError('Utilizator negăsit.', 404);
+    await revokeAllSessions(del.data.id);
+    await db.delete(users).where(eq(users.id, del.data.id));
     return json({ ok: true });
   }
 

@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import type { AdminIconName } from '../../lib/lucide-icon';
+
+interface Props {
+  icon: AdminIconName;
+  title: string;
+  bordered?: boolean;
+  class?: string;
+  id?: string;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  href?: string;
+  'data-menu'?: string;
+  'aria-expanded'?: string;
+  'aria-haspopup'?: string | boolean;
+}
+
+const {
+  icon,
+  title,
+  bordered,
+  class: className,
+  id,
+  type = 'button',
+  disabled,
+  href,
+  ...rest
+} = Astro.props;
+
+const cls = ['iconbtn', bordered && 'bordered', className].filter(Boolean).join(' ');
+---
+
+{
+  href ? (
+    <a class={cls} href={href} title={title} aria-label={title} id={id}>
+      <Icon name={icon} />
+    </a>
+  ) : (
+    <button
+      class={cls}
+      type={type}
+      title={title}
+      aria-label={title}
+      id={id}
+      disabled={disabled}
+      {...rest}
+    >
+      <Icon name={icon} />
+    </button>
+  )
+}

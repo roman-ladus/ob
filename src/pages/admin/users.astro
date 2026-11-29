@@ -1,5 +1,11 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
+import Button from '../../components/admin/Button.astro';
+import Icon from '../../components/admin/Icon.astro';
+import IconButton from '../../components/admin/IconButton.astro';
+import Input from '../../components/admin/Input.astro';
+import Select from '../../components/admin/Select.astro';
+import Switch from '../../components/admin/Switch.astro';
 import { getDb } from '../../db/client';
 import { users } from '../../db/schema';
 import { formatDateRo } from '../../lib/format';
@@ -13,97 +19,144 @@ const list = await getDb().select().from(users).orderBy(users.username);
 ---
 
 <AdminLayout title="Utilizatori" current="users">
-  <div class="wrap band adm-page">
-    <h1 style="font-weight:300">Utilizatori</h1>
-    <p class="muted">Conturi cu acces la panoul de administrare.</p>
-
-    <form id="user-create" class="adm-user-create" style="margin-top:40px;max-width:480px">
-      <h3 style="font-weight:400;margin-bottom:18px">Cont nou</h3>
-      <div class="f">
-        <label for="u-name">Utilizator</label>
-        <input id="u-name" required minlength="2" />
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <h1>Utilizatori</h1>
+        <p>Conturi cu acces la panou</p>
       </div>
-      <div class="two">
+    </div>
+
+    <div class="two-col">
+      <form id="user-create" class="panel" autocomplete="off">
+        <h2>Cont nou</h2>
         <div class="f">
-          <label for="u-pass">Parolă temporară</label>
-          <input id="u-pass" type="password" required minlength="10" />
+          <label class="l" for="u-name">Nume utilizator</label>
+          <Input
+            id="u-name"
+            name="new-username"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck={false}
+            placeholder="ex. maria"
+            required
+            minlength={2}
+          />
         </div>
         <div class="f">
-          <label for="u-role">Rol</label>
-          <select id="u-role">
-            <option value="editor">Editor</option>
-            <option value="admin">Administrator</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-ink" type="submit">Creează utilizator</button>
-    </form>
-
-    <table class="adm-table adm-users-table" style="margin-top:48px">
-      <thead>
-        <tr>
-          <th>Utilizator</th>
-          <th>Rol</th>
-          <th>Stare</th>
-          <th>Ultima autentificare</th>
-          <th />
-        </tr>
-      </thead>
-      <tbody>
-        {list.map((u) => (
-          <tr data-id={u.id}>
-            <td>
-              {u.username}
-              {u.mustChangePassword && <span class="tag"> · schimbare parolă</span>}
-            </td>
-            <td>
-              <select class="u-role" disabled={u.id === user.id}>
-                <option value="editor" selected={u.role === 'editor'}>Editor</option>
-                <option value="admin" selected={u.role === 'admin'}>Administrator</option>
-              </select>
-            </td>
-            <td>
-              <label class="small" style="display:flex;align-items:center;gap:8px;font-weight:400">
-                <input type="checkbox" class="u-active" checked={u.active} disabled={u.id === user.id} />
-                Activ
-              </label>
-            </td>
-            <td class="small muted">{u.lastLoginAt ? formatDateRo(u.lastLoginAt) : '—'}</td>
-            <td>
-              <button type="button" class="btn u-save">Salvează</button>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-
-    <div class="adm-users-cards">
-      {list.map((u) => (
-        <div class="adm-user-card" data-id={u.id}>
-          <strong>{u.username}</strong>
-          {u.mustChangePassword && <span class="tag"> · schimbare parolă</span>}
-          <p class="small muted" style="margin:8px 0">
-            Rol: {u.role === 'admin' ? 'Administrator' : 'Editor'} · {u.active ? 'Activ' : 'Inactiv'}
-          </p>
-          <p class="small muted">
-            Ultima autentificare: {u.lastLoginAt ? formatDateRo(u.lastLoginAt) : '—'}
-          </p>
-          <div class="adm-user-card__actions">
-            <select class="u-role" disabled={u.id === user.id}>
-              <option value="editor" selected={u.role === 'editor'}>Editor</option>
-              <option value="admin" selected={u.role === 'admin'}>Administrator</option>
-            </select>
-            <label class="small" style="display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:400">
-              <input type="checkbox" class="u-active" checked={u.active} disabled={u.id === user.id} />
-              Activ
-            </label>
-            <button type="button" class="btn u-save">Salvează</button>
+          <label class="l" for="u-pass">Parolă temporară</label>
+          <div class="pw">
+            <Input
+              id="u-pass"
+              name="new-password"
+              type="text"
+              autocomplete="new-password"
+              required
+              minlength={10}
+            />
+            <IconButton icon="refresh" type="button" id="gen-pass" title="Generează altă parolă" bordered />
+            <IconButton icon="copy" type="button" id="copy-pass" title="Copiază parola" bordered />
           </div>
+          <div class="hint">Trimiteți-o colegului. Va fi obligat să o schimbe la prima autentificare.</div>
         </div>
-      ))}
+        <div class="f">
+          <label class="l" for="u-role">Rol</label>
+          <Select id="u-role" name="new-role">
+            <option value="editor">Editor — doar articole</option>
+            <option value="admin">Administrator — articole și conturi</option>
+          </Select>
+        </div>
+        <Button type="submit" variant="primary" class="btn-full">
+          <Icon name="plus" />
+          Creează contul
+        </Button>
+      </form>
+
+      <div class="surface ulist">
+        {
+          list.map((u) => {
+            const initial = u.username.slice(0, 1).toUpperCase();
+            return (
+              <div class="u" data-id={u.id}>
+                <div class="name">
+                  <span class="avatar">{initial}</span>
+                  <div>
+                    {u.username}
+                    {u.id === user.id && <span class="you">Dvs.</span>}
+                    <small>
+                      Ultima autentificare: {u.lastLoginAt ? formatDateRo(u.lastLoginAt) : '—'}
+                      {u.mustChangePassword && ' · schimbare parolă obligatorie'}
+                    </small>
+                  </div>
+                </div>
+                <Select class="u-role" aria-label="Rol" disabled={u.id === user.id}>
+                  <option value="editor" selected={u.role === 'editor'}>Editor</option>
+                  <option value="admin" selected={u.role === 'admin'}>Administrator</option>
+                </Select>
+                <Switch
+                  class="u-active-wrap"
+                  checked={u.active}
+                  disabled={u.id === user.id}
+                  label="Activ"
+                />
+                <div class="actions">
+                  <IconButton icon="key" type="button" class="u-reset" title="Resetează parola" />
+                  {u.id !== user.id && (
+                    <IconButton
+                      icon="trash"
+                      type="button"
+                      class="u-delete"
+                      title="Șterge contul"
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
     </div>
   </div>
+
+  <style>
+    .btn-full {
+      width: 100%;
+    }
+    .u-delete {
+      color: var(--danger);
+    }
+  </style>
+
   <script define:vars={{ apiUrl: url('/api/admin/users'), selfId: user.id }}>
+    const CHARSET = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+    function genPassword() {
+      return [0, 0, 0]
+        .map(() => {
+          let s = '';
+          for (let i = 0; i < 4; i++) s += CHARSET[Math.floor(Math.random() * CHARSET.length)];
+          return s;
+        })
+        .join('-');
+    }
+
+    const passEl = document.getElementById('u-pass');
+    if (passEl && !passEl.value) passEl.value = genPassword();
+
+    document.getElementById('gen-pass')?.addEventListener('click', () => {
+      if (passEl) passEl.value = genPassword();
+    });
+
+    document.getElementById('copy-pass')?.addEventListener('click', async () => {
+      if (!passEl?.value) return;
+      try {
+        await navigator.clipboard.writeText(passEl.value);
+        window.showToast?.('Parola a fost copiată.');
+      } catch {
+        window.showToast?.('Nu am putut copia parola.');
+      }
+    });
+
     document.getElementById('user-create')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const res = await fetch(apiUrl, {
@@ -112,7 +165,7 @@ const list = await getDb().select().from(users).orderBy(users.username);
         body: JSON.stringify({
           action: 'create',
           username: document.getElementById('u-name').value.trim(),
-          password: document.getElementById('u-pass').value,
+          password: passEl?.value,
           role: document.getElementById('u-role').value,
         }),
       });
@@ -121,31 +174,80 @@ const list = await getDb().select().from(users).orderBy(users.username);
         window.showToast?.(message);
         return;
       }
-      window.showToast?.('Utilizator creat.');
+      window.showToast?.('Cont creat.');
       window.location.reload();
     });
 
-    document.querySelector('.adm-users-table tbody, .adm-users-cards')?.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.u-save');
-      if (!btn) return;
-      const tr = btn.closest('tr') ?? btn.closest('[data-id]');
-      const id = Number(tr.dataset.id);
+    async function saveUser(row) {
+      const id = Number(row.dataset.id);
+      const role = row.querySelector('.u-role')?.value;
+      const active = row.querySelector('.u-active-wrap input')?.checked;
       const res = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'update',
-          id,
-          role: tr.querySelector('.u-role').value,
-          active: tr.querySelector('.u-active').checked,
-        }),
+        body: JSON.stringify({ action: 'update', id, role, active }),
       });
       const { ok, message } = await obApiResult(res);
-      if (!ok) {
-        window.showToast?.(message);
+      if (!ok) window.showToast?.(message);
+      else window.showToast?.('Salvat.');
+    }
+
+    document.querySelector('.ulist')?.addEventListener('change', (e) => {
+      const row = e.target.closest('.u');
+      if (!row || Number(row.dataset.id) === selfId) return;
+      if (e.target.matches('.u-role, .u-active-wrap input')) saveUser(row);
+    });
+
+    document.querySelector('.ulist')?.addEventListener('click', async (e) => {
+      const row = e.target.closest('.u');
+      if (!row) return;
+      const id = Number(row.dataset.id);
+
+      if (e.target.closest('.u-reset')) {
+        const pwd = genPassword();
+        const ok = await window.obConfirm?.(
+          'Resetează parola?',
+          `Parola nouă: ${pwd}. Utilizatorul va trebui să o schimbe la prima autentificare.`,
+          { okLabel: 'Resetează' },
+        );
+        if (!ok) return;
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'update', id, resetPassword: pwd }),
+        });
+        const { ok: saved, message } = await obApiResult(res);
+        if (!saved) window.showToast?.(message);
+        else {
+          try {
+            await navigator.clipboard.writeText(pwd);
+          } catch {
+            /* ignore */
+          }
+          window.showToast?.('Parola a fost resetată.');
+        }
         return;
       }
-      window.showToast?.('Salvat.');
+
+      if (e.target.closest('.u-delete')) {
+        const ok = await window.obConfirm?.(
+          'Ștergeți contul?',
+          'Contul va fi eliminat definitiv din panou.',
+          { danger: true },
+        );
+        if (!ok) return;
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id }),
+        });
+        const { ok: removed, message } = await obApiResult(res);
+        if (!removed) window.showToast?.(message);
+        else {
+          row.remove();
+          window.showToast?.('Cont șters.');
+        }
+      }
     });
   </script>
 </AdminLayout>
