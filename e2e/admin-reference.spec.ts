@@ -4,7 +4,7 @@ import path from 'node:path';
 import { ADMIN_USER, authState } from './auth';
 
 const ART = path.join(process.cwd(), 'e2e', 'artifacts', 'admin-reference');
-const REF_HTML = path.join(process.cwd(), 'docs-reference', 'admin-reference.html');
+const REF_HTML = path.join(process.cwd(), 'docs', 'design', 'back-office.html');
 
 type Shot = { key: string; hash: string; path: string };
 
