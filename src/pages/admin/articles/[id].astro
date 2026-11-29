@@ -191,9 +191,9 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(s),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Salvare eșuată.');
+      const { ok, data, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return false;
       }
       if (data.slug) state[activeLang].slug = data.slug;
@@ -206,9 +206,9 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: postId, ...payload }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Nu am putut actualiza articolul.');
+      const { ok, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return false;
       }
       return true;
@@ -250,9 +250,9 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: postId }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Ștergere eșuată.');
+      const { ok, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return;
       }
       window.location.href = `${import.meta.env.BASE_URL}admin/articles/`;
@@ -267,9 +267,9 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
       fd.append('file', file);
       window.showToast?.('Se convertește documentul…');
       const res = await fetch(uploadUrl, { method: 'POST', body: fd });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Conversie eșuată.');
+      const { ok, data, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return;
       }
       const lang = data.detectedLang && LANGS.includes(data.detectedLang) ? data.detectedLang : activeLang;

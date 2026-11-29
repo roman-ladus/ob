@@ -13,16 +13,19 @@ export function jsonError(message: string, status: number): Response {
   return json({ error: message }, status);
 }
 
-export function requireUser(context: APIContext): User {
+export type AuthResult = User | Response;
+
+export function requireUser(context: APIContext): AuthResult {
   const user = context.locals.user;
-  if (!user) throw jsonError('Neautentificat.', 401);
+  if (!user) return jsonError('Neautentificat.', 401);
   return user;
 }
 
-export function requireAdmin(context: APIContext): User {
-  const user = requireUser(context);
-  if (user.role !== 'admin') throw jsonError('Acces interzis.', 403);
-  return user;
+export function requireAdmin(context: APIContext): AuthResult {
+  const gate = requireUser(context);
+  if (gate instanceof Response) return gate;
+  if (gate.role !== 'admin') return jsonError('Acces interzis.', 403);
+  return gate;
 }
 
 export function clientIp(context: APIContext): string {

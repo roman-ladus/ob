@@ -11,7 +11,8 @@ const MAX_BYTES = 15 * 1024 * 1024;
 export const POST: APIRoute = async (context) => {
   const blocked = guardOrigin(context, loadEnv().SITE_URL);
   if (blocked) return blocked;
-  requireUser(context);
+  const auth = requireUser(context);
+  if (auth instanceof Response) return auth;
 
   const postId = Number(context.url.searchParams.get('postId'));
   if (!Number.isInteger(postId) || postId < 1) {

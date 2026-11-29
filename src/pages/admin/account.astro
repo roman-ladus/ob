@@ -63,9 +63,9 @@ const user = Astro.locals.user!;
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        err.textContent = data.error || 'Eroare.';
+      const { ok, data, message } = await obApiResult(res);
+      if (!ok) {
+        err.textContent = message;
         err.hidden = false;
         return;
       }
@@ -74,8 +74,17 @@ const user = Astro.locals.user!;
     });
 
     document.getElementById('logout-here')?.addEventListener('click', async () => {
-      await fetch(apiLogout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      window.location.href = `${import.meta.env.BASE_URL}admin/login/`;
+      const res = await fetch(apiLogout, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+      const { ok, data, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
+        return;
+      }
+      window.location.href = data.redirect || `${import.meta.env.BASE_URL}admin/login/`;
     });
   </script>
 </AdminLayout>

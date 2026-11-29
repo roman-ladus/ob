@@ -2,19 +2,21 @@
 import { site } from '../data/site';
 import type { Locale } from '../i18n/types';
 import { localeUrl } from '../lib/paths';
+import type { HTMLAttributes } from 'astro/types';
 
-interface Props {
+type Props = HTMLAttributes<'a'> & {
   showName?: boolean;
-  class?: string;
   locale?: Locale;
-}
-const { showName = true, class: className = '', locale = 'ro' } = Astro.props;
+};
+
+const { showName = true, locale = 'ro', class: className = '', ...rest } = Astro.props;
 ---
 
 <a
   class:list={['brand', className]}
   href={localeUrl(locale, '/')}
   aria-label={`${site.name}, pagina principală`}
+  {...rest}
 >
   <span class="mark" aria-hidden="true">OB</span>
   {showName && <b>{site.name}</b>}

@@ -90,9 +90,9 @@ const list = await getDb().select().from(users).orderBy(users.username);
           role: document.getElementById('u-role').value,
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Nu am putut crea contul.');
+      const { ok, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return;
       }
       window.showToast?.('Utilizator creat.');
@@ -114,9 +114,9 @@ const list = await getDb().select().from(users).orderBy(users.username);
           active: tr.querySelector('.u-active').checked,
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Eroare.');
+      const { ok, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return;
       }
       window.showToast?.('Salvat.');

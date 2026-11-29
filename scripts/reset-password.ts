@@ -1,3 +1,6 @@
+import { loadDotenvFile } from '../src/lib/dotenv';
+loadDotenvFile();
+
 import { eq } from 'drizzle-orm';
 import { getDb } from '../src/db/client';
 import { runMigrations } from '../src/db/migrate';

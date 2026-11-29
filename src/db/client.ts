@@ -4,7 +4,9 @@ import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import * as schema from './schema';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = process.env.OB_DATA_DIR
+  ? path.resolve(process.env.OB_DATA_DIR)
+  : path.join(process.cwd(), 'data');
 const DB_PATH = path.join(DATA_DIR, 'site.db');
 
 function ensureDataDir() {

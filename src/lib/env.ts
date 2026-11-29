@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { loadDotenvFile } from './dotenv';
 
 const schema = z.object({
   SITE_URL: z.string().url().default('http://localhost:4321'),
@@ -15,23 +16,31 @@ const schema = z.object({
 
 export type AppEnv = z.infer<typeof schema>;
 
+function envVar(key: string): string | undefined {
+  const fromProcess = process.env[key];
+  if (fromProcess) return fromProcess;
+  const meta = import.meta.env as Record<string, string | undefined> | undefined;
+  return meta?.[key];
+}
+
 export function loadEnv(): AppEnv {
+  loadDotenvFile();
   return schema.parse({
-    SITE_URL: import.meta.env.SITE_URL ?? process.env.SITE_URL,
-    DOMAIN: import.meta.env.DOMAIN ?? process.env.DOMAIN,
-    SESSION_SECRET: import.meta.env.SESSION_SECRET ?? process.env.SESSION_SECRET,
-    ADMIN_USERNAME: import.meta.env.ADMIN_USERNAME ?? process.env.ADMIN_USERNAME,
-    ADMIN_PASSWORD: import.meta.env.ADMIN_PASSWORD ?? process.env.ADMIN_PASSWORD,
-    SMTP_HOST: import.meta.env.SMTP_HOST ?? process.env.SMTP_HOST,
-    SMTP_PORT: import.meta.env.SMTP_PORT ?? process.env.SMTP_PORT,
-    SMTP_USER: import.meta.env.SMTP_USER ?? process.env.SMTP_USER,
-    SMTP_PASS: import.meta.env.SMTP_PASS ?? process.env.SMTP_PASS,
-    CONTACT_TO: import.meta.env.CONTACT_TO ?? process.env.CONTACT_TO,
+    SITE_URL: envVar('SITE_URL'),
+    DOMAIN: envVar('DOMAIN'),
+    SESSION_SECRET: envVar('SESSION_SECRET'),
+    ADMIN_USERNAME: envVar('ADMIN_USERNAME'),
+    ADMIN_PASSWORD: envVar('ADMIN_PASSWORD'),
+    SMTP_HOST: envVar('SMTP_HOST'),
+    SMTP_PORT: envVar('SMTP_PORT'),
+    SMTP_USER: envVar('SMTP_USER'),
+    SMTP_PASS: envVar('SMTP_PASS'),
+    CONTACT_TO: envVar('CONTACT_TO'),
   });
 }
 
 export function requireSessionSecret(): string {
-  const secret = import.meta.env.SESSION_SECRET ?? process.env.SESSION_SECRET;
+  const secret = envVar('SESSION_SECRET');
   if (!secret || secret.length < 16) {
     throw new Error('SESSION_SECRET must be set (min 16 characters)');
   }

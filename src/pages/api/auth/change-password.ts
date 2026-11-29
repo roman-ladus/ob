@@ -24,7 +24,9 @@ export const POST: APIRoute = async (context) => {
   const blocked = guardOrigin(context, loadEnv().SITE_URL);
   if (blocked) return blocked;
 
-  const user = requireUser(context);
+  const auth = requireUser(context);
+  if (auth instanceof Response) return auth;
+  const user = auth;
 
   let body: unknown;
   try {

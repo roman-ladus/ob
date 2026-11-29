@@ -59,9 +59,9 @@ const rows = await getDb().select().from(messages).orderBy(desc(messages.created
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, action }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        window.showToast?.(data.error || 'Eroare.');
+      const { ok, message } = await obApiResult(res);
+      if (!ok) {
+        window.showToast?.(message);
         return;
       }
       if (action === 'delete') {

@@ -1737,6 +1737,14 @@ summary {
   padding: clamp(48px, 8vw, 96px) 0;
 }
 
+.adm-login-logo {
+  margin-bottom: 40px;
+}
+
+.adm-top .brand {
+  align-items: center;
+}
+
 .drop {
   background: var(--bg2);
 }

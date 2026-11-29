@@ -3,6 +3,7 @@ import '../../styles/global.css';
 import PageHead from '../../components/PageHead.astro';
 import Logo from '../../components/Logo.astro';
 import Toast from '../../components/Toast.astro';
+import AdminApiClient from '../../components/AdminApiClient.astro';
 import { url } from '../../lib/url';
 
 if (Astro.locals.user) {
@@ -17,7 +18,7 @@ if (Astro.locals.user) {
   </head>
   <body>
     <main class="wrap adm-login">
-      <Logo class="brand-lg" style="margin-bottom: 32px" />
+      <Logo class="brand-lg adm-login-logo" />
       <h1 style="font-weight:300;margin-bottom:8px">Autentificare</h1>
       <p class="muted" style="margin-bottom: 32px">Introduceți datele contului de administrare.</p>
       <form id="login-form">
@@ -43,6 +44,7 @@ if (Astro.locals.user) {
       </p>
     </main>
     <Toast />
+    <AdminApiClient />
     <script define:vars={{ apiLogin: url('/api/auth/login') }}>
       const form = document.getElementById('login-form');
       const err = document.getElementById('login-err');
@@ -71,14 +73,15 @@ if (Astro.locals.user) {
               remember: document.getElementById('remember').checked,
             }),
           });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            err.textContent = data.error || 'Autentificare eșuată.';
+          const { ok, data, message } = await obApiResult(res);
+          if (!ok) {
+            err.textContent = message;
             err.hidden = false;
             return;
           }
           window.location.href = data.redirect || '/admin/articles/';
-        } catch {
+        } catch (networkErr) {
+          console.error('Autentificare — eroare rețea', networkErr);
           toast('Eroare de rețea. Încercați din nou.');
         } finally {
           submit.disabled = false;

@@ -1,0 +1,27 @@
+<script is:inline>
+  window.obApiResult = async function obApiResult(res) {
+    const ct = res.headers.get('content-type') || '';
+    let data = {};
+    if (ct.includes('json')) {
+      try {
+        data = await res.json();
+      } catch (err) {
+        console.error('Răspuns JSON invalid', res.status, res.url, err);
+      }
+    } else {
+      const text = await res.text().catch(() => '');
+      if (!res.ok) console.error('Răspuns non-JSON', res.status, res.url, text.slice(0, 500));
+    }
+    if (!res.ok) {
+      const serverFault = res.status === 404 || res.status >= 500;
+      const message =
+        (typeof data.error === 'string' && data.error) ||
+        `Eroare de server (cod ${res.status}). Încercați din nou.`;
+      if (serverFault || !ct.includes('json')) {
+        console.error('Cerere API eșuată', { status: res.status, url: res.url, data });
+      }
+      return { ok: false, data, message };
+    }
+    return { ok: true, data, message: '' };
+  };
+</script>

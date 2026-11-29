@@ -3,6 +3,7 @@ import '../styles/global.css';
 import PageHead from '../components/PageHead.astro';
 import Logo from '../components/Logo.astro';
 import Toast from '../components/Toast.astro';
+import AdminApiClient from '../components/AdminApiClient.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -60,6 +61,7 @@ const nav = [
       <slot />
     </main>
     <Toast />
+    <AdminApiClient />
     <script>
       function showToast(message) {
         const el = document.getElementById('toast');
@@ -79,9 +81,14 @@ const nav = [
             headers: { 'Content-Type': 'application/json' },
             body: '{}',
           });
-          const data = await res.json().catch(() => ({}));
+          const { ok, data, message } = await obApiResult(res);
+          if (!ok) {
+            showToast(message);
+            return;
+          }
           window.location.href = data.redirect || `${import.meta.env.BASE_URL}admin/login/`;
-        } catch {
+        } catch (networkErr) {
+          console.error('Deconectare — eroare rețea', networkErr);
           showToast('Deconectarea a eșuat.');
         }
       });

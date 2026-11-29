@@ -4,6 +4,7 @@ import { runMigrations } from './migrate';
 import { seedFromMarkdownIfEmpty } from './seed';
 import { users } from './schema';
 import { hashPassword } from '../lib/auth';
+import { loadEnv } from '../lib/env';
 
 let ready = false;
 let bootError: string | null = null;
@@ -24,8 +25,7 @@ export async function ensureBootstrap() {
     .from(users);
 
   if (Number(count) === 0) {
-    const username = process.env.ADMIN_USERNAME;
-    const password = process.env.ADMIN_PASSWORD;
+    const { ADMIN_USERNAME: username, ADMIN_PASSWORD: password } = loadEnv();
     if (!username || !password) {
       bootError =
         'Nu există utilizatori și ADMIN_USERNAME / ADMIN_PASSWORD lipsesc din mediu. Copiați .env.example în .env.';
@@ -42,7 +42,9 @@ export async function ensureBootstrap() {
       mustChangePassword: true,
       createdAt: now,
     });
-    console.log(`[bootstrap] Created preset admin user "${username}" (must change password).`);
+    console.log(
+      `Cont administrator creat: ${username} (parola trebuie schimbată la prima autentificare)`,
+    );
   }
 
   await seedFromMarkdownIfEmpty();

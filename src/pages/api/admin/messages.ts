@@ -12,7 +12,8 @@ const actionSchema = z.object({
 });
 
 export const GET: APIRoute = async (context) => {
-  requireUser(context);
+  const auth = requireUser(context);
+  if (auth instanceof Response) return auth;
   const db = getDb();
   const rows = await db.select().from(messages).orderBy(desc(messages.createdAt)).limit(200);
   return json({ messages: rows });
@@ -21,7 +22,8 @@ export const GET: APIRoute = async (context) => {
 export const POST: APIRoute = async (context) => {
   const blocked = guardOrigin(context, loadEnv().SITE_URL);
   if (blocked) return blocked;
-  requireUser(context);
+  const auth = requireUser(context);
+  if (auth instanceof Response) return auth;
 
   let body: unknown;
   try {

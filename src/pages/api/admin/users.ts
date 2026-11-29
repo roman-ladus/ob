@@ -27,7 +27,8 @@ const updateSchema = z.object({
 });
 
 export const GET: APIRoute = async (context) => {
-  requireAdmin(context);
+  const auth = requireAdmin(context);
+  if (auth instanceof Response) return auth;
   const db = getDb();
   const rows = await db
     .select({
@@ -47,7 +48,9 @@ export const GET: APIRoute = async (context) => {
 export const POST: APIRoute = async (context) => {
   const blocked = guardOrigin(context, loadEnv().SITE_URL);
   if (blocked) return blocked;
-  const admin = requireAdmin(context);
+  const auth = requireAdmin(context);
+  if (auth instanceof Response) return auth;
+  const admin = auth;
 
   let body: unknown;
   try {
