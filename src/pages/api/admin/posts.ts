@@ -9,7 +9,7 @@ import { loadEnv } from '../../../lib/env';
 
 const patchSchema = z.object({
   id: z.number().int().positive(),
-  category: z.enum(CATEGORY_IDS).optional(),
+  category: z.enum([...CATEGORY_IDS]).optional(),
   status: z.enum(['draft', 'published']).optional(),
   publishedAt: z.union([z.string(), z.null()]).optional(),
 });
