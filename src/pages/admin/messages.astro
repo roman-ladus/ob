@@ -39,7 +39,7 @@ const rows = await getDb().select().from(messages).orderBy(desc(messages.created
                 ) : (
                   <button type="button" class="btn" data-act="unread">Necitit</button>
                 )}
-                <button type="button" data-act="delete">Șterge</button>
+                <button type="button" class="btn btn-danger" data-act="delete">Șterge</button>
               </span>
             </div>
           ))}

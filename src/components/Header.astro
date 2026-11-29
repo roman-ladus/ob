@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import { LOCALES, type Locale } from '../i18n/types';
 import { getStrings } from '../i18n';
 import { localeUrl, switchLocalePath } from '../lib/paths';
+import { url } from '../lib/url';
 
 export type NavKey = 'acasa' | 'despre' | 'domenii' | 'blog' | 'contact';
 
@@ -10,9 +11,11 @@ interface Props {
   current: NavKey;
   locale: Locale;
   path: string;
+  /** Per-locale paths for the language switcher (e.g. blog article slugs). */
+  localeHrefs?: Partial<Record<Locale, string>>;
 }
 
-const { current, locale, path } = Astro.props;
+const { current, locale, path, localeHrefs } = Astro.props;
 const s = getStrings(locale);
 
 const routes: Record<NavKey, string> = {
@@ -61,7 +64,8 @@ const langCodes: Record<Locale, string> = { ro: 'RO', ru: 'RU', en: 'EN' };
     <div class="lang" role="group" aria-label="Limba site-ului">
       {
         LOCALES.map((code) => {
-          const href = localeUrl(code, switchLocalePath(locale, code, path));
+          const switchPath = localeHrefs?.[code] ?? switchLocalePath(locale, code, path);
+          const href = url(switchPath);
           const on = code === locale;
           if (on) {
             return (

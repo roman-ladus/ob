@@ -3,26 +3,30 @@
 ---
 <dialog id="adm-confirm" class="adm-confirm" aria-labelledby="adm-confirm-title">
   <form method="dialog">
-    <h2 id="adm-confirm-title" style="font-weight:400;font-size:20px;margin:0 0 12px"></h2>
-    <p id="adm-confirm-body" class="muted" style="margin:0 0 24px"></p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end">
+    <h2 id="adm-confirm-title" class="adm-confirm-title"></h2>
+    <p id="adm-confirm-body" class="muted adm-confirm-body"></p>
+    <div class="adm-confirm-actions">
       <button type="submit" class="btn" id="adm-confirm-cancel" value="cancel">Anulează</button>
       <button type="submit" class="btn btn-ink" id="adm-confirm-ok" value="ok">Confirmă</button>
     </div>
   </form>
 </dialog>
 <script is:inline>
-  window.obConfirm = function obConfirm(title, body) {
+  window.obConfirm = function obConfirm(title, body, opts) {
     return new Promise((resolve) => {
       const dlg = document.getElementById('adm-confirm');
       const t = document.getElementById('adm-confirm-title');
       const b = document.getElementById('adm-confirm-body');
-      if (!dlg || !t || !b) {
+      const okBtn = document.getElementById('adm-confirm-ok');
+      if (!dlg || !t || !b || !okBtn) {
         resolve(window.confirm(`${title}\n\n${body}`));
         return;
       }
+      const danger = opts && opts.danger;
       t.textContent = title;
       b.textContent = body;
+      okBtn.textContent = (opts && opts.okLabel) || (danger ? 'Șterge definitiv' : 'Confirmă');
+      okBtn.className = danger ? 'btn btn-danger' : 'btn btn-ink';
       const onClose = () => {
         dlg.removeEventListener('close', onClose);
         resolve(dlg.returnValue === 'ok');

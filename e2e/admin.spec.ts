@@ -63,6 +63,14 @@ test.describe('admin UI', () => {
     }
     const critical = errors.filter((e) => !/favicon|404.*\.(map|ico)/i.test(e));
     expect(critical).toEqual([]);
+
+    const artifacts = path.join(process.cwd(), 'e2e', 'artifacts');
+    fs.mkdirSync(artifacts, { recursive: true });
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.screenshot({
+      path: path.join(artifacts, 'editor-delete-buttons.png'),
+      fullPage: false,
+    });
   });
 
   test('article editor full flow', async ({ page }) => {

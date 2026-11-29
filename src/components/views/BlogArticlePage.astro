@@ -8,7 +8,7 @@ import {
 import { categoryLabel, type CategoryId } from '../../data/categories-db';
 import { getStrings, formatDate } from '../../i18n';
 import type { Locale } from '../../i18n/types';
-import { localizedPath } from '../../lib/paths';
+import { articleLocalePaths, localizedPath } from '../../lib/paths';
 import { site } from '../../data/site';
 
 interface Props {
@@ -34,6 +34,8 @@ const dateStr = row.post.publishedAt ? formatDate(row.post.publishedAt, locale) 
 const alternates = await getAlternateTranslations(row.post.id);
 const path = localizedPath(locale, `/blog/${slug}/`);
 
+const localeHrefs = articleLocalePaths(alternates);
+
 const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
   lang: t.lang === 'ro' ? 'ro-MD' : t.lang === 'ru' ? 'ru-RU' : 'en-GB',
   href: new URL(localizedPath(t.lang as Locale, `/blog/${t.slug}/`), Astro.site).href,
@@ -47,6 +49,7 @@ const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
   path={path}
   locale={locale}
   hreflang={hreflang}
+  localeHrefs={localeHrefs}
 >
   {isDraft && viewerUser && (
     <div class="draft-banner" role="status">{s.article.draftBanner}</div>

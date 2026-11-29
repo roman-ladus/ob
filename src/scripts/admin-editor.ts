@@ -326,6 +326,7 @@ function runEditorCore() {
     const ok = await window.obConfirm?.(
       'Ștergeți articolul?',
       `„${cfg.articleLabel}” va fi șters definitiv, cu toate versiunile lingvistice.`,
+      { danger: true },
     );
     if (!ok) return;
     setBusy(true);
@@ -358,6 +359,7 @@ function runEditorCore() {
     const ok = await window.obConfirm?.(
       `Ștergeți versiunea ${LANG_LABEL[lang]}?`,
       `Versiunea în limba ${LANG_LABEL[lang]} a articolului „${cfg.articleLabel}” va fi eliminată.`,
+      { danger: true },
     );
     if (!ok) return;
     setBusy(true);
@@ -499,11 +501,19 @@ type ObWindow = Window &
   typeof globalThis & {
     obApiResult: (res: Response) => Promise<{ ok: boolean; data: Record<string, string>; message: string }>;
     showToast?: (msg: string) => void;
-    obConfirm?: (title: string, body: string) => Promise<boolean>;
+    obConfirm?: (
+      title: string,
+      body: string,
+      opts?: { danger?: boolean; okLabel?: string },
+    ) => Promise<boolean>;
   };
 
 declare global {
   interface Window {
-    obConfirm?: (title: string, body: string) => Promise<boolean>;
+    obConfirm?: (
+      title: string,
+      body: string,
+      opts?: { danger?: boolean; okLabel?: string },
+    ) => Promise<boolean>;
   }
 }

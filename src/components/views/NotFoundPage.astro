@@ -6,11 +6,11 @@ import { localizedPath, localeUrl } from '../../lib/paths';
 
 interface Props {
   locale: Locale;
+  path?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, path = localizedPath(locale, '/404/') } = Astro.props;
 const s = getStrings(locale);
-const path = localizedPath(locale, '/404/');
 ---
 
 <BaseLayout
@@ -24,7 +24,7 @@ const path = localizedPath(locale, '/404/');
 >
   <div class="wrap not-found">
     <h1>{s.notFound.title}</h1>
-    <p class="lead">{s.notFound.lead}</p>
+    <p class="lead muted">{s.notFound.lead}</p>
     <a class="btn btn-ink" href={localeUrl(locale, '/')}>{s.notFound.back}</a>
   </div>
 </BaseLayout>

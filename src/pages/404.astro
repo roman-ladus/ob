@@ -1,5 +1,10 @@
 ---
 import NotFoundPage from '../components/views/NotFoundPage.astro';
+import { localeFromPathname } from '../lib/paths';
+
+const pathname = Astro.url.pathname;
+const locale = localeFromPathname(pathname, import.meta.env.BASE_URL);
+Astro.response.status = 404;
 ---
 
-<NotFoundPage locale="ro" />
+<NotFoundPage locale={locale} path={pathname} />

@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:inline-scripts": "node scripts/check-astro-inline-scripts.mjs",
+    "check:api-guard": "node scripts/check-api-guard-origin.mjs",
     "fixtures:docx": "tsx scripts/generate-fixtures.ts",
     "test:e2e": "playwright test",
     "template:docx": "tsx scripts/generate-template.ts",

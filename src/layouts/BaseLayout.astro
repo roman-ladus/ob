@@ -17,6 +17,7 @@ interface Props {
   showCta?: boolean;
   noindex?: boolean;
   hreflang?: { lang: string; href: string }[];
+  localeHrefs?: Partial<Record<Locale, string>>;
 }
 
 const {
@@ -28,6 +29,7 @@ const {
   showCta = true,
   noindex = false,
   hreflang,
+  localeHrefs,
 } = Astro.props;
 
 const htmlLang = locale === 'ro' ? 'ro' : locale === 'ru' ? 'ru' : 'en';
@@ -46,7 +48,7 @@ const htmlLang = locale === 'ro' ? 'ro' : locale === 'ru' ? 'ru' : 'en';
     />
   </head>
   <body>
-    <Header current={current} locale={locale} path={path} />
+    <Header current={current} locale={locale} path={path} localeHrefs={localeHrefs} />
     <main>
       <slot />
       {showCta && <CtaBand locale={locale} />}

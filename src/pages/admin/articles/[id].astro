@@ -104,18 +104,18 @@ const categories = CATEGORY_IDS.map((cid) => ({ id: cid, label: categoryLabel(ci
             <label for="excerpt">Rezumat</label>
             <textarea id="excerpt" style="min-height:90px" required></textarea>
           </div>
-          <button type="button" class="link" id="btn-delete-lang" style="color:var(--soft)">
+          <button type="button" class="btn btn-danger" id="btn-delete-lang">
             Șterge această versiune
           </button>
         </form>
 
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center">
+        <div class="editor-actions" style="margin-top:28px">
           <button type="button" class="btn" id="btn-draft">Salvează ciorna</button>
           <button type="button" class="btn btn-ink" id="btn-publish">Publică</button>
           {post.status === 'published' && (
             <button type="button" class="btn" id="btn-unpublish">Retrage de pe site</button>
           )}
-          <button type="button" class="link" id="btn-delete" style="margin-left:auto;color:var(--soft)">
+          <button type="button" class="btn btn-danger btn-delete-article" id="btn-delete">
             Șterge articolul
           </button>
         </div>
