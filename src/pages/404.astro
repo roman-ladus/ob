@@ -1,18 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { url } from '../lib/url';
+import NotFoundPage from '../components/views/NotFoundPage.astro';
 ---
 
-<BaseLayout
-  title="Pagina nu a fost găsită"
-  description="Pagina solicitată nu există."
-  current="acasa"
-  path="/404/"
-  showCta={false}
->
-  <div class="wrap not-found">
-    <h1>Pagina nu a fost găsită</h1>
-    <p class="lead">Este posibil ca adresa să fie greșită sau pagina să fi fost mutată.</p>
-    <a class="btn btn-ink" href={url('/')}>Înapoi la pagina principală</a>
-  </div>
-</BaseLayout>
+<NotFoundPage locale="ro" />

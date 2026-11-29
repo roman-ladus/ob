@@ -1,0 +1,110 @@
+import type { APIRoute } from 'astro';
+import { and, eq, ne } from 'drizzle-orm';
+import { z } from 'zod';
+import { getDb } from '../../../../../db/client';
+import { posts, translations } from '../../../../../db/schema';
+import { sanitizeArticleHtml } from '../../../../../lib/sanitize';
+import { slugifyTitle } from '../../../../../lib/slug';
+import { guardOrigin, json, jsonError, requireUser } from '../../../../../lib/admin';
+import { loadEnv } from '../../../../../lib/env';
+
+const schema = z.object({
+  lang: z.enum(['ro', 'ru', 'en']),
+  title: z.string().min(1).max(300),
+  excerpt: z.string().min(1).max(500),
+  slug: z.string().min(1).max(120).optional(),
+  html: z.string().min(1),
+  sourceFilename: z.string().max(260).optional().nullable(),
+});
+
+function wordCount(html: string): number {
+  const plain = html.replace(/<[^>]+>/g, ' ');
+  return plain.split(/\s+/).filter(Boolean).length;
+}
+
+export const PUT: APIRoute = async (context) => {
+  const blocked = guardOrigin(context, loadEnv().SITE_URL);
+  if (blocked) return blocked;
+  const user = requireUser(context);
+
+  const postId = Number(context.params.id);
+  if (!Number.isInteger(postId) || postId < 1) {
+    return jsonError('ID articol invalid.', 400);
+  }
+
+  let body: unknown;
+  try {
+    body = await context.request.json();
+  } catch {
+    return jsonError('Cerere invalidă.', 400);
+  }
+
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) return jsonError('Completați toate câmpurile traducerii.', 400);
+
+  const db = getDb();
+  const post = (await db.select().from(posts).where(eq(posts.id, postId)).limit(1))[0];
+  if (!post) return jsonError('Articol negăsit.', 404);
+
+  const { lang, title, excerpt, html, sourceFilename } = parsed.data;
+  const slug = (parsed.data.slug?.trim() || slugifyTitle(title)).slice(0, 120);
+
+  const dup = await db
+    .select({ id: translations.id })
+    .from(translations)
+    .where(and(eq(translations.lang, lang), eq(translations.slug, slug), ne(translations.postId, postId)))
+    .limit(1);
+  if (dup.length) {
+    return jsonError('Acest URL (slug) este deja folosit pentru această limbă.', 409);
+  }
+
+  let siteHost = 'localhost';
+  try {
+    siteHost = new URL(loadEnv().SITE_URL).host;
+  } catch {
+    /* ignore */
+  }
+  const safeHtml = sanitizeArticleHtml(html, siteHost);
+  const wc = wordCount(safeHtml);
+  const now = new Date();
+
+  const existing = await db
+    .select()
+    .from(translations)
+    .where(and(eq(translations.postId, postId), eq(translations.lang, lang)))
+    .limit(1);
+
+  if (existing[0]) {
+    await db
+      .update(translations)
+      .set({
+        title,
+        excerpt,
+        slug,
+        html: safeHtml,
+        sourceFilename: sourceFilename ?? existing[0].sourceFilename,
+        wordCount: wc,
+        updatedAt: now,
+        updatedBy: user.id,
+      })
+      .where(eq(translations.id, existing[0].id));
+  } else {
+    await db.insert(translations).values({
+      postId,
+      lang,
+      title,
+      excerpt,
+      slug,
+      html: safeHtml,
+      sourceFilename: sourceFilename ?? null,
+      wordCount: wc,
+      createdAt: now,
+      updatedAt: now,
+      updatedBy: user.id,
+    });
+  }
+
+  await db.update(posts).set({ updatedBy: user.id, updatedAt: now }).where(eq(posts.id, postId));
+
+  return json({ ok: true, slug, wordCount: wc });
+};

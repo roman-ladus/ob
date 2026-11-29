@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../PostCard.astro';
+import { site } from '../../data/site';
+import { getStrings, getPageContent } from '../../i18n';
+import type { Locale } from '../../i18n/types';
+import { localizedPath, localeUrl } from '../../lib/paths';
+import { listPublishedForLang } from '../../lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = getStrings(locale);
+const pages = getPageContent(locale);
+const posts = (await listPublishedForLang(locale)).slice(0, 3);
+const path = localizedPath(locale, '/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: site.name,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+    addressCountry: site.country,
+  },
+};
+---
+
+<BaseLayout
+  title={s.meta.siteTitle}
+  description={s.meta.homeDesc}
+  current="acasa"
+  path={path}
+  locale={locale}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="role">{s.home.role}</div>
+      <h1>{site.name}</h1>
+      <div class="under">
+        <p>{s.home.intro}</p>
+        <div class="acts">
+          <a class="btn btn-ink" href={localeUrl(locale, '/contact/')}>{s.headerCta}</a>
+          <a class="btn btn-ghost" href={localeUrl(locale, '/domenii/')}>{s.home.heroSecondary ?? s.nav.areas}</a>
+        </div>
+      </div>
+      <div class="facts">
+        {
+          s.home.facts.map(([title, text]) => (
+            <div>
+              <b>{title}</b>
+              {text}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>{s.home.areasTitle}</h2>
+        <p class="lead">{s.home.areasLead}</p>
+      </div>
+      <div class="grid3">
+        {
+          pages.areasSummaries.areas.map((a) => (
+            <a class="cell" href={`${localeUrl(locale, '/domenii/')}#${a.id}`}>
+              <h3>{a.title}</h3>
+              <p>{a.summary}</p>
+              <span>{s.home.areaDetails ?? 'Detalii'}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper2">
+    <div class="wrap">
+      <div class="head">
+        <h2>{s.home.stepsTitle}</h2>
+        <p class="lead">{s.home.stepsLead}</p>
+      </div>
+      <div class="steps">
+        {
+          pages.homeSteps.map((step) => (
+            <div class="step">
+              <span class="n">{step.n}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>{s.home.blogTitle}</h2>
+        <p class="lead">
+          {s.home.blogLead}
+          <a class="link" href={localeUrl(locale, '/blog/')}>{s.home.allPosts}</a>
+        </p>
+      </div>
+      <div class="posts">
+        {posts.map((post) => <PostCard post={post} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

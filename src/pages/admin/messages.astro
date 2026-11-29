@@ -1,0 +1,75 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { desc } from 'drizzle-orm';
+import { getDb } from '../../db/client';
+import { messages } from '../../db/schema';
+import { formatDateRo } from '../../lib/format';
+import { url } from '../../lib/url';
+
+const rows = await getDb().select().from(messages).orderBy(desc(messages.createdAt)).limit(200);
+---
+
+<AdminLayout title="Mesaje contact" current="messages">
+  <div class="wrap band" style="padding-top:48px">
+    <h1 style="font-weight:300">Mesaje</h1>
+    <p class="muted">Solicitări primite prin formularul de contact.</p>
+
+    {
+      rows.length === 0 ? (
+        <p class="muted" style="margin-top:32px">Nu există mesaje.</p>
+      ) : (
+        <div class="list" style="margin-top:32px">
+          {rows.map((m) => (
+            <div data-id={m.id} class:list={[!m.readAt && 'unread']}>
+              <span style="flex:1;min-width:0">
+                <b>{m.name}</b>
+                <span class="small muted"> · {m.email}</span>
+                {m.phone && <span class="small muted"> · {m.phone}</span>}
+                <br />
+                <span class="small muted">
+                  {formatDateRo(m.createdAt)}
+                  {m.area ? ` · ${m.area}` : ''}
+                  {m.lang ? ` · ${m.lang.toUpperCase()}` : ''}
+                </span>
+                <p style="margin:8px 0 0;white-space:pre-wrap">{m.body}</p>
+              </span>
+              <span style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+                {!m.readAt ? (
+                  <button type="button" class="btn" data-act="read">Marchează citit</button>
+                ) : (
+                  <button type="button" class="btn" data-act="unread">Necitit</button>
+                )}
+                <button type="button" data-act="delete">Șterge</button>
+              </span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <script define:vars={{ apiUrl: url('/api/admin/messages') }}>
+    document.querySelector('.list')?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const row = btn.closest('[data-id]');
+      const id = Number(row?.dataset.id);
+      const action = btn.dataset.act;
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, action }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        window.showToast?.(data.error || 'Eroare.');
+        return;
+      }
+      if (action === 'delete') {
+        row?.remove();
+        window.showToast?.('Mesaj șters.');
+        return;
+      }
+      window.location.reload();
+    });
+  </script>
+</AdminLayout>

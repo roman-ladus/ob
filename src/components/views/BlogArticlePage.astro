@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getTranslationBySlug,
+  getAlternateTranslations,
+  readingMinutes,
+} from '../../lib/posts';
+import { categoryLabel, type CategoryId } from '../../data/categories-db';
+import { getStrings, formatDate } from '../../i18n';
+import type { Locale } from '../../i18n/types';
+import { localizedPath } from '../../lib/paths';
+import { site } from '../../data/site';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const viewerUser = !!Astro.locals.user;
+const row = await getTranslationBySlug(locale, slug!, {
+  includeDraft: true,
+  viewerUser,
+});
+
+if (!row) {
+  return Astro.redirect(localizedPath(locale, '/blog/'));
+}
+
+const isDraft = row.post.status !== 'published';
+const s = getStrings(locale);
+const minutes = readingMinutes(row.tr.wordCount);
+const dateStr = row.post.publishedAt ? formatDate(row.post.publishedAt, locale) : '';
+const alternates = await getAlternateTranslations(row.post.id);
+const path = localizedPath(locale, `/blog/${slug}/`);
+
+const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
+  lang: t.lang === 'ro' ? 'ro-MD' : t.lang === 'ru' ? 'ru-RU' : 'en-GB',
+  href: new URL(localizedPath(t.lang as Locale, `/blog/${t.slug}/`), Astro.site).href,
+}));
+---
+
+<BaseLayout
+  title={row.tr.title}
+  description={row.tr.excerpt}
+  current="blog"
+  path={path}
+  locale={locale}
+  hreflang={hreflang}
+>
+  {isDraft && viewerUser && (
+    <div class="draft-banner" role="status">{s.article.draftBanner}</div>
+  )}
+  <div class="wrap band">
+    <article class="article">
+      <a class="back" href={localizedPath(locale, '/blog/')}>{s.article.back}</a>
+      <h1>{row.tr.title}</h1>
+      <div class="meta">
+        <span>{categoryLabel(row.post.category as CategoryId, locale)}</span>
+        {dateStr && <span>{dateStr}</span>}
+        <span>{minutes} {s.blog.minRead}</span>
+      </div>
+      <div class="body" set:html={row.tr.html} />
+      <div class="signoff">
+        <span class="mark" aria-hidden="true">OB</span>
+        <div>
+          <b>{site.name}</b>
+          <div class="small muted">{s.article.signoffRole ?? 'Avocat, Chișinău'}</div>
+        </div>
+      </div>
+      <p class="note">
+        {s.article.disclaimer}
+        <a class="link" href={localizedPath(locale, '/contact/')}>{s.article.consult}</a>.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

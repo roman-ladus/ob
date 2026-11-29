@@ -5,6 +5,7 @@ export const GET: APIRoute = () => {
   const prefix = base ? `/${base}` : '';
   const body = `User-agent: *
 Disallow: ${prefix}/admin/
+Allow: ${prefix}/uploads/
 Allow: /
 `;
   return new Response(body, {

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPageContent } from '../../i18n';
+import type { Locale } from '../../i18n/types';
+import { localizedPath } from '../../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { aboutContent } = getPageContent(locale);
+const path = localizedPath(locale, '/despre/');
+---
+
+<BaseLayout
+  title={aboutContent.title}
+  description={aboutContent.metaDescription}
+  current="despre"
+  path={path}
+  locale={locale}
+>
+  <div class="phband">
+    <div class="wrap pagehead">
+      <h1>{aboutContent.title}</h1>
+      <p class="lead">{aboutContent.lead}</p>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="quote">{aboutContent.quote}</p>
+      </div>
+      <div class="body" style="font-size: 17.5px">
+        {aboutContent.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="small muted" style="margin-top: 28px">{aboutContent.careerNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper2">
+    <div class="wrap split">
+      <h2>{aboutContent.principlesTitle}</h2>
+      <div class="vals">
+        {
+          aboutContent.principles.map((v) => (
+            <div>
+              <b>{v.title}</b>
+              <p>{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

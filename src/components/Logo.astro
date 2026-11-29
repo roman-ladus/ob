@@ -1,14 +1,21 @@
 ---
+import { site } from '../data/site';
+import type { Locale } from '../i18n/types';
+import { localeUrl } from '../lib/paths';
+
 interface Props {
   showName?: boolean;
   class?: string;
+  locale?: Locale;
 }
-const { showName = true, class: className = '' } = Astro.props;
-import { site } from '../data/site';
-import { url } from '../lib/url';
+const { showName = true, class: className = '', locale = 'ro' } = Astro.props;
 ---
 
-<a class:list={['brand', className]} href={url('/')} aria-label={`${site.name}, pagina principală`}>
+<a
+  class:list={['brand', className]}
+  href={localeUrl(locale, '/')}
+  aria-label={`${site.name}, pagina principală`}
+>
   <span class="mark" aria-hidden="true">OB</span>
   {showName && <b>{site.name}</b>}
 </a>

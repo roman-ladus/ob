@@ -1,0 +1,119 @@
+export type Locale = 'ro' | 'ru' | 'en';
+
+export const LOCALES: Locale[] = ['ro', 'ru', 'en'];
+
+export type HomeStep = { n: string; title: string; text: string };
+
+export type PracticeAreaStrings = {
+  id: string;
+  title: string;
+  summary: string;
+  items: string[];
+};
+
+export type AboutContent = {
+  metaDescription: string;
+  title: string;
+  lead: string;
+  quote: string;
+  paragraphs: string[];
+  careerNote: string;
+  principlesTitle: string;
+  principles: { title: string; text: string }[];
+};
+
+export type AreasSummaries = {
+  metaDescription: string;
+  title: string;
+  lead: string;
+  requestConsultation: string;
+  areas: PracticeAreaStrings[];
+};
+
+export type LocalePageContent = {
+  aboutContent: AboutContent;
+  contactFaq: { q: string; a: string }[];
+  homeSteps: HomeStep[];
+  areasSummaries: AreasSummaries;
+};
+
+export type UiStrings = {
+  nav: {
+    home: string;
+    about: string;
+    areas: string;
+    blog: string;
+    contact: string;
+  };
+  cta: { title: string; text: string; button: string };
+  headerCta: string;
+  footer: {
+    tagline: string;
+    pages: string;
+    contact: string;
+    admin: string;
+    legal1: string;
+    legal2: string;
+  };
+  home: {
+    role: string;
+    intro: string;
+    areasTitle: string;
+    areasLead: string;
+    stepsTitle: string;
+    stepsLead: string;
+    blogTitle: string;
+    blogLead: string;
+    allPosts: string;
+    facts: [string, string][];
+    steps: HomeStep[];
+    areaDetails?: string;
+    heroSecondary?: string;
+  };
+  blog: {
+    title: string;
+    lead: string;
+    filterAll: string;
+    searchPlaceholder: string;
+    empty: string;
+    readMore: string;
+    minRead: string;
+  };
+  article: {
+    back: string;
+    disclaimer: string;
+    consult: string;
+    signoff: string;
+    signoffRole?: string;
+    draftBanner: string;
+  };
+  contact: {
+    title: string;
+    lead: string;
+    name: string;
+    phone: string;
+    email: string;
+    area: string;
+    areaPlaceholder: string;
+    message: string;
+    consent: string;
+    submit: string;
+    successTitle: string;
+    successBody: string;
+    failTitle: string;
+    failBody?: string;
+    office?: string;
+    hours?: string;
+    areaOther?: string;
+    demoNote?: string;
+    errors: Record<string, string>;
+    faqTitle: string;
+    faq: { q: string; a: string }[];
+  };
+  meta: {
+    siteTitle: string;
+    homeDesc: string;
+  };
+  notFound: { title: string; lead: string; back: string };
+  langSoon: (lang: string) => string;
+};

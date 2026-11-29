@@ -1,0 +1,26 @@
+---
+import { getDb } from '../../../db/client';
+import { posts } from '../../../db/schema';
+
+const user = Astro.locals.user;
+if (!user) return Astro.redirect('/admin/login/');
+
+const now = new Date();
+const db = getDb();
+const row = await db
+  .insert(posts)
+  .values({
+    category: 'familie',
+    status: 'draft',
+    createdBy: user.id,
+    updatedBy: user.id,
+    createdAt: now,
+    updatedAt: now,
+  })
+  .returning({ id: posts.id });
+
+const id = row[0]?.id;
+if (!id) return new Response('Eroare la creare.', { status: 500 });
+
+return Astro.redirect(`/admin/articles/${id}/`);
+---

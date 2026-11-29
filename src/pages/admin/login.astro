@@ -1,0 +1,89 @@
+---
+import '../../styles/global.css';
+import PageHead from '../../components/PageHead.astro';
+import Logo from '../../components/Logo.astro';
+import Toast from '../../components/Toast.astro';
+import { url } from '../../lib/url';
+
+if (Astro.locals.user) {
+  return Astro.redirect('/admin/articles/');
+}
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <PageHead title="Autentificare" description="Panou de administrare." path="/admin/login/" noindex={true} />
+  </head>
+  <body>
+    <main class="wrap adm-login">
+      <Logo class="brand-lg" style="margin-bottom: 32px" />
+      <h1 style="font-weight:300;margin-bottom:8px">Autentificare</h1>
+      <p class="muted" style="margin-bottom: 32px">Introduceți datele contului de administrare.</p>
+      <form id="login-form">
+        <div class="f">
+          <label for="username">Utilizator</label>
+          <input id="username" name="username" autocomplete="username" required />
+        </div>
+        <div class="f">
+          <label for="password">Parolă</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="f">
+          <label style="display:flex;align-items:center;gap:10px;font-weight:400">
+            <input type="checkbox" id="remember" name="remember" style="width:auto;min-height:auto" />
+            Ține-mă minte
+          </label>
+        </div>
+        <button class="btn btn-ink" type="submit" id="login-submit">Intră în panou</button>
+        <p class="small muted err" id="login-err" hidden></p>
+      </form>
+      <p class="small muted" style="margin-top: 32px">
+        <a class="link" href={url('/')}>Înapoi la site</a>
+      </p>
+    </main>
+    <Toast />
+    <script define:vars={{ apiLogin: url('/api/auth/login') }}>
+      const form = document.getElementById('login-form');
+      const err = document.getElementById('login-err');
+      const submit = document.getElementById('login-submit');
+
+      function toast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('on');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('on'), 2600);
+      }
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        err.hidden = true;
+        submit.disabled = true;
+        try {
+          const res = await fetch(apiLogin, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: document.getElementById('username').value.trim(),
+              password: document.getElementById('password').value,
+              remember: document.getElementById('remember').checked,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            err.textContent = data.error || 'Autentificare eșuată.';
+            err.hidden = false;
+            return;
+          }
+          window.location.href = data.redirect || '/admin/articles/';
+        } catch {
+          toast('Eroare de rețea. Încercați din nou.');
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

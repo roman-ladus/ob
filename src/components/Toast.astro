@@ -1,18 +1,1 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-  document.querySelectorAll('[data-soon]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const lang = b.textContent === 'RU' ? 'rusă' : 'engleză';
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = `Versiunea în limba ${lang} va fi disponibilă la lansare.`;
-      toast.classList.add('on');
-      clearTimeout((toast as HTMLElement & { _t?: ReturnType<typeof setTimeout> })._t);
-      (toast as HTMLElement & { _t?: ReturnType<typeof setTimeout> })._t = setTimeout(
-        () => toast.classList.remove('on'),
-        2600,
-      );
-    });
-  });
-</script>

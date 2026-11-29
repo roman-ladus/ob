@@ -1,18 +1,24 @@
 ---
-import { url } from '../lib/url';
+import type { Locale } from '../i18n/types';
+import { getStrings } from '../i18n';
+import { localeUrl } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = getStrings(locale);
 ---
 
 <section class="ctawrap">
   <div class="wrap">
     <div class="ctaband">
       <div>
-        <h2>Aveți o situație juridică pe care vreți să o lămuriți?</h2>
-        <p>
-          Scrieți-mi câteva rânduri despre ce s-a întâmplat. Vă răspund personal și stabilim
-          împreună următorul pas.
-        </p>
+        <h2>{s.cta.title}</h2>
+        <p>{s.cta.text}</p>
       </div>
-      <a class="btn btn-shell" href={url('/contact/')}>Programează o consultație</a>
+      <a class="btn btn-shell" href={localeUrl(locale, '/contact/')}>{s.cta.button}</a>
     </div>
   </div>
 </section>

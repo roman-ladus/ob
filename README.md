@@ -1,95 +1,111 @@
-# Otilia Botnaru — law office website
+# Otilia Botnaru — law office website (phase 2)
 
-Static [Astro](https://astro.build) site for **Otilia Botnaru**, lawyer in Chișinău, Moldova. Designed for deployment on **GitHub Pages**.
+Full-stack **Astro 5** application (`output: 'server'`, `@astrojs/node` standalone) for **Otilia Botnaru**, lawyer in Chișinău. Public site in **RO / RU / EN**, SQLite blog, Word (.docx) back office, contact messages.
+
+The earlier **static** demo may still be visible on [GitHub Pages](https://roman-ladus.github.io/ob/) until you deploy this version to your own server.
 
 ## Requirements
 
-- Node.js 20 or newer
-- npm
+- **Node.js 20+** (Docker image uses **22 LTS**)
+- **npm**
 
-## Run locally
+## Local development
 
 ```bash
-npm install
+cp .env.example .env
+# Edit .env: SESSION_SECRET, ADMIN_USERNAME, ADMIN_PASSWORD, SITE_URL
+
+npm install --legacy-peer-deps
+npm run template:docx   # optional: public/model-articol.docx
 npm run dev
 ```
 
-Open the URL shown in the terminal (usually `http://localhost:4321`).
+Open `http://localhost:4321`.
 
-### Test GitHub Pages base path
+On first start, migrations run automatically. If no users exist, the app creates **ADMIN_USERNAME** / **ADMIN_PASSWORD** from `.env` with **must change password** on first login.
+
+Five legacy Romanian articles are imported once from `scripts/seed-data/blog/*.md`.
+
+## Scripts
+
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview production build |
+| `npm test` | Vitest unit tests |
+| `npm run typecheck` | `astro check` |
+| `npm run template:docx` | Generate Word article template |
+| `npm run backup` | SQLite + uploads backup to `data/backups/` |
+| `npm run reset-password -- <user> <new-pass>` | Emergency password reset (CLI) |
+
+## Data directory
+
+All persistent data lives in **`data/`** (gitignored):
+
+- `site.db` — SQLite (users, sessions, posts, translations, messages)
+- `uploads/` — images from Word conversion
+- `backups/` — rolling backups (14 kept)
+
+**Back up `data/` regularly** (see `npm run backup`).
+
+## Back office
+
+- URL: `/admin/`
+- Romanian UI, same design system as the public site
+- Upload **.docx** only (max 15 MB); template: `/model-articol.docx`
+- Client guide (Romanian): **`GHID-ADMIN.md`**
+
+## Contact form
+
+`POST /api/contact` — stored in DB; optional e-mail if SMTP vars are set in `.env`.
+
+## Deploy — VPS with Docker Compose + Caddy
+
+1. Point DNS **A** record for your domain to the server.
+2. Clone the repo on the server.
+3. `cp .env.example .env` and set:
+   - `DOMAIN=yourdomain.md`
+   - `SITE_URL=https://yourdomain.md`
+   - `SESSION_SECRET` (long random string)
+   - `ADMIN_USERNAME` / `ADMIN_PASSWORD`
+   - SMTP / `CONTACT_TO` if you want e-mail
+4. `docker compose up -d --build`
+5. Caddy obtains HTTPS automatically (ports 80/443 open).
+6. Schedule daily backup, e.g. cron: `0 3 * * * cd /path/to/app && npm run backup`
+
+## Deploy — Railway or Render
+
+1. Connect the GitHub repo; **build command:** `npm ci --legacy-peer-deps && npm run build`
+2. **Start command:** `node ./dist/server/entry.mjs`
+3. Set the same env vars as `.env.example`.
+4. Attach a **persistent volume** mounted at **`/app/data`** (working directory `/app` in the Dockerfile).
+5. Set `PORT` from the platform if required (Node adapter reads `PORT`).
+
+## CI
+
+`.github/workflows/ci.yml` runs on push/PR to `main`: install, test, build.
+
+The old **GitHub Pages** workflow (`.github/workflows/deploy.yml`) is **manual-only** (`workflow_dispatch`) so the static demo is not overwritten on every push.
+
+## Lost admin password
+
+On the server (with access to `data/site.db`):
 
 ```bash
-# PowerShell
-$env:BASE_PATH="/ob/"; $env:SITE_URL="https://roman-ladus.github.io"; npm run build
-npm run preview
+npm run reset-password -- admin 'NewSecurePass123'
 ```
 
-```bash
-# bash
-BASE_PATH=/ob/ SITE_URL=https://roman-ladus.github.io npm run build
-npx astro preview
-```
+The user must change the password at next login; all sessions are revoked.
 
-## Add a blog post
+## Architecture notes
 
-1. Create a new `.md` file in `src/content/blog/`, for example `my-article.md`.
-2. Add front matter:
+- SQLite + Drizzle ORM; mammoth + sanitize-html + sharp for Word conversion
+- Sessions: HttpOnly cookie, argon2id passwords
+- i18n: `/` = RO, `/ru/`, `/en/`
 
-```yaml
----
-title: "Article title"
-category: Familie  # Familie | Succesiuni | Imobiliare | Muncă | Afaceri
-date: 2026-11-16
-excerpt: "Short summary for listings and SEO."
-draft: false
----
-```
+See **`TODO.md`** for possible future enhancements.
 
-3. Write the body in Markdown (headings, lists, tables, blockquotes supported).
+## Phase 1 reference
 
-The file name (without `.md`) becomes the URL slug: `/blog/my-article/`.
-
-## Contact details and placeholders
-
-Edit **`src/data/site.ts`** — phone, e-mail, address, hours, and related notes.
-
-Practice areas and blog categories: `src/data/areas.ts` and `src/data/categories.ts`.
-
-## Contact form (production)
-
-By default the form shows a demo success message. To POST submissions to an external endpoint (e.g. [Formspree](https://formspree.io/)):
-
-```bash
-PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxxxxxx npm run build
-```
-
-Or set `PUBLIC_FORM_ENDPOINT` in the GitHub Actions workflow / repository secrets when you wire up CI.
-
-JSON body fields: `name`, `phone`, `email`, `area`, `message`.
-
-## Deploy to GitHub Pages
-
-This repository is **[roman-ladus/ob](https://github.com/roman-ladus/ob)** on GitHub. The live site:
-
-**https://roman-ladus.github.io/ob/**
-
-### One-time setup
-
-1. In the repository: **Settings → Pages → Build and deployment → Source** → **GitHub Actions** (not “Deploy from a branch”).  
-   If the source stays on a branch, GitHub runs the built-in `pages-build-deployment` Jekyll workflow on raw source and the Astro site will not deploy correctly.
-2. The `github-pages` environment is created automatically on the first successful deploy workflow run.
-
-### Routine deploys
-
-1. Push to **`main`** (or run **Actions → Deploy to GitHub Pages → Run workflow**).
-2. Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) sets `BASE_PATH=/ob/` and `SITE_URL=https://roman-ladus.github.io`, builds with [`withastro/action`](https://github.com/withastro/action), and deploys via `actions/deploy-pages`.
-
-Do **not** add a second `upload-pages-artifact` step after `withastro/action@v4` — the action already uploads the Pages artifact.
-
-## Design reference
-
-The approved single-file prototype is in `docs-reference/design-reference.html` (not included in the build).
-
-## Phase 2
-
-See **`TODO.md`** for planned backend, auth, and translations.
+Design prototype: `docs-reference/design-reference.html`

@@ -1,6 +1,15 @@
 ---
 import { site } from '../data/site';
-import { url } from '../lib/url';
+import type { Locale } from '../i18n/types';
+import { getStrings } from '../i18n';
+import { localeUrl } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = getStrings(locale);
 ---
 
 <footer>
@@ -10,29 +19,24 @@ import { url } from '../lib/url';
         <span class="mark" aria-hidden="true">OB</span>
         {site.name}
       </div>
-      <p style="max-width: 40ch">
-        Avocat în Chișinău. Asistență juridică și reprezentare pentru persoane fizice și mici
-        afaceri.
-      </p>
+      <p style="max-width: 40ch">{s.footer.tagline}</p>
     </div>
     <div>
-      <h4>Pagini</h4>
-      <a href={url('/despre/')}>Despre mine</a>
-      <a href={url('/domenii/')}>Domenii de practică</a>
-      <a href={url('/blog/')}>Blog</a>
-      <a href={url('/contact/')}>Contact</a>
+      <h4>{s.footer.pages}</h4>
+      <a href={localeUrl(locale, '/despre/')}>{s.nav.about}</a>
+      <a href={localeUrl(locale, '/domenii/')}>{s.nav.areas}</a>
+      <a href={localeUrl(locale, '/blog/')}>{s.nav.blog}</a>
+      <a href={localeUrl(locale, '/contact/')}>{s.nav.contact}</a>
     </div>
     <div>
-      <h4>Contact</h4>
-      <a href={url('/contact/')}>{site.phone}</a>
+      <h4>{s.footer.contact}</h4>
+      <a href={localeUrl(locale, '/contact/')}>{site.phone}</a>
       <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={url('/admin/')}>Administrare</a>
+      <a href={localeUrl('ro', '/admin/')}>{s.footer.admin}</a>
     </div>
     <div class="legal">
-      <span>© 2026 Otilia Botnaru. Toate drepturile rezervate.</span>
-      <span
-        >Informațiile de pe acest site au caracter general și nu constituie consultanță juridică.</span
-      >
+      <span>{s.footer.legal1}</span>
+      <span>{s.footer.legal2}</span>
     </div>
   </div>
 </footer>

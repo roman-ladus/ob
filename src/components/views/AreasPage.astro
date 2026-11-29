@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPageContent } from '../../i18n';
+import type { Locale } from '../../i18n/types';
+import { localizedPath, localeUrl } from '../../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { areasSummaries } = getPageContent(locale);
+const path = localizedPath(locale, '/domenii/');
+---
+
+<BaseLayout
+  title={areasSummaries.title}
+  description={areasSummaries.metaDescription}
+  current="domenii"
+  path={path}
+  locale={locale}
+>
+  <div class="phband">
+    <div class="wrap pagehead">
+      <h1>{areasSummaries.title}</h1>
+      <p class="lead">{areasSummaries.lead}</p>
+    </div>
+  </div>
+
+  <div class="tintband">
+    <div class="wrap" style="padding-bottom: 72px">
+      {
+        areasSummaries.areas.map((a) => (
+          <div class="area" id={a.id}>
+            <div>
+              <h2>{a.title}</h2>
+              <p class="muted" style="margin-top: 14px">
+                {a.summary}
+              </p>
+              <a
+                class="link small"
+                style="display: inline-block; margin-top: 6px"
+                href={`${localeUrl(locale, '/contact/')}?area=${encodeURIComponent(a.title)}`}
+                data-area={a.title}
+              >
+                {areasSummaries.requestConsultation}
+              </a>
+            </div>
+            <ul>
+              {a.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const hashArea = location.hash.slice(1);
+  if (hashArea) {
+    document.getElementById(hashArea)?.scrollIntoView();
+  }
+  document.querySelectorAll('[data-area]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem('ob-contact-area', (link as HTMLAnchorElement).dataset.area ?? '');
+      } catch {
+        /* ignore */
+      }
+    });
+  });
+</script>

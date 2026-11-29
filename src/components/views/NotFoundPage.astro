@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getStrings } from '../../i18n';
+import type { Locale } from '../../i18n/types';
+import { localizedPath, localeUrl } from '../../lib/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = getStrings(locale);
+const path = localizedPath(locale, '/404/');
+---
+
+<BaseLayout
+  title={s.notFound.title}
+  description={s.notFound.lead}
+  current="acasa"
+  path={path}
+  locale={locale}
+  showCta={false}
+  noindex
+>
+  <div class="wrap not-found">
+    <h1>{s.notFound.title}</h1>
+    <p class="lead">{s.notFound.lead}</p>
+    <a class="btn btn-ink" href={localeUrl(locale, '/')}>{s.notFound.back}</a>
+  </div>
+</BaseLayout>

@@ -1,28 +1,11 @@
-# Phase 2 — planned backend and integrations
+# Phase 3 — possible follow-ups
 
-## Authenticated admin
+Phase 2 delivers server mode, SQLite, admin, RO/RU/EN, Word upload, Docker, and CI.
 
-- Replace the public `/admin/` demo with a login-protected area.
-- Server-side session or token auth; remove `noindex` only for the public site, keep admin non-indexable.
+Consider later:
 
-## Word → article pipeline
-
-- Upload `.docx` on the server (not in the browser).
-- Convert with [mammoth](https://github.com/mwilliamson/mammoth.js) to HTML or Markdown.
-- Store articles in a database or commit generated `.md` files via a controlled workflow.
-
-## Contact form
-
-- Send e-mail to the law office inbox (or CRM) instead of demo / third-party-only mode.
-- Optional: rate limiting and spam protection.
-
-## Internationalisation (RU / EN)
-
-- The header switcher currently shows a “coming soon” toast for RU and EN.
-- Add locale routes or a CMS for translated copy and blog posts.
-
-## Real contact data
-
-- Replace placeholders in `src/data/site.ts` (phone, address).
-- Complete the “Parcurs profesional” section on `/despre/`.
-- Add phone and street address to home page JSON-LD when confirmed.
+- Fine-tune RU/EN copy with the client (see final deploy report).
+- Automated docx conversion integration tests in CI (fixture files).
+- E-mail templates for contact notifications.
+- Optional CDN in front of `/uploads/`.
+- Staging environment separate from production `data/`.

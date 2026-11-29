@@ -1,18 +1,24 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import node from '@astrojs/node';
 
-const site = process.env.SITE_URL ?? 'https://example.github.io';
-const base = process.env.BASE_PATH ?? '/';
+const site = process.env.SITE_URL ?? 'http://localhost:4321';
 
 export default defineConfig({
   site,
-  base,
-  output: 'static',
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
   trailingSlash: 'always',
-  integrations: [
-    sitemap({
-      filter: (page) => !page.includes('/admin'),
-    }),
-  ],
+  i18n: {
+    defaultLocale: 'ro',
+    locales: ['ro', 'ru', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  vite: {
+    ssr: {
+      external: ['better-sqlite3', 'sharp'],
+    },
+  },
 });

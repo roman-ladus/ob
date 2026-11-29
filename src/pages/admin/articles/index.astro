@@ -1,0 +1,82 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { listPostsForAdmin } from '../../../lib/admin-posts';
+import { formatDateRo } from '../../../lib/format';
+import { url } from '../../../lib/url';
+
+const q = Astro.url.searchParams.get('q') ?? '';
+const status = (Astro.url.searchParams.get('status') ?? 'all') as 'draft' | 'published' | 'all';
+
+const posts = await listPostsForAdmin({ q, status });
+const LANGS = ['ro', 'ru', 'en'] as const;
+---
+
+<AdminLayout title="Articole" current="articles">
+  <div class="wrap band" style="padding-top:48px">
+    <div class="adm-toolbar">
+      <h1 style="font-weight:300;margin:0">Articole</h1>
+      <a class="btn btn-ink" href={url('/admin/articles/new/')}>Articol nou</a>
+    </div>
+
+    <form method="get" class="two" style="margin-bottom:28px">
+      <div class="f" style="margin-bottom:0">
+        <label for="q">Căutare</label>
+        <input id="q" name="q" value={q} placeholder="Titlu sau rezumat…" />
+      </div>
+      <div class="f" style="margin-bottom:0">
+        <label for="status">Stare</label>
+        <select id="status" name="status">
+          <option value="all" selected={status === 'all'}>Toate</option>
+          <option value="draft" selected={status === 'draft'}>Ciorne</option>
+          <option value="published" selected={status === 'published'}>Publicate</option>
+        </select>
+      </div>
+      <div style="grid-column:1/-1">
+        <button class="btn" type="submit">Filtrează</button>
+      </div>
+    </form>
+
+    {
+      posts.length === 0 ? (
+        <p class="muted">Nu există articole. Începeți cu „Articol nou”.</p>
+      ) : (
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Titlu (RO)</th>
+              <th>Categorie</th>
+              <th>Limbi</th>
+              <th>Stare</th>
+              <th>Actualizat</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {posts.map((p) => (
+              <tr>
+                <td>
+                  <a class="link" href={url(`/admin/articles/${p.id}/`)}>
+                    {p.titleRo || `Articol #${p.id}`}
+                  </a>
+                </td>
+                <td>{p.categoryLabel}</td>
+                <td>
+                  <span class="adm-badges">
+                    {LANGS.map((l) => (
+                      <span class:list={['adm-badge', p.langs.includes(l) && 'filled']}>{l}</span>
+                    ))}
+                  </span>
+                </td>
+                <td>{p.status === 'published' ? 'Publicat' : 'Ciornă'}</td>
+                <td class="small muted">{formatDateRo(p.updatedAt)}</td>
+                <td>
+                  <a class="link" href={url(`/admin/articles/${p.id}/`)}>Editează</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+  </div>
+</AdminLayout>

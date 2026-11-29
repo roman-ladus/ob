@@ -1,0 +1,81 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { url } from '../../lib/url';
+
+const user = Astro.locals.user!;
+---
+
+<AdminLayout title="Contul meu" current="account">
+  <div class="wrap band" style="padding-top:48px;max-width:520px">
+    <h1 style="font-weight:300">Contul meu</h1>
+    <p class="muted">
+      Autentificat ca <b>{user.username}</b> ({user.role === 'admin' ? 'administrator' : 'editor'}).
+    </p>
+
+    <form id="pass-form" style="margin-top:40px">
+      <h3 style="font-weight:400;margin-bottom:18px">Schimbare parolă</h3>
+      {!user.mustChangePassword && (
+        <div class="f">
+          <label for="cur">Parola actuală</label>
+          <input id="cur" type="password" autocomplete="current-password" required />
+        </div>
+      )}
+      <div class="f">
+        <label for="newp">Parolă nouă</label>
+        <input id="newp" type="password" autocomplete="new-password" required minlength="10" />
+        <span class="small muted" id="hint"></span>
+      </div>
+      <div class="f">
+        <label for="newp2">Confirmați parola</label>
+        <input id="newp2" type="password" autocomplete="new-password" required minlength="10" />
+      </div>
+      <button class="btn btn-ink" type="submit">Actualizează parola</button>
+      <p class="small err" id="acc-err" hidden></p>
+    </form>
+
+    <p style="margin-top:48px">
+      <button type="button" class="btn" id="logout-here">Deconectare</button>
+    </p>
+  </div>
+  <script define:vars={{ apiChange: url('/api/auth/change-password'), apiLogout: url('/api/auth/logout') }}>
+    const hint = document.getElementById('hint');
+    document.getElementById('newp')?.addEventListener('input', (e) => {
+      const v = e.target.value;
+      hint.textContent = v.length ? '' : '';
+    });
+
+    document.getElementById('pass-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('acc-err');
+      err.hidden = true;
+      const p1 = document.getElementById('newp').value;
+      const p2 = document.getElementById('newp2').value;
+      if (p1 !== p2) {
+        err.textContent = 'Parolele nu coincid.';
+        err.hidden = false;
+        return;
+      }
+      const cur = document.getElementById('cur');
+      const body = { newPassword: p1, remember: true };
+      if (cur) body.currentPassword = cur.value;
+      const res = await fetch(apiChange, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        err.textContent = data.error || 'Eroare.';
+        err.hidden = false;
+        return;
+      }
+      window.showToast?.('Parola a fost schimbată.');
+      window.location.href = data.redirect || '/admin/articles/';
+    });
+
+    document.getElementById('logout-here')?.addEventListener('click', async () => {
+      await fetch(apiLogout, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      window.location.href = `${import.meta.env.BASE_URL}admin/login/`;
+    });
+  </script>
+</AdminLayout>

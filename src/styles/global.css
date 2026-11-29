@@ -232,11 +232,40 @@ nav.main a[aria-current='page'] {
   min-height: 36px;
 }
 
-.lang button.on {
+.lang button.on,
+.lang a.on {
   color: var(--ink);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 5px;
+}
+
+.lang a {
+  background: none;
+  border: 0;
+  color: var(--soft);
+  font: 400 14px 'Jost', sans-serif;
+  padding: 6px 8px;
+  cursor: pointer;
+  min-height: 36px;
+  text-decoration: none;
+}
+
+.draft-banner {
+  background: var(--paper2);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 15px;
+  padding: 12px 24px;
+  text-align: center;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .bar .cta {
@@ -1583,6 +1612,131 @@ summary {
 }
 
 /* admin */
+.adm-top {
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg2);
+}
+
+.adm-top .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.adm-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 15px;
+}
+
+.adm-nav a {
+  text-decoration: none;
+  color: var(--soft);
+}
+
+.adm-nav a:hover,
+.adm-nav a.on {
+  color: var(--ink);
+}
+
+.adm-pill {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0 7px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.adm-user {
+  font-size: 14px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.adm-table th,
+.adm-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.adm-table th {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.adm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adm-badge {
+  font-size: 12px;
+  border: 1px solid var(--rule);
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+
+.adm-badge.filled {
+  border-color: var(--ink);
+  background: var(--bg2);
+}
+
+.lang-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+
+.lang-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 18px;
+  cursor: pointer;
+  font: 500 14px 'Jost', sans-serif;
+  color: var(--soft);
+}
+
+.lang-tabs button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.adm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.adm-login {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 96px) 0;
+}
+
 .drop {
   background: var(--bg2);
 }

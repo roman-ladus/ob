@@ -1,0 +1,9 @@
+---
+import BlogArticlePage from '../../../components/views/BlogArticlePage.astro';
+
+export const prerender = false;
+
+const slug = Astro.params.slug;
+---
+
+<BlogArticlePage locale="ru" slug={slug!} />

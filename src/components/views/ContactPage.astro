@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { getStrings, getPageContent } from '../../i18n';
+import type { Locale } from '../../i18n/types';
+import { localizedPath } from '../../lib/paths';
+import { url } from '../../lib/url';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = getStrings(locale);
+const { areasSummaries, contactFaq } = getPageContent(locale);
+const path = localizedPath(locale, '/contact/');
+const errorsJson = JSON.stringify(s.contact.errors);
+const apiUrl = url('/api/contact');
+---
+
+<BaseLayout
+  title={s.contact.title}
+  description={s.contact.lead}
+  current="contact"
+  path={path}
+  locale={locale}
+  showCta={false}
+>
+  <div class="phband">
+    <div class="wrap pagehead">
+      <h1>{s.contact.title}</h1>
+      <p class="lead">{s.contact.lead}</p>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap split split-c">
+      <div id="formBox">
+        <form id="cform" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="c-company">Company</label>
+            <input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="c-name">{s.contact.name}</label>
+              <input id="c-name" name="name" autocomplete="name" required />
+              <span class="err" data-for="c-name"></span>
+            </div>
+            <div class="f">
+              <label for="c-phone">{s.contact.phone}</label>
+              <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+              <span class="err" data-for="c-phone"></span>
+            </div>
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="c-email">{s.contact.email}</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required />
+              <span class="err" data-for="c-email"></span>
+            </div>
+            <div class="f">
+              <label for="c-area">{s.contact.area}</label>
+              <select id="c-area" name="area">
+                <option value="">{s.contact.areaPlaceholder}</option>
+                {areasSummaries.areas.map((a) => <option value={a.title}>{a.title}</option>)}
+                <option value={s.contact.areaOther ?? 'Altceva'}>{s.contact.areaOther ?? 'Altceva'}</option>
+              </select>
+            </div>
+          </div>
+          <div class="f">
+            <label for="c-msg">{s.contact.message}</label>
+            <textarea id="c-msg" name="message" required></textarea>
+            <span class="err" data-for="c-msg"></span>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="c-ok" name="consent" />
+            <span>{s.contact.consent}</span>
+          </label>
+          <span class="err" data-for="c-ok" style="display: block; margin: -16px 0 18px"></span>
+          <button class="btn btn-ink" type="submit">{s.contact.submit}</button>
+        </form>
+      </div>
+      <aside class="card">
+        <dl>
+          <div>
+            <dt>{s.contact.phone}</dt><dd>{site.phone}</dd>
+          </div>
+          <div>
+            <dt>{s.contact.email}</dt><dd>{site.email}</dd>
+          </div>
+          <div>
+            <dt>{s.contact.office ?? 'Birou'}</dt><dd>{site.address}</dd>
+          </div>
+          <div>
+            <dt>{s.contact.hours ?? 'Program'}</dt><dd>{site.hours}</dd>
+          </div>
+        </dl>
+        <p class="ph">{site.contactNote}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band paper2">
+    <div class="wrap split">
+      <h2>{s.contact.faqTitle}</h2>
+      <div>
+        {
+          contactFaq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script
+  define:vars={{
+    apiUrl,
+    errorsJson,
+    locale,
+    successTitle: s.contact.successTitle,
+    successBody: s.contact.successBody,
+    failTitle: s.contact.failTitle,
+    failBody: s.contact.failBody ?? '',
+    phone: site.phone,
+  }}
+>
+  const ERR = JSON.parse(errorsJson);
+  const areaSelect = document.getElementById('c-area');
+  try {
+    const stored = sessionStorage.getItem('ob-contact-area');
+    if (stored && areaSelect) areaSelect.value = stored;
+    sessionStorage.removeItem('ob-contact-area');
+  } catch {
+    /* ignore */
+  }
+
+  const params = new URLSearchParams(location.search);
+  const areaParam = params.get('area');
+  if (areaParam && areaSelect) areaSelect.value = areaParam;
+
+  const esc = (v) =>
+    String(v ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  document.getElementById('cform')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const err = {};
+    if (!v('c-name')) err['c-name'] = ERR['c-name'];
+    if (!/^\S+@\S+\.\S+$/.test(v('c-email'))) err['c-email'] = ERR['c-email'];
+    if (v('c-msg').length < 10) err['c-msg'] = ERR['c-msg'];
+    if (!document.getElementById('c-ok').checked) err['c-ok'] = ERR['c-ok'];
+    document.querySelectorAll('#cform .err').forEach((s) => {
+      s.textContent = err[s.dataset.for] || '';
+    });
+    const first = Object.keys(err)[0];
+    if (first) {
+      document.getElementById(first).focus();
+      return;
+    }
+
+    const payload = {
+      name: v('c-name'),
+      phone: v('c-phone'),
+      email: v('c-email'),
+      area: v('c-area'),
+      message: v('c-msg'),
+      consent: true,
+      company: v('c-company'),
+      lang: locale,
+    };
+
+    try {
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'fail');
+      const firstName = esc(payload.name.split(' ')[0]);
+      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(successTitle)}, ${firstName}.</h3><p style="margin:0">${esc(successBody)}</p></div>`;
+    } catch {
+      const tel = phone.replace(/\s/g, '');
+      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${tel}">${esc(phone)}</a>.</p></div>`;
+    }
+  });
+</script>

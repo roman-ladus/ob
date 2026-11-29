@@ -1,60 +1,9 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedPosts, postSlug } from '../../lib/blog';
-import { formatDateRo, readingMinutes } from '../../lib/format';
-import { url } from '../../lib/url';
-import { site } from '../../data/site';
-import { render, type CollectionEntry } from 'astro:content';
+import BlogArticlePage from '../../components/views/BlogArticlePage.astro';
 
-export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
-  return posts.map((post) => ({
-    params: { slug: postSlug(post.id) },
-    props: { post },
-  }));
-}
+export const prerender = false;
 
-interface Props {
-  post: CollectionEntry<'blog'>;
-}
-
-const { post } = Astro.props;
-const { Content } = await render(post);
-const slug = postSlug(post.id);
-const minutes = readingMinutes(post.body);
-const dateStr = formatDateRo(post.data.date);
+const slug = Astro.params.slug;
 ---
 
-<BaseLayout
-  title={post.data.title}
-  description={post.data.excerpt}
-  current="blog"
-  path={`/blog/${slug}/`}
->
-  <div class="wrap band">
-    <article class="article">
-      <a class="back" href={url('/blog/')}>Înapoi la blog</a>
-      <h1>{post.data.title}</h1>
-      <div class="meta">
-        <span>{post.data.category}</span>
-        <span>{dateStr}</span>
-        <span>{minutes} min de citit</span>
-      </div>
-      <div class="body">
-        <Content />
-      </div>
-      <div class="signoff">
-        <span class="mark" aria-hidden="true">OB</span>
-        <div>
-          <b>{site.name}</b>
-          <div class="small muted">Avocat, Chișinău</div>
-        </div>
-      </div>
-      <p class="note">
-        Acest articol are caracter informativ și nu constituie consultanță juridică. Fiecare situație
-        are particularitățile ei. Pentru o analiză a cazului dumneavoastră,
-        <a class="link" href={url('/contact/')}>programați o consultație</a>.
-      </p>
-    </article>
-  </div>
-</BaseLayout>
+<BlogArticlePage locale="ro" slug={slug!} />

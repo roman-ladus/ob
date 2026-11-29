@@ -1,27 +1,51 @@
 ---
-import { url } from '../lib/url';
 import Logo from './Logo.astro';
+import { LOCALES, type Locale } from '../i18n/types';
+import { getStrings } from '../i18n';
+import { localeUrl, switchLocalePath } from '../lib/paths';
 
 export type NavKey = 'acasa' | 'despre' | 'domenii' | 'blog' | 'contact';
 
 interface Props {
   current: NavKey;
+  locale: Locale;
+  path: string;
 }
 
-const { current } = Astro.props;
+const { current, locale, path } = Astro.props;
+const s = getStrings(locale);
 
-const links: { key: NavKey; label: string; href: string }[] = [
-  { key: 'acasa', label: 'Acasă', href: url('/') },
-  { key: 'despre', label: 'Despre mine', href: url('/despre/') },
-  { key: 'domenii', label: 'Domenii de practică', href: url('/domenii/') },
-  { key: 'blog', label: 'Blog', href: url('/blog/') },
-  { key: 'contact', label: 'Contact', href: url('/contact/') },
-];
+const routes: Record<NavKey, string> = {
+  acasa: '/',
+  despre: '/despre/',
+  domenii: '/domenii/',
+  blog: '/blog/',
+  contact: '/contact/',
+};
+
+const links: { key: NavKey; label: string; href: string }[] = (
+  Object.keys(routes) as NavKey[]
+).map((key) => ({
+  key,
+  label:
+    key === 'acasa'
+      ? s.nav.home
+      : key === 'despre'
+        ? s.nav.about
+        : key === 'domenii'
+          ? s.nav.areas
+          : key === 'blog'
+            ? s.nav.blog
+            : s.nav.contact,
+  href: localeUrl(locale, routes[key]),
+}));
+
+const langCodes: Record<Locale, string> = { ro: 'RO', ru: 'RU', en: 'EN' };
 ---
 
 <header id="site-header">
   <div class="wrap bar">
-    <Logo />
+    <Logo locale={locale} />
     <nav class="main" id="nav" aria-label="Navigare principală">
       {
         links.map((l) => (
@@ -34,13 +58,27 @@ const links: { key: NavKey; label: string; href: string }[] = [
         ))
       }
     </nav>
-  <!-- i18n: RO / RU / EN switcher; full translations planned for phase 2 -->
     <div class="lang" role="group" aria-label="Limba site-ului">
-      <button type="button" class="on" aria-pressed="true">RO</button>
-      <button type="button" aria-pressed="false" data-soon>RU</button>
-      <button type="button" aria-pressed="false" data-soon>EN</button>
+      {
+        LOCALES.map((code) => {
+          const href = localeUrl(code, switchLocalePath(locale, code, path));
+          const on = code === locale;
+          if (on) {
+            return (
+              <a class="on" href={href} hreflang={code} aria-current="true">
+                {langCodes[code]}
+              </a>
+            );
+          }
+          return (
+            <a href={href} hreflang={code}>
+              {langCodes[code]}
+            </a>
+          );
+        })
+      }
     </div>
-    <a class="btn btn-ink cta" href={url('/contact/')}>Programează o consultație</a>
+    <a class="btn btn-ink cta" href={localeUrl(locale, '/contact/')}>{s.headerCta}</a>
     <button
       type="button"
       class="menu-btn"
