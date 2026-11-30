@@ -115,8 +115,16 @@ export type UiStrings = {
     office?: string;
     hours?: string;
     areaOther?: string;
-    interest?: string;
-    interestPlaceholder?: string;
+    optional?: string;
+    formTitle?: string;
+    formSub?: string;
+    serviceType?: string;
+    servicePlaceholder?: string;
+    messagePlaceholder?: string;
+    detailsTitle?: string;
+    callCta?: string;
+    consultationsLabel?: string;
+    consultationsValue?: string;
     mapLink?: string;
     whatsappLink?: string;
     whatsappFabLabel?: string;

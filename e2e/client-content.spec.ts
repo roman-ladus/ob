@@ -77,9 +77,11 @@ test('no public placeholder contact strings', async () => {
 
 test('phone tel link and hidden site email', async ({ page }) => {
   await page.goto('/contact/');
-  const tel = page.locator('aside a[href="tel:+37360395361"]');
+  const tel = page.locator('.contact-details a[href="tel:+37360395361"]');
   await expect(tel.first()).toBeVisible();
-  await expect(page.locator('aside a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('.contact-details a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Trimiteți o solicitare' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Date de contact' })).toBeVisible();
 });
 
 test('home JSON-LD is valid JSON with legalName', async ({ page }) => {

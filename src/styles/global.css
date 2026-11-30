@@ -10,6 +10,10 @@
   --rule: #e1e6ee;
   --tint: #e8eef8;
   --focus: #2d6bd8;
+  --faint: #7a8394;
+  --field: #c9d2df;
+  --err: #a12b2b;
+  --wa: #1fa855;
 }
 
 * {
@@ -1564,6 +1568,344 @@ summary {
   .cell:hover {
     transform: none;
   }
+}
+
+/* Contact section (see docs/design/contact-section.html) */
+.contact-band {
+  overflow-x: clip;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.contact-form-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow:
+    0 1px 2px rgba(20, 35, 70, 0.04),
+    0 8px 24px rgba(20, 35, 70, 0.05);
+}
+
+.contact-form h2 {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.contact-form-sub {
+  color: var(--soft);
+  font-size: 16px;
+  margin: 0 0 28px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.contact-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.contact-opt {
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.contact-in {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  font: 400 16px 'Jost', sans-serif;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--field);
+  border-radius: 0;
+  appearance: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.contact-in::placeholder {
+  color: #9aa2b1;
+}
+
+.contact-in:hover {
+  border-color: #aeb9ca;
+}
+
+.contact-in:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(29, 67, 132, 0.12);
+}
+
+.contact-select {
+  padding-right: 42px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5465' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+}
+
+.contact-select:has(option[value='']:checked) {
+  color: #9aa2b1;
+}
+
+.contact-textarea {
+  height: auto;
+  min-height: 140px;
+  padding: 12px 14px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.contact-in[aria-invalid='true'] {
+  border-color: var(--err);
+}
+
+.contact-err {
+  font-size: 14px;
+  color: var(--err);
+  min-height: 0;
+}
+
+.contact-err:empty {
+  display: none;
+}
+
+.contact-check {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+  margin: 4px 0 8px;
+  cursor: pointer;
+}
+
+.contact-check input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.contact-actions {
+  margin-top: 20px;
+}
+
+.contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  height: 50px;
+  padding: 0 28px;
+  font: 500 16px 'Jost', sans-serif;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+
+.contact-submit:hover {
+  background: #16356b;
+  border-color: #16356b;
+}
+
+.contact-submit-ico {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.contact-submit-ico .ico {
+  stroke: currentColor;
+}
+
+@media (max-width: 600px) {
+  .contact-submit {
+    width: 100%;
+  }
+}
+
+.contact-details {
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.contact-details h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.contact-detail-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-detail-item:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+
+.contact-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.contact-badge .ico {
+  stroke: var(--ink);
+}
+
+.contact-k {
+  font-size: 14px;
+  color: var(--faint);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.contact-v {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.contact-v a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-v a:hover {
+  color: var(--ink);
+}
+
+.contact-nb {
+  white-space: nowrap;
+}
+
+.contact-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-more .ico {
+  stroke: var(--ink);
+}
+
+.contact-cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.contact-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  font: 500 15px 'Jost', sans-serif;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: #fff;
+}
+
+.contact-cta-call:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.contact-cta-call:hover .ico {
+  stroke: currentColor;
+}
+
+.contact-cta-wa {
+  border-color: var(--wa);
+  color: #fff;
+  background: var(--wa);
+}
+
+.contact-cta-wa:hover {
+  background: #178c46;
+  border-color: #178c46;
+}
+
+.contact-wa-glyph {
+  flex: none;
+}
+
+@media (max-width: 380px) {
+  .contact-cta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-ok {
+  padding: 8px 0;
 }
 
 /* 8 practice areas: 4×2 desktop, 2 tablet, 1 phone */

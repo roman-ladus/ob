@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>contact-reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Contact section reference: boxed fields, one rhythm, a quiet details card with icon rows. */
+:root{color-scheme:light;--bg:#fff;--bg2:#F3F6FB;--ink:#1D4384;--ink2:#16356B;--text:#1E2431;--soft:#4B5465;--faint:#7A8394;--rule:#DCE2EB;--field:#C9D2DF;--focus:#2D6BD8;--err:#A12B2B;--wa:#1FA855}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1200px;margin:0 auto;padding:64px max(5vw,20px)}
+.contact{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:900px){.contact{grid-template-columns:1fr;gap:24px}}
+
+/* form */
+.form{background:#fff;border:1px solid var(--rule);padding:clamp(24px,4vw,40px);box-shadow:0 1px 2px rgba(20,35,70,.04),0 8px 24px rgba(20,35,70,.05)}
+.form h2{font-size:24px;font-weight:500;color:var(--ink);margin:0 0 6px;line-height:1.2}
+.form .sub{color:var(--soft);font-size:16px;margin:0 0 28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:0}}
+.f{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+label.l{font-size:15px;font-weight:500;color:var(--text);line-height:1.3}
+label.l .opt{font-weight:400;color:var(--faint)}
+.in{width:100%;height:50px;padding:0 14px;font:400 16px "Jost",sans-serif;color:var(--text);background:#fff;border:1px solid var(--field);border-radius:0;appearance:none;transition:border-color .15s,box-shadow .15s}
+.in::placeholder{color:#9AA2B1}
+.in:hover{border-color:#AEB9CA}
+.in:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(29,67,132,.12)}
+select.in{padding-right:42px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5465' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+select.in:invalid{color:#9AA2B1}
+textarea.in{height:auto;min-height:140px;padding:12px 14px;line-height:1.55;resize:vertical}
+.in[aria-invalid=true]{border-color:var(--err)}
+.err{font-size:14px;color:var(--err);display:none}
+.in[aria-invalid=true]+.err{display:block}
+.check{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5;color:var(--soft);margin:4px 0 28px;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);cursor:pointer}
+.check a{color:var(--ink)}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 28px;font:500 16px "Jost",sans-serif;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--ink2);border-color:var(--ink2)}
+.note{font-size:14px;color:var(--faint)}
+@media(max-width:600px){.btn{width:100%}}
+
+/* details card */
+.card{background:var(--bg2);border:1px solid var(--rule);padding:clamp(24px,4vw,36px)}
+.card h2{font-size:20px;font-weight:500;color:var(--ink);margin:0 0 8px}
+.item{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.item:last-of-type{border-bottom:0;padding-bottom:6px}
+.badge{display:grid;place-items:center;width:40px;height:40px;background:#fff;border:1px solid var(--rule);color:var(--ink)}
+.k{font-size:14px;color:var(--faint);line-height:1.3;margin-bottom:3px}
+.v{font-size:17px;font-weight:500;color:var(--text);line-height:1.45}
+.v a{color:inherit;text-decoration:none}
+.v a:hover{color:var(--ink)}
+.v .nb{white-space:nowrap}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.more .ico{width:16px;height:16px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;font:500 15px "Jost",sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:#fff}
+.cta a:hover{background:var(--ink);color:#fff}
+.cta a.wa{border-color:var(--wa);color:#fff;background:var(--wa)}
+.cta a.wa:hover{background:#178C46;border-color:#178C46}
+.cta svg.brand{width:18px;height:18px;fill:currentColor;stroke:none}
+@media(max-width:380px){.cta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="b-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.64C5.76.64.65 5.75.65 12.03c0 2 .52 3.96 1.52 5.69L.55 23.64l6.05-1.59a11.37 11.37 0 0 0 5.43 1.38h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.06z"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+ <div class="contact">
+  <form class="form" novalidate onsubmit="return false">
+   <h2>Trimiteți o solicitare</h2>
+   <p class="sub">Câteva rânduri sunt suficiente pentru a stabili o consultație.</p>
+   <div class="f"><label class="l" for="n">Nume și prenume</label><input class="in" id="n" autocomplete="name"></div>
+   <div class="row">
+    <div class="f"><label class="l" for="e">E-mail</label><input class="in" id="e" type="email" autocomplete="email" aria-invalid="true" value="ion@"><span class="err">Introduceți o adresă de e-mail validă.</span></div>
+    <div class="f"><label class="l" for="t">Telefon <span class="opt">(opțional)</span></label><input class="in" id="t" type="tel" autocomplete="tel" inputmode="tel"></div>
+   </div>
+   <div class="row">
+    <div class="f"><label class="l" for="d">Domeniu <span class="opt">(opțional)</span></label><select class="in" id="d" required><option value="" selected>Alegeți domeniul</option><option>Drept civil</option><option>Dreptul familiei</option><option>Dreptul muncii</option></select></div>
+    <div class="f"><label class="l" for="s">Tip de serviciu <span class="opt">(opțional)</span></label><select class="in" id="s" required><option value="" selected>Alegeți serviciul</option><option>Consultanță juridică</option><option>Abonament juridic</option><option>Reprezentare și asistență juridică</option></select></div>
+   </div>
+   <div class="f"><label class="l" for="m">Pe scurt, despre situația dumneavoastră</label><textarea class="in" id="m" placeholder="Ce s-a întâmplat și ce rezultat v-ați dori"></textarea></div>
+   <label class="check"><input type="checkbox"><span>Sunt de acord ca datele mele să fie folosite doar pentru a fi contactat(ă) în legătură cu această solicitare.</span></label>
+   <div class="actions"><button class="btn" type="submit"><svg class="ico" style="width:18px;height:18px"><use href="#i-send"/></svg>Trimite solicitarea</button></div>
+  </form>
+
+  <aside class="card" aria-label="Date de contact">
+   <h2>Date de contact</h2>
+   <div class="item"><span class="badge"><svg class="ico"><use href="#i-phone"/></svg></span><div><div class="k">Telefon</div><div class="v"><a href="tel:+37360395361" class="nb">060 395 361</a></div></div></div>
+   <div class="item"><span class="badge"><svg class="ico"><use href="#i-pin"/></svg></span><div><div class="k">Birou</div><div class="v">str. Armenească 25, of. 13<br>mun. Chișinău, <span class="nb">MD-2012</span></div><a class="more" href="#">Deschide în Google Maps<svg class="ico"><use href="#i-ext"/></svg></a></div></div>
+   <div class="item"><span class="badge"><svg class="ico"><use href="#i-clock"/></svg></span><div><div class="k">Program</div><div class="v">Luni – vineri, <span class="nb">09:00 – 18:00</span></div></div></div>
+   <div class="item"><span class="badge"><svg class="ico"><use href="#i-video"/></svg></span><div><div class="k">Consultații</div><div class="v">La birou sau online, în română și engleză</div></div></div>
+   <div class="cta">
+    <a href="tel:+37360395361"><svg class="ico" style="width:18px;height:18px"><use href="#i-phone"/></svg>Sunați</a>
+    <a class="wa" href="#"><svg class="brand"><use href="#b-wa"/></svg>WhatsApp</a>
+   </div>
+  </aside>
+ </div>
+</div>
+</body>
+</html>
