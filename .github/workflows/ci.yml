@@ -35,7 +35,9 @@ jobs:
         if: always()
         with:
           name: e2e-screenshots
-          path: e2e/artifacts/
+          path: |
+            e2e/artifacts/
+            e2e/artifacts/content-review/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()

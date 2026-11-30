@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CollaborationCards from '../CollaborationCards.astro';
 import { getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath, localeUrl } from '../../lib/paths';
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { areasSummaries } = getPageContent(locale);
+const { areasSummaries, collaboration } = getPageContent(locale);
 const path = localizedPath(locale, '/domenii/');
 ---
 
@@ -26,6 +27,12 @@ const path = localizedPath(locale, '/domenii/');
       <p class="lead">{areasSummaries.lead}</p>
     </div>
   </div>
+
+  <section class="band paper2">
+    <div class="wrap">
+      <CollaborationCards content={collaboration} />
+    </div>
+  </section>
 
   <div class="tintband">
     <div class="wrap" style="padding-bottom: 72px">
@@ -59,7 +66,6 @@ const path = localizedPath(locale, '/domenii/');
 </BaseLayout>
 
 <script>
-  const params = new URLSearchParams(location.search);
   const hashArea = location.hash.slice(1);
   if (hashArea) {
     document.getElementById(hashArea)?.scrollIntoView();

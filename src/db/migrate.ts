@@ -84,7 +84,17 @@ export function runMigrations() {
   const row = db.prepare('SELECT version FROM schema_migrations WHERE id = 1').get() as
     | { version: number }
     | undefined;
+  let version = row?.version ?? 0;
   if (!row) {
     db.prepare('INSERT INTO schema_migrations (id, version) VALUES (1, 1)').run();
+    version = 1;
+  }
+  if (version < 2) {
+    db.prepare("UPDATE posts SET category = 'civil' WHERE category = 'succesiuni'").run();
+    const cols = db.prepare('PRAGMA table_info(messages)').all() as { name: string }[];
+    if (!cols.some((c) => c.name === 'interest')) {
+      db.exec('ALTER TABLE messages ADD COLUMN interest TEXT');
+    }
+    db.prepare('UPDATE schema_migrations SET version = 2 WHERE id = 1').run();
   }
 }

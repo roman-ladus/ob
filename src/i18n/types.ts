@@ -17,9 +17,18 @@ export type AboutContent = {
   lead: string;
   quote: string;
   paragraphs: string[];
-  careerNote: string;
+  timelineTitle: string;
+  timeline: { when: string; text: string }[];
   principlesTitle: string;
   principles: { title: string; text: string }[];
+};
+
+export type CollaborationOption = { id: string; title: string; text: string };
+
+export type CollaborationContent = {
+  title: string;
+  feeNote: string;
+  options: CollaborationOption[];
 };
 
 export type AreasSummaries = {
@@ -32,6 +41,7 @@ export type AreasSummaries = {
 
 export type LocalePageContent = {
   aboutContent: AboutContent;
+  collaboration: CollaborationContent;
   contactFaq: { q: string; a: string }[];
   homeSteps: HomeStep[];
   areasSummaries: AreasSummaries;
@@ -57,6 +67,7 @@ export type UiStrings = {
   home: {
     role: string;
     intro: string;
+    collaborationTitle?: string;
     areasTitle: string;
     areasLead: string;
     stepsTitle: string;
@@ -104,7 +115,11 @@ export type UiStrings = {
     office?: string;
     hours?: string;
     areaOther?: string;
-    demoNote?: string;
+    interest?: string;
+    interestPlaceholder?: string;
+    mapLink?: string;
+    whatsappLink?: string;
+    whatsappFabLabel?: string;
     errors: Record<string, string>;
     faqTitle: string;
     faq: { q: string; a: string }[];

@@ -103,9 +103,10 @@ const langCodes: Record<Locale, string> = { ro: 'RO', ru: 'RU', en: 'EN' };
   const nav = document.getElementById('nav');
   const menuBtn = document.getElementById('menuBtn');
 
-  function setMenuOpen(open) {
+  function setMenuOpen(open: boolean) {
     nav?.classList.toggle('open', open);
     header?.classList.toggle('menu-open', open);
+    document.body.classList.toggle('nav-open', open);
     menuBtn?.setAttribute('aria-expanded', String(open));
   }
 

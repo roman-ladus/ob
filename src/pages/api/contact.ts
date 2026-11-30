@@ -11,6 +11,7 @@ const bodySchema = z.object({
   phone: z.string().max(40).optional().default(''),
   email: z.string().email().max(160),
   area: z.string().max(120).optional().default(''),
+  interest: z.string().max(120).optional().default(''),
   message: z.string().min(10).max(8000),
   consent: z.literal(true),
   company: z.string().optional().default(''),
@@ -43,13 +44,14 @@ export const POST: APIRoute = async (context) => {
     return json({ ok: true });
   }
 
-  const { name, phone, email, area, message, lang } = parsed.data;
+  const { name, phone, email, area, interest, message, lang } = parsed.data;
   const db = getDb();
   await db.insert(messages).values({
     name: name.trim(),
     email: email.trim(),
     phone: phone.trim() || null,
     area: area.trim() || null,
+    interest: interest.trim() || null,
     body: message.trim(),
     lang,
     createdAt: new Date(),

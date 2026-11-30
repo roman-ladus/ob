@@ -1,0 +1,24 @@
+---
+import type { CollaborationContent } from '../i18n/types';
+
+interface Props {
+  content: CollaborationContent;
+}
+
+const { content } = Astro.props;
+---
+
+<div class="collab">
+  <h2 class="collab-title">{content.title}</h2>
+  <div class="grid4 collab-grid">
+    {
+      content.options.map((opt) => (
+        <div class="cell">
+          <h3>{opt.title}</h3>
+          <p>{opt.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="collab-note muted">{content.feeNote}</p>
+</div>

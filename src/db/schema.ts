@@ -87,6 +87,7 @@ export const messages = sqliteTable('messages', {
   email: text('email').notNull(),
   phone: text('phone'),
   area: text('area'),
+  interest: text('interest'),
   body: text('body').notNull(),
   lang: text('lang').notNull(),
   createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),

@@ -1,10 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { site } from '../../data/site';
+import WhatsAppInlineLink from '../WhatsAppInlineLink.astro';
+import {
+  site,
+  siteAddress,
+  siteHours,
+  sitePhoneDisplay,
+} from '../../data/site';
 import { getStrings, getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath } from '../../lib/paths';
 import { url } from '../../lib/url';
+import { whatsappUrl } from '../../lib/whatsapp';
 
 interface Props {
   locale: Locale;
@@ -12,10 +19,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = getStrings(locale);
-const { areasSummaries, contactFaq } = getPageContent(locale);
+const { areasSummaries, contactFaq, collaboration } = getPageContent(locale);
 const path = localizedPath(locale, '/contact/');
 const errorsJson = JSON.stringify(s.contact.errors);
 const apiUrl = url('/api/contact');
+const phoneDisplay = sitePhoneDisplay(locale);
+const address = siteAddress(locale);
+const hours = siteHours(locale);
+const waHref = whatsappUrl(locale);
 ---
 
 <BaseLayout
@@ -60,13 +71,26 @@ const apiUrl = url('/api/contact');
               <span class="err" data-for="c-email"></span>
             </div>
             <div class="f">
-              <label for="c-area">{s.contact.area}</label>
-              <select id="c-area" name="area">
-                <option value="">{s.contact.areaPlaceholder}</option>
-                {areasSummaries.areas.map((a) => <option value={a.title}>{a.title}</option>)}
-                <option value={s.contact.areaOther ?? 'Altceva'}>{s.contact.areaOther ?? 'Altceva'}</option>
+              <label for="c-interest">{s.contact.interest}</label>
+              <select id="c-interest" name="interest">
+                <option value="">{s.contact.interestPlaceholder}</option>
+                {
+                  collaboration.options.map((opt) => (
+                    <option value={opt.title}>{opt.title}</option>
+                  ))
+                }
               </select>
             </div>
+          </div>
+          <div class="f">
+            <label for="c-area">{s.contact.area}</label>
+            <select id="c-area" name="area">
+              <option value="">{s.contact.areaPlaceholder}</option>
+              {areasSummaries.areas.map((a) => <option value={a.title}>{a.title}</option>)}
+              <option value={s.contact.areaOther ?? 'Altceva'}>
+                {s.contact.areaOther ?? 'Altceva'}
+              </option>
+            </select>
           </div>
           <div class="f">
             <label for="c-msg">{s.contact.message}</label>
@@ -84,19 +108,47 @@ const apiUrl = url('/api/contact');
       <aside class="card">
         <dl>
           <div>
-            <dt>{s.contact.phone}</dt><dd>{site.phone}</dd>
+            <dt>{s.contact.phone}</dt>
+            <dd>
+              <a class="link" href={`tel:${site.phoneTel}`}>{phoneDisplay}</a>
+            </dd>
+          </div>
+          {
+            site.email && (
+              <div>
+                <dt>{s.contact.email}</dt>
+                <dd>
+                  <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>{s.contact.office ?? 'Birou'}</dt>
+            <dd>
+              {address}
+              <a
+                class="link small"
+                style="display: block; margin-top: 8px"
+                href={site.mapSearchUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                {s.contact.mapLink}
+              </a>
+            </dd>
           </div>
           <div>
-            <dt>{s.contact.email}</dt><dd>{site.email}</dd>
+            <dt>{s.contact.hours ?? 'Program'}</dt>
+            <dd>{hours}</dd>
           </div>
           <div>
-            <dt>{s.contact.office ?? 'Birou'}</dt><dd>{site.address}</dd>
-          </div>
-          <div>
-            <dt>{s.contact.hours ?? 'Program'}</dt><dd>{site.hours}</dd>
+            <dt>WhatsApp</dt>
+            <dd>
+              <WhatsAppInlineLink href={waHref} label={s.contact.whatsappLink ?? 'WhatsApp'} />
+            </dd>
           </div>
         </dl>
-        <p class="ph">{site.contactNote}</p>
       </aside>
     </div>
   </section>
@@ -127,7 +179,8 @@ const apiUrl = url('/api/contact');
     successBody: s.contact.successBody,
     failTitle: s.contact.failTitle,
     failBody: s.contact.failBody ?? '',
-    phone: site.phone,
+    phoneDisplay,
+    phoneTel: site.phoneTel,
   }}
 >
   const ERR = JSON.parse(errorsJson);
@@ -172,6 +225,7 @@ const apiUrl = url('/api/contact');
       name: v('c-name'),
       phone: v('c-phone'),
       email: v('c-email'),
+      interest: v('c-interest'),
       area: v('c-area'),
       message: v('c-msg'),
       consent: true,
@@ -190,8 +244,7 @@ const apiUrl = url('/api/contact');
       const firstName = esc(payload.name.split(' ')[0]);
       document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(successTitle)}, ${firstName}.</h3><p style="margin:0">${esc(successBody)}</p></div>`;
     } catch {
-      const tel = phone.replace(/\s/g, '');
-      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${tel}">${esc(phone)}</a>.</p></div>`;
+      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${phoneTel}">${esc(phoneDisplay)}</a>.</p></div>`;
     }
   });
 </script>

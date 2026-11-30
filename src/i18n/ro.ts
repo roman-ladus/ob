@@ -26,7 +26,7 @@ const homeSteps = [
 const contactFaq = [
   {
     q: 'Cât costă o consultație?',
-    a: 'Onorariul pentru consultația inițială se comunică la programare. Pentru dosarele care continuă, onorariul se stabilește în scris, în contractul de asistență juridică, înainte de începerea lucrului.',
+    a: 'Onorariul se stabilește individual, în funcție de complexitatea situației, și vă este comunicat înainte de începerea lucrului. Pentru companii sunt disponibile și abonamente lunare.',
   },
   {
     q: 'Ce documente să aduc la prima întâlnire?',
@@ -34,21 +34,58 @@ const contactFaq = [
   },
   {
     q: 'Oferiți consultații online?',
-    a: 'Da. Consultațiile se pot desfășura prin apel video, iar documentele se pot transmite în prealabil prin e-mail.',
+    a: 'Da. Consultațiile se pot desfășura prin apel video, iar documentele se pot transmite în prealabil.',
   },
   {
     q: 'În ce limbi pot fi consultat(ă)?',
-    a: 'În limba română și în limba rusă.',
+    a: 'În limba română și în limba engleză.',
   },
 ];
 
+const collaboration = {
+  title: 'Forme de colaborare',
+  feeNote:
+    'Onorariul se stabilește individual, în funcție de complexitatea situației, și vă este comunicat înainte de începerea lucrului.',
+  options: [
+    {
+      id: 'consultatie',
+      title: 'Consultanță juridică',
+      text: 'Analiza situației dumneavoastră și explicarea clară a opțiunilor legale, la birou sau online.',
+    },
+    {
+      id: 'abonament',
+      title: 'Abonament juridic',
+      text: 'Asistență juridică lunară pentru companii, adaptată nevoilor activității lor.',
+    },
+    {
+      id: 'reprezentare',
+      title: 'Reprezentare și asistență juridică',
+      text: 'Reprezentare în fața instanțelor de judecată, a autorităților publice și în negocieri.',
+    },
+  ],
+};
+
 const areasSummaries = {
   metaDescription:
-    'Asistență juridică, redactare de acte și reprezentare în fața instanțelor de judecată, a notarilor și a autorităților publice din Republica Moldova.',
+    'Consultanță, asistență și reprezentare juridică în drept civil, dreptul familiei, dreptul muncii, afaceri, imobiliare, protecția datelor, proprietate intelectuală și drept contravențional.',
   title: 'Domenii de practică',
-  lead: 'Asistență juridică, redactare de acte și reprezentare în fața instanțelor de judecată, a notarilor și a autorităților publice din Republica Moldova.',
+  lead: 'Consultanță, asistență și reprezentare juridică pentru persoane fizice și companii, în domeniile de mai jos.',
   requestConsultation: 'Solicită o consultație',
   areas: [
+    {
+      id: 'civil',
+      title: 'Drept civil',
+      summary:
+        'Contracte, obligații, recuperarea datoriilor, despăgubiri și litigii civile.',
+      items: [
+        'Redactarea și analiza contractelor',
+        'Recuperarea creanțelor',
+        'Acțiuni în despăgubire',
+        'Notificări și somații',
+        'Litigii civile',
+        'Reprezentare în instanță',
+      ],
+    },
     {
       id: 'familie',
       title: 'Dreptul familiei',
@@ -64,31 +101,29 @@ const areasSummaries = {
       ],
     },
     {
-      id: 'succesiuni',
-      title: 'Succesiuni',
-      summary:
-        'Acceptarea moștenirii, testamente, repunerea în termen, împărțirea masei succesorale.',
+      id: 'munca',
+      title: 'Dreptul muncii',
+      summary: 'Contestarea concedierii, salarii neachitate, contracte individuale de muncă.',
       items: [
-        'Consultanță la deschiderea succesiunii',
-        'Redactarea testamentelor',
-        'Repunerea în termenul de acceptare',
-        'Împărțirea moștenirii între moștenitori',
-        'Contestarea testamentelor',
-        'Litigii între moștenitori',
+        'Contestarea concedierii',
+        'Recuperarea salariilor restante',
+        'Redactarea contractelor de muncă',
+        'Regulamente interne pentru angajatori',
+        'Răspunderea materială',
+        'Negocierea încetării raportului de muncă',
       ],
     },
     {
-      id: 'civil',
-      title: 'Drept civil și contracte',
-      summary:
-        'Redactarea și verificarea contractelor, recuperarea datoriilor, despăgubiri.',
+      id: 'afaceri',
+      title: 'Consultanță pentru afaceri',
+      summary: 'Înființarea societăților, contracte comerciale, asistență juridică permanentă.',
       items: [
-        'Redactarea și analiza contractelor',
-        'Recuperarea creanțelor',
-        'Acțiuni în despăgubire',
-        'Contracte de împrumut și garanții',
-        'Notificări și somații',
-        'Reprezentare în litigii civile',
+        'Înființarea și modificarea SRL-urilor',
+        'Contracte comerciale',
+        'Asistență juridică lunară',
+        'Relații cu partenerii și furnizorii',
+        'Recuperarea creanțelor comerciale',
+        'Conformitate și documente interne',
       ],
     },
     {
@@ -106,31 +141,44 @@ const areasSummaries = {
       ],
     },
     {
-      id: 'munca',
-      title: 'Dreptul muncii',
+      id: 'date-personale',
+      title: 'Protecția datelor cu caracter personal',
       summary:
-        'Contestarea concedierii, salarii neachitate, contracte individuale de muncă.',
+        'Conformitatea cu legislația privind datele personale, pentru companii și persoane fizice.',
       items: [
-        'Contestarea concedierii',
-        'Recuperarea salariilor restante',
-        'Redactarea contractelor de muncă',
-        'Regulamente interne pentru angajatori',
-        'Răspunderea materială',
-        'Negocierea încetării raportului de muncă',
+        'Politici de confidențialitate și note de informare',
+        'Evaluarea conformității prelucrărilor',
+        'Contracte cu persoanele împuternicite',
+        'Răspuns la solicitările persoanelor vizate',
+        'Gestionarea incidentelor de securitate',
+        'Plângeri privind încălcarea drepturilor',
       ],
     },
     {
-      id: 'afaceri',
-      title: 'Consultanță pentru afaceri',
+      id: 'proprietate-intelectuala',
+      title: 'Proprietate intelectuală',
       summary:
-        'Înființarea societăților, contracte comerciale, asistență juridică permanentă.',
+        'Protejarea mărcilor, a drepturilor de autor și a altor drepturi de proprietate intelectuală.',
       items: [
-        'Înființarea și modificarea SRL-urilor',
-        'Contracte comerciale',
-        'Asistență juridică lunară',
-        'Relații cu partenerii și furnizorii',
-        'Recuperarea creanțelor comerciale',
-        'Conformitate și documente interne',
+        'Înregistrarea mărcilor la AGEPI',
+        'Contracte de cesiune și licență',
+        'Drepturi de autor',
+        'Opoziții și contestații',
+        'Apărarea împotriva încălcărilor',
+        'Clauze de proprietate intelectuală în contracte',
+      ],
+    },
+    {
+      id: 'contraventional',
+      title: 'Drept contravențional',
+      summary: 'Contestarea proceselor-verbale și apărarea în cauzele contravenționale.',
+      items: [
+        'Contestarea proceselor-verbale',
+        'Apărare în procedura contravențională',
+        'Reprezentare în instanță',
+        'Sancțiuni în domeniul circulației rutiere',
+        'Respectarea termenelor de contestare',
+        'Încetarea procesului contravențional',
       ],
     },
   ],
@@ -138,18 +186,35 @@ const areasSummaries = {
 
 const aboutContent = {
   metaDescription:
-    'Sunt avocat în Chișinău și lucrez direct cu fiecare client. Nu deleg dosarele și nu promit rezultate pe care legea nu le poate garanta.',
+    'Sunt avocat în Chișinău și ofer consultanță, asistență și reprezentare juridică persoanelor fizice și juridice.',
   title: 'Despre mine',
-  lead: 'Sunt avocat în Chișinău și lucrez direct cu fiecare client. Nu deleg dosarele și nu promit rezultate pe care legea nu le poate garanta.',
+  lead:
+    'Sunt avocat în Chișinău și ofer consultanță, asistență și reprezentare juridică persoanelor fizice și juridice.',
   quote:
-    '„Un client bine informat ia decizii mai bune. Rolul meu este să-i ofer claritate, apoi să-i apăr interesele cu toată rigoarea.”',
+    '„Abordez fiecare cauză printr-o analiză atentă a situației și a prevederilor legale aplicabile, pentru a identifica soluțiile potrivite.”',
   paragraphs: [
-    'Am ales avocatura pentru că dreptul, bine aplicat, schimbă concret viața oamenilor: o moștenire primită la timp, un contract care nu lasă loc de interpretări, un copil care primește întreținerea cuvenită.',
-    'Lucrez cu persoane fizice și cu mici afaceri, iar majoritatea clienților vin prin recomandare. Fiecare dosar primește aceeași atenție, indiferent de mărime, pentru că pentru omul din fața mea este, de cele mai multe ori, cea mai importantă problemă din acel moment.',
-    'Prefer soluțiile negociate atunci când protejează interesul clientului, dar nu evit instanța atunci când ea este calea corectă.',
+    'În perioada 2023–2025 am parcurs stagiul profesional în avocatură, iar din anul 2025 exercit profesia de avocat. Activitatea mea vizează în principal domeniul dreptului civil, dreptul familiei, dreptul muncii, dreptul afacerilor, în care ofer consultanță, asistență și reprezentare juridică.',
+    'Ofer consultații, asistență și reprezentare juridică persoanelor fizice și juridice. Pentru companii, ofer și servicii de asistență juridică în baza unor abonamente lunare, adaptate nevoilor activității lor.',
   ],
-  careerNote:
-    'Secțiunea „Parcurs profesional” (studii, admitere în profesie, experiență) se completează cu datele reale ale doamnei Botnaru.',
+  timelineTitle: 'Parcurs profesional',
+  timeline: [
+    {
+      when: '2025',
+      text: 'Admisă în profesia de avocat · Cabinetul Avocatului Otilia Botnaru',
+    },
+    {
+      when: '2023 – 2025',
+      text: 'Stagiul profesional în avocatură',
+    },
+    {
+      when: '2024',
+      text: 'Master în drept, Universitatea de Stat din Moldova',
+    },
+    {
+      when: '2022',
+      text: 'Licență în drept, Universitatea „Alexandru Ioan Cuza” din Iași',
+    },
+  ],
   principlesTitle: 'Principiile după care lucrez',
   principles: [
     {
@@ -173,6 +238,7 @@ const aboutContent = {
 
 export const roPages: LocalePageContent = {
   aboutContent,
+  collaboration,
   contactFaq: [...contactFaq],
   homeSteps: [...homeSteps],
   areasSummaries,
@@ -194,23 +260,24 @@ export const roStrings: UiStrings = {
   headerCta: 'Programează o consultație',
   footer: {
     tagline:
-      'Avocat în Chișinău. Asistență juridică și reprezentare pentru persoane fizice și mici afaceri.',
+      'Cabinetul Avocatului Otilia Botnaru — consultanță, asistență și reprezentare juridică în Chișinău.',
     pages: 'Pagini',
     contact: 'Contact',
-    legal1: '© 2026 Otilia Botnaru. Toate drepturile rezervate.',
+    legal1: '© 2026 Cabinetul Avocatului Otilia Botnaru. Toate drepturile rezervate.',
     legal2:
       'Informațiile de pe acest site au caracter general și nu constituie consultanță juridică.',
   },
   home: {
     role: 'Cabinet de avocat în Chișinău',
     intro:
-      'Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în afaceri. Vă explic clar opțiunile și vă reprezint ferm, de la prima consultație până la soluția finală.',
+      'Consultanță, asistență și reprezentare juridică pentru persoane fizice și companii. Vă explic clar opțiunile și vă reprezint ferm, de la prima consultație până la soluția finală.',
+    collaborationTitle: 'Forme de colaborare',
     areasTitle: 'Domenii în care vă pot ajuta',
     areasLead:
-      'Fiecare dosar începe cu o întrebare simplă: ce rezultat vă doriți? De acolo construim împreună strategia potrivită.',
+      'Consultanță și reprezentare în drept civil, dreptul familiei, dreptul muncii, afaceri, imobiliare, protecția datelor, proprietate intelectuală și drept contravențional.',
     stepsTitle: 'Cum lucrăm împreună',
     stepsLead:
-      'Un proces clar, fără surprize, în care știți în orice moment ce urmează și cât costă.',
+      'Un proces clar, fără surprize, în care știți în orice moment ce urmează și cum se stabilește onorariul.',
     blogTitle: 'Din blog',
     blogLead:
       'Explicații pe înțelesul tuturor despre situațiile juridice cu care oamenii se confruntă cel mai des.',
@@ -218,12 +285,9 @@ export const roStrings: UiStrings = {
     areaDetails: 'Detalii',
     heroSecondary: 'Domenii de practică',
     facts: [
-      ['Consultații în română și rusă', 'La birou, telefonic sau online'],
-      ['Răspuns în 24 de ore', 'În zilele lucrătoare, la orice solicitare'],
-      [
-        'Confidențialitate deplină',
-        'Secretul profesional protejează tot ce îmi spuneți',
-      ],
+      ['Consultații în română și engleză', 'La birou sau online'],
+      ['Persoane fizice și companii', 'Abonamente lunare pentru companii'],
+      ['Confidențialitate deplină', 'Secretul profesional protejează tot ce îmi spuneți'],
     ],
     steps: [...homeSteps],
   },
@@ -250,26 +314,29 @@ export const roStrings: UiStrings = {
   contact: {
     title: 'Contact',
     lead:
-      'Descrieți pe scurt situația, iar eu revin cu un răspuns în cel mult o zi lucrătoare pentru a stabili o consultație.',
+      'Descrieți pe scurt situația, iar eu revin cu un răspuns pentru a stabili o consultație.',
     name: 'Nume și prenume',
     phone: 'Telefon',
     email: 'E-mail',
     area: 'Domeniu',
     areaPlaceholder: 'Alegeți domeniul',
     areaOther: 'Altceva',
+    interest: 'Ce vă interesează?',
+    interestPlaceholder: 'Alegeți, dacă doriți',
     message: 'Pe scurt, despre situația dumneavoastră',
     consent:
       'Sunt de acord ca datele mele să fie folosite doar pentru a fi contactat(ă) în legătură cu această solicitare.',
     submit: 'Trimite solicitarea',
     successTitle: 'Mulțumesc',
     successBody:
-      'Solicitarea a fost înregistrată. Vă răspund la adresa indicată în cel mult o zi lucrătoare.',
+      'Solicitarea a fost înregistrată. Vă voi contacta folosind datele indicate.',
     failTitle: 'Nu am putut trimite mesajul',
     failBody: 'Încercați din nou sau sunați la telefonul cabinetului.',
-    demoNote:
-      'Demonstrație: formularul va fi conectat la e-mailul cabinetului la lansare.',
     office: 'Birou',
     hours: 'Program',
+    mapLink: 'Deschide în Google Maps',
+    whatsappLink: 'Scrieți pe WhatsApp',
+    whatsappFabLabel: 'Scrieți-ne pe WhatsApp',
     errors: {
       'c-name': 'Introduceți numele.',
       'c-email':
@@ -283,7 +350,7 @@ export const roStrings: UiStrings = {
   meta: {
     siteTitle: 'Otilia Botnaru',
     homeDesc:
-      'Asistență juridică atentă și discretă în dreptul civil, al familiei, al muncii și în afaceri. Cabinet de avocat în Chișinău.',
+      'Consultanță, asistență și reprezentare juridică pentru persoane fizice și companii. Cabinet de avocat în Chișinău.',
   },
   notFound: {
     title: 'Pagina nu a fost găsită',

@@ -12,7 +12,7 @@ Acest ghid este pentru **doamna Otilia Botnaru** și colegii care publică artic
 ## Publicarea unui articol din Word
 
 1. Din meniu, apăsați **„Articol nou”** (sau **Articole → Articol nou**).
-2. Alegeți **categoria** (Familie, Succesiuni etc.) și data.
+2. Alegeți **categoria** (Drept civil, Dreptul familiei, Dreptul muncii, Consultanță pentru afaceri, Imobiliare, Protecția datelor cu caracter personal, Proprietate intelectuală, Drept contravențional) și data.
 3. Pentru fiecare limbă (RO / RU / EN):
    - Trageți fișierul **.docx** în zona marcată **sau** faceți clic și alegeți fișierul.
    - Dacă aveți nevoie de structură clară, descărcați **„Descarcă modelul Word”** de lângă zonă.
