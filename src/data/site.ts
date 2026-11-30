@@ -15,14 +15,14 @@ export const site = {
   /** Set when the domain e-mail is ready; omit from UI and JSON-LD when empty. */
   email: undefined as string | undefined,
   hoursByLocale: {
-    ro: 'Luni – vineri, 09:00 – 18:00',
-    ru: 'Пн–Пт, 09:00–18:00',
-    en: 'Mon–Fri, 09:00–18:00',
+    ro: 'Luni \u2013 vineri, 09:00 \u2013 18:00',
+    ru: 'Пн \u2013 Пт, 09:00 \u2013 18:00',
+    en: 'Mon \u2013 Fri, 09:00 \u2013 18:00',
   } satisfies Record<Locale, string>,
   hoursPartsByLocale: {
-    ro: { days: 'Luni – vineri,', time: '09:00 – 18:00' },
-    ru: { days: 'Пн–Пт,', time: '09:00–18:00' },
-    en: { days: 'Mon–Fri,', time: '09:00–18:00' },
+    ro: { days: 'Luni \u2013 vineri,', time: '09:00 \u2013 18:00' },
+    ru: { days: 'Пн \u2013 Пт,', time: '09:00 \u2013 18:00' },
+    en: { days: 'Mon \u2013 Fri,', time: '09:00 \u2013 18:00' },
   } satisfies Record<Locale, { days: string; time: string }>,
   addressByLocale: {
     ro: 'str. Armenească 25, of. 13, MD-2012, mun. Chișinău',

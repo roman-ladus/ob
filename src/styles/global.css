@@ -1582,6 +1582,12 @@ summary {
   align-items: start;
 }
 
+@media (min-width: 901px) {
+  .contact-layout {
+    align-items: stretch;
+  }
+}
+
 @media (max-width: 900px) {
   .contact-layout {
     grid-template-columns: 1fr;
@@ -1773,6 +1779,19 @@ summary {
   padding: clamp(24px, 4vw, 36px);
 }
 
+@media (min-width: 901px) {
+  .contact-form-card,
+  .contact-details {
+    align-self: stretch;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+}
+
 .contact-details h2 {
   font-size: 20px;
   font-weight: 500;
@@ -1861,6 +1880,13 @@ summary {
   margin-top: 24px;
 }
 
+@media (min-width: 901px) {
+  .contact-cta {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+}
+
 .contact-cta a {
   display: inline-flex;
   align-items: center;
@@ -1874,24 +1900,25 @@ summary {
   background: #fff;
 }
 
-.contact-cta-call:hover {
+.contact-cta a.contact-cta-call:hover {
   background: var(--ink);
   color: #fff;
 }
 
-.contact-cta-call:hover .ico {
+.contact-cta a.contact-cta-call:hover .ico {
   stroke: currentColor;
 }
 
-.contact-cta-wa {
+.contact-cta a.contact-cta-wa {
   border-color: var(--wa);
   color: #fff;
   background: var(--wa);
 }
 
-.contact-cta-wa:hover {
+.contact-cta a.contact-cta-wa:hover {
   background: #178c46;
   border-color: #178c46;
+  color: #fff;
 }
 
 .contact-wa-glyph {

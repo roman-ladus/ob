@@ -19,6 +19,18 @@ for (const route of ['/contact/', '/en/contact/'] as const) {
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('.contact-form-card')).toBeVisible();
       await expect(page.locator('.contact-details')).toBeVisible();
+
+      const formBox = await page.locator('.contact-form-card').boundingBox();
+      const detailsBox = await page.locator('.contact-details').boundingBox();
+      expect(formBox).toBeTruthy();
+      expect(detailsBox).toBeTruthy();
+      expect(Math.abs(formBox!.height - detailsBox!.height)).toBeLessThanOrEqual(1);
+
+      const waBg = await page.locator('.contact-cta-wa').evaluate((el) =>
+        window.getComputedStyle(el).backgroundColor,
+      );
+      expect(waBg).toBe('rgb(31, 168, 85)');
+
       await page.screenshot({
         path: path.join(OUT, `${slug}-section-1366.png`),
         fullPage: true,

@@ -16,6 +16,7 @@ export function legalServiceJsonLd(): Record<string, unknown> {
     },
     areaServed: site.country,
     knowsLanguage: ['ro', 'en'],
+    openingHours: site.hoursByLocale.ro,
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
