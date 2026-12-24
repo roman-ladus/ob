@@ -1,8 +1,11 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
 import { DATA_DIR } from '../db/client';
+
+async function getSharp() {
+  return (await import('sharp')).default;
+}
 
 const WIDTHS = [640, 1280, 1920] as const;
 const OG_W = 1200;
@@ -67,6 +70,7 @@ export async function processCoverBuffer(
     throw new Error('Fișierul este prea mare (max. 15 MB).');
   }
 
+  const sharp = await getSharp();
   let pipeline = sharp(input, { failOn: 'none' }).rotate();
   const meta = await pipeline.metadata();
   const w = meta.width ?? 0;

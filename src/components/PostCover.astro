@@ -40,7 +40,7 @@ const sizes =
         </div>
       </figure>
     ) : (
-      <div class="photo post-cover-card">
+      <div class="cover photo post-cover-card">
         <img
           src={coverPublicPath(post.id, post.coverHash!, 640)}
           srcset={coverSrcSet(post.id, post.coverHash!)}
@@ -55,6 +55,6 @@ const sizes =
       </div>
     )
   ) : variant === 'card' ? (
-    <TypographicCover categoryLabel={post.categoryLabel} title={post.title} />
+    <TypographicCover categoryLabel={post.categoryLabel} />
   ) : null
 }

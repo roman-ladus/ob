@@ -8,6 +8,7 @@ import { slugifyTitle } from '../../../../../lib/slug';
 import { guardOrigin, json, jsonError, requireUser } from '../../../../../lib/admin';
 import { loadEnv } from '../../../../../lib/env';
 import { deleteImagesOnlyIn } from '../../../../../lib/translation-assets';
+import { wordCountFromHtml } from '../../../../../lib/word-count';
 
 const schema = z.object({
   lang: z.enum(['ro', 'ru', 'en']),
@@ -20,8 +21,7 @@ const schema = z.object({
 });
 
 function wordCount(html: string): number {
-  const plain = html.replace(/<[^>]+>/g, ' ');
-  return plain.split(/\s+/).filter(Boolean).length;
+  return wordCountFromHtml(html);
 }
 
 export const PUT: APIRoute = async (context) => {

@@ -97,15 +97,13 @@ const jsonLd = legalServiceJsonLd();
         sizes="(max-width: 860px) 100vw, 50vw"
       />
       <div>
-        <div class="head" style="margin-bottom: 0">
-          <h2>{s.home.stepsTitle}</h2>
-          <p class="lead">{s.home.stepsLead}</p>
-        </div>
-        <div class="steps steps-compact">
+        <h2>{s.home.stepsTitle}</h2>
+        <p class="lead">{s.home.stepsLead}</p>
+        <div class="steps">
           {
-            pages.homeSteps.map((step) => (
+            pages.homeSteps.map((step, i) => (
               <div class="step">
-                <span class="n">{step.n}</span>
+                <span class="n">{i + 1}</span>
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>

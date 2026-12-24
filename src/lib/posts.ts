@@ -111,5 +111,5 @@ export async function getAlternateTranslations(postId: number) {
 }
 
 export function readingMinutes(wordCount: number): number {
-  return Math.max(1, Math.round(wordCount / 200));
+  return Math.max(1, Math.ceil(wordCount / 200));
 }

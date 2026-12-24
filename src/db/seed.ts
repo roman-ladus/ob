@@ -7,6 +7,7 @@ import { posts, translations } from './schema';
 import { categoryIdFromLegacy } from '../data/categories-db';
 import { sanitizeArticleHtml } from '../lib/sanitize';
 import { slugifyTitle } from '../lib/slug';
+import { wordCountFromHtml } from '../lib/word-count';
 
 const LEGACY_DIR = path.join(
   process.cwd(),
@@ -47,7 +48,7 @@ export async function seedFromMarkdownIfEmpty() {
     const date = new Date(`${meta.date ?? '2026-01-01'}T12:00:00`);
     const excerpt = meta.excerpt ?? '';
     const html = sanitizeArticleHtml(marked.parse(body) as string);
-    const wc = body.split(/\s+/).filter(Boolean).length;
+    const wc = wordCountFromHtml(html);
     const now = new Date();
 
     const [post] = await db

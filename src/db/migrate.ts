@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getSqlite, DATA_DIR } from './client';
 import { CATEGORY_IDS } from '../data/categories-db';
+import { wordCountFromHtml } from '../lib/word-count';
 
 const MIGRATION_SQL = `
 CREATE TABLE IF NOT EXISTS users (
@@ -136,5 +137,17 @@ export function runMigrations() {
       );
     }
     db.prepare('UPDATE schema_migrations SET version = 4 WHERE id = 1').run();
+    version = 4;
+  }
+  if (version < 5) {
+    const rows = db.prepare('SELECT id, html FROM translations').all() as {
+      id: number;
+      html: string;
+    }[];
+    const upd = db.prepare('UPDATE translations SET word_count = ? WHERE id = ?');
+    for (const row of rows) {
+      upd.run(wordCountFromHtml(row.html), row.id);
+    }
+    db.prepare('UPDATE schema_migrations SET version = 5 WHERE id = 1').run();
   }
 }

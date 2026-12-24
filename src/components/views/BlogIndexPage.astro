@@ -4,7 +4,7 @@ import PostCard from '../PostCard.astro';
 import PostCover from '../PostCover.astro';
 import { coverPublicPath, coverSrcSet } from '../../lib/cover-image';
 import { allCategories } from '../../data/categories-db';
-import { formatDate, getStrings } from '../../i18n';
+import { formatDateShort, getStrings } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath, localeUrl } from '../../lib/paths';
 import { listPublishedForLang, readingMinutes } from '../../lib/posts';
@@ -28,6 +28,8 @@ const index = posts.map((p) => ({
   date: p.publishedAt ? p.publishedAt.toISOString().slice(0, 10) : '',
   minutes: readingMinutes(p.wordCount),
   href: localeUrl(locale, `/blog/${p.slug}/`),
+  hasCover: Boolean(p.coverHash && p.coverAlt?.trim()),
+  dateShort: p.publishedAt ? formatDateShort(p.publishedAt, locale) : '',
   cover:
     p.coverHash && p.coverAlt?.trim()
       ? {
@@ -84,13 +86,23 @@ const indexJson = JSON.stringify(index);
               <div>
                 <div class="post">
                   <div class="meta" style="margin: 0 0 16px">
-                    <span>{posts[0].categoryLabel}</span>
-                    {posts[0].publishedAt && (
-                      <span>{formatDate(posts[0].publishedAt, locale)}</span>
+                    {posts[0].coverHash && posts[0].coverAlt?.trim() ? (
+                      <>
+                        <span>{posts[0].categoryLabel}</span>
+                        {posts[0].publishedAt && (
+                          <span>{formatDateShort(posts[0].publishedAt, locale)}</span>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        {posts[0].publishedAt && (
+                          <span>{formatDateShort(posts[0].publishedAt, locale)}</span>
+                        )}
+                        <span>
+                          {readingMinutes(posts[0].wordCount)} {s.blog.minRead}
+                        </span>
+                      </>
                     )}
-                    <span>
-                      {readingMinutes(posts[0].wordCount)} {s.blog.minRead}
-                    </span>
                   </div>
                 </div>
                 <h2>{posts[0].title}</h2>
@@ -118,7 +130,6 @@ const indexJson = JSON.stringify(index);
     emptyMsg: s.blog.empty,
     readMore: s.blog.readMore,
     minRead: s.blog.minRead,
-    locale,
   }}
 >
   const POSTS = JSON.parse(indexJson);
@@ -126,15 +137,6 @@ const indexJson = JSON.stringify(index);
   const toolsEl = document.getElementById('blog-tools');
   let cat = 'all';
   let q = '';
-
-  const fdate = (d) => {
-    if (!d) return '';
-    const x = new Date(d + 'T12:00');
-    return new Intl.DateTimeFormat(
-      locale === 'ru' ? 'ru-RU' : locale === 'en' ? 'en-GB' : 'ro-MD',
-      { day: 'numeric', month: 'long', year: 'numeric' },
-    ).format(x);
-  };
 
   const esc = (v) =>
     String(v ?? '')
@@ -145,13 +147,20 @@ const indexJson = JSON.stringify(index);
 
   const coverTop = (p) => {
     if (p.cover) {
-      return `<div class="photo post-cover-card"><img src="${esc(p.cover.src)}" srcset="${esc(p.cover.srcset)}" sizes="(max-width: 600px) 100vw, 50vw" alt="${esc(p.cover.alt)}" loading="lazy" decoding="async" style="object-position:${esc(p.cover.pos)}" width="640" height="360" /></div>`;
+      return `<div class="cover photo post-cover-card"><img src="${esc(p.cover.src)}" srcset="${esc(p.cover.srcset)}" sizes="(max-width: 600px) 100vw, 50vw" alt="${esc(p.cover.alt)}" loading="lazy" decoding="async" style="object-position:${esc(p.cover.pos)}" width="640" height="360" /></div>`;
     }
-    return `<div class="tcover" aria-hidden="true"><span class="tcover-cat">${esc(p.categoryLabel)}</span><span class="tcover-big">${esc(p.title)}</span><span class="tcover-mk">OB</span></div>`;
+    return `<div class="tcover" aria-hidden="true"><span class="big">${esc(p.categoryLabel)}</span><span class="mk">OB</span></div>`;
+  };
+
+  const cardMeta = (p) => {
+    if (p.hasCover) {
+      return `<div class="meta"><span>${esc(p.categoryLabel)}</span>${p.dateShort ? `<span>${esc(p.dateShort)}</span>` : ''}</div>`;
+    }
+    return `<div class="meta">${p.dateShort ? `<span>${esc(p.dateShort)}</span>` : ''}<span>${p.minutes} ${esc(minRead)}</span></div>`;
   };
 
   const postCard = (p) =>
-    `<a class="post" href="${esc(p.href)}">${coverTop(p)}<div class="post-in"><div class="meta"><span>${esc(p.categoryLabel)}</span>${p.date ? `<span>${fdate(p.date)}</span>` : ''}<span>${p.minutes} ${esc(minRead)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="more">${esc(readMore)}</span></div></a>`;
+    `<a class="post" href="${esc(p.href)}">${coverTop(p)}<div class="in">${cardMeta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><span class="more">${esc(readMore)}</span></div></a>`;
 
   function render() {
     toolsEl.querySelectorAll('[data-cat]').forEach((b) => {
@@ -175,7 +184,7 @@ const indexJson = JSON.stringify(index);
 
     const [first, ...rest] = f;
     listEl.innerHTML =
-      `<a class="feature" href="${esc(first.href)}">${coverTop(first)}<div><div class="post"><div class="meta" style="margin:0 0 16px"><span>${esc(first.categoryLabel)}</span>${first.date ? `<span>${fdate(first.date)}</span>` : ''}<span>${first.minutes} ${esc(minRead)}</span></div></div><h2>${esc(first.title)}</h2></div><div><p>${esc(first.excerpt)}</p><span class="link">${esc(readMore)}</span></div></a>` +
+      `<a class="feature" href="${esc(first.href)}">${coverTop(first)}<div><div class="post">${cardMeta(first).replace('class="meta"', 'class="meta" style="margin:0 0 16px"')}</div><h2>${esc(first.title)}</h2></div><div><p>${esc(first.excerpt)}</p><span class="link">${esc(readMore)}</span></div></a>` +
       `<div class="posts">${rest.map(postCard).join('')}</div>`;
   }
 

@@ -8,6 +8,7 @@ import { sanitizeArticleHtml } from './sanitize';
 import { slugifyTitle } from './slug';
 import { detectLanguage } from './lang-detect';
 import { decodeHtmlEntities } from './html-entities';
+import { wordCountFromHtml } from './word-count';
 
 export type DocxConversion = {
   title: string;
@@ -62,8 +63,7 @@ function excerptFromText(text: string, max = 220): string {
 }
 
 function wordCount(html: string): number {
-  const plain = html.replace(/<[^>]+>/g, ' ');
-  return plain.split(/\s+/).filter(Boolean).length;
+  return wordCountFromHtml(html);
 }
 
 export async function convertDocxBuffer(
@@ -143,7 +143,7 @@ export async function convertDocxBuffer(
   const fp = firstParagraphText(body);
   const excerpt = decodeHtmlEntities(excerptFromText(fp || title));
   const html = sanitizeArticleHtml(body, siteHost);
-  const readingMinutes = Math.max(1, Math.round(wc / 200));
+  const readingMinutes = Math.max(1, Math.ceil(wc / 200));
   const slug = slugifyTitle(title);
 
   return {
