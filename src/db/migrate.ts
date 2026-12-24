@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getSqlite, DATA_DIR } from './client';
+import { CATEGORY_IDS } from '../data/categories-db';
 
 const MIGRATION_SQL = `
 CREATE TABLE IF NOT EXISTS users (
@@ -77,6 +78,17 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 );
 `;
 
+/** Map post categories outside CATEGORY_IDS to civil (logs count). */
+export function normalizeInvalidPostCategories(db: ReturnType<typeof getSqlite>): number {
+  const placeholders = CATEGORY_IDS.map(() => '?').join(', ');
+  const info = db
+    .prepare(
+      `UPDATE posts SET category = 'civil' WHERE category NOT IN (${placeholders})`,
+    )
+    .run(...CATEGORY_IDS);
+  return info.changes;
+}
+
 export function runMigrations() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   const db = getSqlite();
@@ -96,5 +108,33 @@ export function runMigrations() {
       db.exec('ALTER TABLE messages ADD COLUMN interest TEXT');
     }
     db.prepare('UPDATE schema_migrations SET version = 2 WHERE id = 1').run();
+    version = 2;
+  }
+  if (version < 3) {
+    const postCols = db.prepare('PRAGMA table_info(posts)').all() as { name: string }[];
+    if (!postCols.some((c) => c.name === 'cover_hash')) {
+      db.exec('ALTER TABLE posts ADD COLUMN cover_hash TEXT');
+    }
+    if (!postCols.some((c) => c.name === 'focal_x')) {
+      db.exec('ALTER TABLE posts ADD COLUMN focal_x INTEGER NOT NULL DEFAULT 50');
+    }
+    if (!postCols.some((c) => c.name === 'focal_y')) {
+      db.exec('ALTER TABLE posts ADD COLUMN focal_y INTEGER NOT NULL DEFAULT 50');
+    }
+    const trCols = db.prepare('PRAGMA table_info(translations)').all() as { name: string }[];
+    if (!trCols.some((c) => c.name === 'cover_alt')) {
+      db.exec('ALTER TABLE translations ADD COLUMN cover_alt TEXT');
+    }
+    db.prepare('UPDATE schema_migrations SET version = 3 WHERE id = 1').run();
+    version = 3;
+  }
+  if (version < 4) {
+    const changed = normalizeInvalidPostCategories(db);
+    if (changed > 0) {
+      console.warn(
+        `[migrate] Normalized ${changed} post row(s) with unknown category to "civil".`,
+      );
+    }
+    db.prepare('UPDATE schema_migrations SET version = 4 WHERE id = 1').run();
   }
 }

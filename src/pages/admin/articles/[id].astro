@@ -26,21 +26,45 @@ const pubDate = post.publishedAt
   ? post.publishedAt.toISOString().slice(0, 10)
   : new Date().toISOString().slice(0, 10);
 
+const mapInitial = (t: (typeof trs)[0] | undefined) =>
+  t
+    ? {
+        lang: t.lang,
+        title: t.title,
+        slug: t.slug,
+        excerpt: t.excerpt,
+        html: t.html,
+        sourceFilename: t.sourceFilename,
+        coverAlt: t.coverAlt ?? '',
+      }
+    : null;
+
 const initial = {
-  ro: byLang.ro ?? null,
-  ru: byLang.ru ?? null,
-  en: byLang.en ?? null,
+  ro: mapInitial(byLang.ro),
+  ru: mapInitial(byLang.ru),
+  en: mapInitial(byLang.en),
 };
 
 const articleLabel = byLang.ro?.title ?? byLang.en?.title ?? byLang.ru?.title ?? `Articol #${id}`;
+
+const coverUrl = post.coverHash
+  ? url(`/uploads/${id}/cover-${post.coverHash}-640.webp`)
+  : '';
 
 const editorData = {
   postId: id,
   postStatus: post.status,
   articleLabel,
   initial,
+  cover: {
+    hash: post.coverHash,
+    focalX: post.focalX,
+    focalY: post.focalY,
+    coverUrl,
+  },
   urls: {
     upload: `${url('/api/admin/upload')}?postId=${id}`,
+    cover: url(`/api/admin/posts/${id}/cover`),
     translation: url(`/api/admin/posts/${id}/translation`),
     posts: url('/api/admin/posts'),
     articles: url('/admin/articles/'),
@@ -76,6 +100,48 @@ const templateUrl = url('/model-articol.docx');
 
     <div class="ed-grid">
       <div>
+        <div class="panel" id="cover-panel">
+          <h2>Imagine de copertă (opțional)</h2>
+          <p class="hint" style="margin-top: 0">
+            Coperta este comună pentru RO, RU și EN. JPEG, PNG, WebP sau HEIC, min. 1200 px lățime.
+          </p>
+          <label class="drop drop-sm" id="cover-drop" for="cover-file">
+            <Icon name="upload" size={22} />
+            <b>Trageți o imagine sau faceți clic</b>
+            <input
+              type="file"
+              id="cover-file"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic"
+            />
+          </label>
+          <p id="cover-empty" class="hint">Nicio copertă încărcată.</p>
+          <div
+            id="cover-preview"
+            class="cover-preview"
+            hidden
+            role="button"
+            tabindex="0"
+            aria-label="Faceți clic pentru a seta punctul focal"
+          >
+            <img id="cover-preview-img" alt="" width="640" height="360" />
+          </div>
+          <p class="hint" id="cover-focal-hint" hidden>
+            Faceți clic pe previzualizare pentru a alege centrul decupajului.
+          </p>
+          <div class="cover-actions" id="cover-actions" hidden>
+            <Button type="button" id="cover-replace">Înlocuiește</Button>
+            <Button type="button" variant="danger" id="cover-remove">Elimină</Button>
+          </div>
+          <Button type="button" id="cover-from-docx" class="is-hidden">
+            Folosește prima imagine din document
+          </Button>
+          <div class="f" style="margin-bottom: 0">
+            <label class="l" for="cover-alt">Descrierea imaginii (text alternativ)</label>
+            <Input id="cover-alt" />
+            <p class="hint">Ce se vede în imagine, pentru cititorii cu deficiențe de vedere.</p>
+          </div>
+        </div>
+
         <div class="panel">
           <h2>Setări</h2>
           <div class="grid2">
@@ -174,6 +240,9 @@ const templateUrl = url('/model-articol.docx');
           <Icon name="down" />
         </button>
         <div class="panel paper">
+          <div id="preview-cover-wrap" class="preview-cover" hidden>
+            <img id="preview-cover-img" alt="" width="640" height="360" />
+          </div>
           <h1 id="preview-title">Fără titlu</h1>
           <div class="pmeta" id="preview-meta"></div>
           <div class="body" id="preview-body">

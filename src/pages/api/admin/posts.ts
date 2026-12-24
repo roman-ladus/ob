@@ -1,6 +1,10 @@
 import type { APIRoute } from 'astro';
+import fs from 'node:fs';
+import path from 'node:path';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { DATA_DIR } from '../../../db/client';
+import { deleteCoverFiles } from '../../../lib/cover-image';
 import { CATEGORY_IDS } from '../../../data/categories-db';
 import { getDb } from '../../../db/client';
 import { posts, translations } from '../../../db/schema';
@@ -12,6 +16,8 @@ const patchSchema = z.object({
   category: z.enum([...CATEGORY_IDS]).optional(),
   status: z.enum(['draft', 'published']).optional(),
   publishedAt: z.union([z.string(), z.null()]).optional(),
+  focalX: z.number().min(0).max(100).optional(),
+  focalY: z.number().min(0).max(100).optional(),
 });
 
 const deleteSchema = z.object({
@@ -44,7 +50,7 @@ export const POST: APIRoute = async (context) => {
   const inserted = await db
     .insert(posts)
     .values({
-      category: 'familie',
+      category: 'civil',
       status: 'draft',
       createdBy: user.id,
       updatedBy: user.id,
@@ -76,7 +82,7 @@ export const PATCH: APIRoute = async (context) => {
   const parsed = patchSchema.safeParse(body);
   if (!parsed.success) return jsonError('Date invalide.', 400);
 
-  const { id, category, status, publishedAt } = parsed.data;
+  const { id, category, status, publishedAt, focalX, focalY } = parsed.data;
   const db = getDb();
   const existing = (await db.select().from(posts).where(eq(posts.id, id)).limit(1))[0];
   if (!existing) return jsonError('Articol negăsit.', 404);
@@ -112,6 +118,8 @@ export const PATCH: APIRoute = async (context) => {
       category: category ?? existing.category,
       status: status ?? existing.status,
       publishedAt: pub,
+      focalX: focalX ?? existing.focalX,
+      focalY: focalY ?? existing.focalY,
       updatedBy: user.id,
       updatedAt: now,
     })
@@ -137,6 +145,15 @@ export const DELETE: APIRoute = async (context) => {
   if (!parsed.success) return jsonError('ID invalid.', 400);
 
   const db = getDb();
-  await db.delete(posts).where(eq(posts.id, parsed.data.id));
+  const id = parsed.data.id;
+  const existing = (await db.select().from(posts).where(eq(posts.id, id)).limit(1))[0];
+  if (existing?.coverHash) deleteCoverFiles(id, existing.coverHash);
+  await db.delete(posts).where(eq(posts.id, id));
+  const uploadDir = path.join(DATA_DIR, 'uploads', String(id));
+  try {
+    fs.rmSync(uploadDir, { recursive: true, force: true });
+  } catch {
+    /* ignore */
+  }
   return json({ ok: true });
 };

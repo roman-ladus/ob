@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets';
+import portraitImg from '../assets/images/otilia-botnaru.png';
+import type { Locale } from '../i18n/types';
+import { getStrings } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  variant?: 'hero' | 'about' | 'signoff';
+}
+
+const { locale, variant = 'hero' } = Astro.props;
+const s = getStrings(locale);
+const alt = s.media.portraitAlt;
+const eager = variant === 'hero';
+const cls = variant === 'signoff' ? 'portrait-signoff' : variant === 'about' ? 'portrait-about' : 'portrait';
+---
+
+{
+  variant === 'signoff' ? (
+    <Picture
+      src={portraitImg}
+      alt={alt}
+      widths={[112]}
+      width={56}
+      height={56}
+      formats={['avif', 'webp']}
+      loading="lazy"
+      class="portrait-thumb"
+    />
+  ) : (
+    <figure class={cls}>
+      <div class="photo portrait-photo">
+        <Picture
+          src={portraitImg}
+          alt={alt}
+          widths={variant === 'about' ? [360, 480, 640] : [360, 440, 560, 880]}
+          sizes={
+            variant === 'about'
+              ? '(max-width: 860px) min(360px, 100vw), 360px'
+              : '(max-width: 860px) min(360px, 100vw), 440px'
+          }
+          formats={['avif', 'webp']}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+          class="portrait-img"
+        />
+      </div>
+      {variant !== 'about' && (
+        <figcaption>
+          <b>{s.media.portraitCaptionName}</b>
+          {s.media.portraitCaptionRole}
+        </figcaption>
+      )}
+    </figure>
+  )
+}

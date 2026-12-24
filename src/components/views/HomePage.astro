@@ -2,6 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import CollaborationCards from '../CollaborationCards.astro';
+import PortraitFrame from '../PortraitFrame.astro';
+import GradedStockPhoto from '../GradedStockPhoto.astro';
+import collabImg from '../../assets/images/stock/collaboration-desk.jpg';
 import { site } from '../../data/site';
 import { getStrings, getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
@@ -30,12 +33,12 @@ const jsonLd = legalServiceJsonLd();
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <div class="hero">
-    <div class="wrap">
-      <div class="role">{s.home.role}</div>
-      <h1>{site.name}</h1>
-      <div class="under">
-        <p>{s.home.intro}</p>
+  <div class="hero hero-media">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="role">{s.home.role}</div>
+        <h1>{site.name}</h1>
+        <p class="intro">{s.home.intro}</p>
         <div class="acts">
           <a class="btn btn-ink" href={localeUrl(locale, '/contact/')}>{s.headerCta}</a>
           <a class="btn btn-ghost" href={localeUrl(locale, '/domenii/')}
@@ -43,6 +46,9 @@ const jsonLd = legalServiceJsonLd();
           >
         </div>
       </div>
+      <PortraitFrame locale={locale} variant="hero" />
+    </div>
+    <div class="wrap">
       <div class="facts">
         {
           s.home.facts.map(([title, text]) => (
@@ -83,21 +89,31 @@ const jsonLd = legalServiceJsonLd();
   </section>
 
   <section class="band paper2">
-    <div class="wrap">
-      <div class="head">
-        <h2>{s.home.stepsTitle}</h2>
-        <p class="lead">{s.home.stepsLead}</p>
-      </div>
-      <div class="steps">
-        {
-          pages.homeSteps.map((step) => (
-            <div class="step">
-              <span class="n">{step.n}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))
-        }
+    <div class="wrap media-split">
+      <GradedStockPhoto
+        src={collabImg}
+        alt={s.media.stockCollaborationAlt}
+        aspect="4/3"
+        sizes="(max-width: 860px) 100vw, 50vw"
+      />
+      <div>
+        <div class="head" style="margin-bottom: 0">
+          <h2>{s.home.stepsTitle}</h2>
+          <p class="lead">{s.home.stepsLead}</p>
+        </div>
+        <div class="steps steps-compact">
+          {
+            pages.homeSteps.map((step) => (
+              <div class="step">
+                <span class="n">{step.n}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>

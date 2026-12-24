@@ -1,0 +1,60 @@
+---
+import TypographicCover from './TypographicCover.astro';
+import { coverPublicPath, coverSrcSet } from '../lib/cover-image';
+import type { PublicPost } from '../lib/posts';
+
+interface Props {
+  post: Pick<
+    PublicPost,
+    'id' | 'coverHash' | 'focalX' | 'focalY' | 'coverAlt' | 'categoryLabel' | 'title'
+  >;
+  /** Card grid vs article hero */
+  variant: 'card' | 'article';
+}
+
+const { post, variant } = Astro.props;
+const hasCover = Boolean(post.coverHash && post.coverAlt?.trim());
+const pos = `${post.focalX}% ${post.focalY}%`;
+const sizes =
+  variant === 'card'
+    ? '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw'
+    : '(max-width: 700px) 100vw, 1040px';
+---
+
+{
+  hasCover ? (
+    variant === 'article' ? (
+      <figure class="artcover">
+        <div class="photo post-cover-photo">
+          <img
+            src={coverPublicPath(post.id, post.coverHash!, 1280)}
+            srcset={coverSrcSet(post.id, post.coverHash!)}
+            sizes={sizes}
+            alt={post.coverAlt!}
+            width={1280}
+            height={720}
+            loading="eager"
+            decoding="async"
+            style={`object-position: ${pos}`}
+          />
+        </div>
+      </figure>
+    ) : (
+      <div class="photo post-cover-card">
+        <img
+          src={coverPublicPath(post.id, post.coverHash!, 640)}
+          srcset={coverSrcSet(post.id, post.coverHash!)}
+          sizes={sizes}
+          alt={post.coverAlt!}
+          width={640}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          style={`object-position: ${pos}`}
+        />
+      </div>
+    )
+  ) : variant === 'card' ? (
+    <TypographicCover categoryLabel={post.categoryLabel} title={post.title} />
+  ) : null
+}

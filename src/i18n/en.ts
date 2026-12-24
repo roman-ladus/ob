@@ -359,5 +359,14 @@ export const enStrings: UiStrings = {
     lead: 'The address may be wrong or the page may have moved.',
     back: 'Back to home',
   },
+  media: {
+    portraitAlt: 'Otilia Botnaru, lawyer, in her office',
+    portraitCaptionName: 'Otilia Botnaru',
+    portraitCaptionRole: 'Lawyer, Chișinău',
+    stockCollaborationAlt:
+      'Hands reviewing documents at a desk in natural daylight',
+    stockCtaAlt: 'Cityscape in daylight with buildings and a park',
+    stockAreasAlt: 'Shelves of law books in a legal library',
+  },
   langSoon: (lang) => `The ${lang} version will be available at launch.`,
 };

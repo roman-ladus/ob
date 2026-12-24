@@ -138,4 +138,12 @@ export type UiStrings = {
   };
   notFound: { title: string; lead: string; back: string };
   langSoon: (lang: string) => string;
+  media: {
+    portraitAlt: string;
+    portraitCaptionName: string;
+    portraitCaptionRole: string;
+    stockCollaborationAlt: string;
+    stockCtaAlt: string;
+    stockAreasAlt: string;
+  };
 };

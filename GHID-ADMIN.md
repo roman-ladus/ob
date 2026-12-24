@@ -23,6 +23,18 @@ Acest ghid este pentru **doamna Otilia Botnaru** și colegii care publică artic
 
 Puteți trage **mai multe fișiere odată** — site-ul încearcă să ghicească limba (română, rusă, engleză) și le pune în tab-urile potrivite.
 
+## Imaginea de copertă
+
+Coperta apare sus pe cardurile din blog și pe pagina articolului. Este **aceeași pentru română, rusă și engleză**; doar **descrierea imaginii** (text alternativ) se traduce.
+
+1. În editor, la **„Imagine de copertă (opțional)”**, trageți o fotografie sau faceți clic (JPEG, PNG, WebP sau HEIC, **minim 1200 px lățime**).
+2. Completați **„Descrierea imaginii (text alternativ)”**: ce se vede în imagine, pentru cititorii care folosesc cititoare de ecran (obligatoriu când există copertă).
+3. **Punct focal:** faceți clic pe previzualizare pentru a indica zona importantă a imaginii (față, document central etc.).
+4. **Înlocuiește** / **Elimină** — schimbați sau ștergeți coperta (fișierele se șterg de pe server).
+5. Dacă documentul Word conține imagini, puteți folosi **„Folosește prima imagine din document”** pentru copertă.
+
+Fără copertă, cardul arată titlul pe un fundal discret — la fel de îngrijit ca restul site-ului.
+
 ## Traduceri
 
 Un articol are **o singură categorie și o singură dată**, dar poate avea până la **trei versiuni** (RO, RU, EN). Pe site, vizitatorii văd doar limbile pe care le-ați publicat.

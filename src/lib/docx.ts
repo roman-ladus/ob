@@ -18,6 +18,7 @@ export type DocxConversion = {
   detectedLang: 'ro' | 'ru' | 'en';
   slug: string;
   warnings: string[];
+  firstImageSrc: string | null;
 };
 
 const STYLE_MAP = [
@@ -76,6 +77,7 @@ export async function convertDocxBuffer(
   fs.mkdirSync(uploadDir, { recursive: true });
 
   let imagesResized = false;
+  let firstImageSrc: string | null = null;
 
   const result = await mammoth.convertToHtml(
     { buffer },
@@ -90,8 +92,10 @@ export async function convertDocxBuffer(
         const name = `${randomUUID()}.webp`;
         fs.writeFileSync(path.join(uploadDir, name), webp);
         imagesResized = true;
+        const src = `/uploads/${postId}/${name}`;
+        if (!firstImageSrc) firstImageSrc = src;
         const alt = image.altText ?? '';
-        return { src: `/uploads/${postId}/${name}`, alt };
+        return { src, alt };
       }),
     },
   );
@@ -151,5 +155,6 @@ export async function convertDocxBuffer(
     detectedLang,
     slug,
     warnings,
+    firstImageSrc,
   };
 }

@@ -365,5 +365,14 @@ export const roStrings: UiStrings = {
     lead: 'Este posibil ca adresa să fie greșită sau pagina să fi fost mutată.',
     back: 'Înapoi la pagina principală',
   },
+  media: {
+    portraitAlt: 'Otilia Botnaru, avocat, în biroul său',
+    portraitCaptionName: 'Otilia Botnaru',
+    portraitCaptionRole: 'Avocat, Chișinău',
+    stockCollaborationAlt:
+      'Mâini care analizează documente la o masă de lucru, în lumină naturală',
+    stockCtaAlt: 'Peisaj urban în lumină de zi, cu clădiri și parc',
+    stockAreasAlt: 'Rafturi cu volume legale într-o bibliotecă de drept',
+  },
   langSoon: (lang) => `Versiunea în limba ${lang} va fi disponibilă la lansare.`,
 };

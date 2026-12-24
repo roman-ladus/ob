@@ -24,7 +24,17 @@ Open `http://localhost:4321`.
 
 On first start, migrations run automatically. If no users exist, the app creates **ADMIN_USERNAME** / **ADMIN_PASSWORD** from `.env` with **must change password** on first login.
 
-Five legacy Romanian articles are imported once from `scripts/seed-data/blog/*.md`.
+Five legacy Romanian articles are imported once from `scripts/seed-data/blog/*.md` (categories mapped to the current eight practice areas).
+
+### Reset local database
+
+If categories or schema drift after switching branches (e.g. old `succesiuni` posts vs new eight categories), wipe the local DB and let the app re-seed:
+
+1. Stop the dev server (`astro dev stop` or close the terminal).
+2. Delete **`data/site.db`** (and optionally `data/uploads/` if you want a clean uploads folder).
+3. Run `npm run dev` again — migrations and one-time markdown seed run on an empty database.
+
+Production data: use `npm run backup` before destructive steps.
 
 ## Scripts
 
@@ -34,6 +44,8 @@ Five legacy Romanian articles are imported once from `scripts/seed-data/blog/*.m
 | `npm run build` | Production build |
 | `npm run preview` | Preview production build |
 | `npm test` | Vitest unit tests |
+| `npm run check` | Inline-script guard, API guard, Vitest, production build |
+| `npm run test:e2e` | Playwright (run `npm run build` first) |
 | `npm run typecheck` | `astro check` |
 | `npm run template:docx` | Generate Word article template |
 | `npm run backup` | SQLite + uploads backup to `data/backups/` |

@@ -2,7 +2,7 @@ import { and, desc, eq, sql, like, or } from 'drizzle-orm';
 import { getDb } from '../db/client';
 import { posts, translations, users } from '../db/schema';
 import type { Locale } from '../i18n/types';
-import { categoryLabel, type CategoryId } from '../data/categories-db';
+import { categoryLabel, isCategoryId, type CategoryId } from '../data/categories-db';
 
 export type PublicPost = {
   id: number;
@@ -14,6 +14,10 @@ export type PublicPost = {
   excerpt: string;
   wordCount: number;
   lang: Locale;
+  coverHash: string | null;
+  focalX: number;
+  focalY: number;
+  coverAlt: string | null;
 };
 
 export async function listPublishedForLang(
@@ -44,19 +48,37 @@ export async function listPublishedForLang(
       excerpt: translations.excerpt,
       wordCount: translations.wordCount,
       lang: translations.lang,
+      coverHash: posts.coverHash,
+      focalX: posts.focalX,
+      focalY: posts.focalY,
+      coverAlt: translations.coverAlt,
     })
     .from(posts)
     .innerJoin(translations, eq(translations.postId, posts.id))
     .where(and(...conditions))
     .orderBy(desc(posts.publishedAt));
 
-  return rows.map((r) => ({
-    ...r,
-    category: r.category as CategoryId,
-    categoryLabel: categoryLabel(r.category as CategoryId, locale),
-    publishedAt: r.publishedAt,
-    lang: r.lang as Locale,
-  }));
+  const out: PublicPost[] = [];
+  for (const r of rows) {
+    try {
+      if (!isCategoryId(r.category)) {
+        console.warn(
+          `[posts] Skipping published post id=${r.id} (unknown category "${r.category}").`,
+        );
+        continue;
+      }
+      out.push({
+        ...r,
+        category: r.category,
+        categoryLabel: categoryLabel(r.category, locale),
+        publishedAt: r.publishedAt,
+        lang: r.lang as Locale,
+      });
+    } catch (err) {
+      console.warn(`[posts] Skipping published post id=${r.id}:`, err);
+    }
+  }
+  return out;
 }
 
 export async function getTranslationBySlug(

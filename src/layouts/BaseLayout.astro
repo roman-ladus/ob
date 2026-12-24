@@ -19,6 +19,7 @@ interface Props {
   noindex?: boolean;
   hreflang?: { lang: string; href: string }[];
   localeHrefs?: Partial<Record<Locale, string>>;
+  ogImage?: string;
 }
 
 const {
@@ -31,6 +32,7 @@ const {
   noindex = false,
   hreflang,
   localeHrefs,
+  ogImage,
 } = Astro.props;
 
 const htmlLang = locale === 'ro' ? 'ro' : locale === 'ru' ? 'ru' : 'en';
@@ -46,6 +48,7 @@ const htmlLang = locale === 'ro' ? 'ro' : locale === 'ru' ? 'ru' : 'en';
       locale={locale}
       noindex={noindex}
       hreflang={hreflang}
+      ogImage={ogImage}
     />
   </head>
   <body>

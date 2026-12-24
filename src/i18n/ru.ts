@@ -361,5 +361,14 @@ export const ruStrings: UiStrings = {
     lead: 'Возможно, адрес указан неверно или страница была перенесена.',
     back: 'На главную',
   },
+  media: {
+    portraitAlt: 'Отилия Ботнару, адвокат, в своём офисе',
+    portraitCaptionName: 'Otilia Botnaru',
+    portraitCaptionRole: 'Адвокат, Кишинёв',
+    stockCollaborationAlt:
+      'Руки, просматривающие документы за рабочим столом при дневном свете',
+    stockCtaAlt: 'Городской пейзаж при дневном свете: здания и парк',
+    stockAreasAlt: 'Полки с юридическими книгами в библиотеке',
+  },
   langSoon: (lang) => `Версия на языке ${lang} будет доступна при запуске.`,
 };

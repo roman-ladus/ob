@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortraitFrame from '../PortraitFrame.astro';
 import { getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath } from '../../lib/paths';
@@ -28,12 +29,13 @@ const path = localizedPath(locale, '/despre/');
   </div>
 
   <section class="band">
-    <div class="wrap split">
+    <div class="wrap about-layout">
+      <PortraitFrame locale={locale} variant="about" />
       <div>
-        <p class="quote">{aboutContent.quote}</p>
-      </div>
-      <div class="body" style="font-size: 17.5px">
-        {aboutContent.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="about-quote">{aboutContent.quote}</p>
+        <div class="body" style="font-size: 17.5px">
+          {aboutContent.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
       </div>
     </div>
   </section>

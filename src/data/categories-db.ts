@@ -57,8 +57,20 @@ export function categoryIdFromLegacy(label: string): CategoryId {
   return LEGACY[label] ?? 'civil';
 }
 
-export function categoryLabel(id: CategoryId, locale: Locale): string {
-  return LABELS[id][locale];
+const warnedUnknown = new Set<string>();
+
+export function isCategoryId(id: string): id is CategoryId {
+  return (CATEGORY_IDS as readonly string[]).includes(id);
+}
+
+/** Safe label for display; unknown ids log once and use civil. */
+export function categoryLabel(id: string, locale: Locale): string {
+  if (isCategoryId(id)) return LABELS[id][locale];
+  if (!warnedUnknown.has(id)) {
+    warnedUnknown.add(id);
+    console.warn(`[categories] Unknown category "${id}"; using "civil" label.`);
+  }
+  return LABELS.civil[locale];
 }
 
 export function allCategories(locale: Locale) {

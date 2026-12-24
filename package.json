@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",
+    "check": "npm run check:inline-scripts && npm run check:api-guard && npm test && npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:inline-scripts": "node scripts/check-astro-inline-scripts.mjs",

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CollaborationCards from '../CollaborationCards.astro';
-import { getPageContent } from '../../i18n';
+import GradedStockPhoto from '../GradedStockPhoto.astro';
+import areasImg from '../../assets/images/stock/law-library.jpg';
+import { getPageContent, getStrings } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath, localeUrl } from '../../lib/paths';
 
@@ -11,6 +13,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const { areasSummaries, collaboration } = getPageContent(locale);
+const s = getStrings(locale);
 const path = localizedPath(locale, '/domenii/');
 ---
 
@@ -26,6 +29,17 @@ const path = localizedPath(locale, '/domenii/');
       <h1>{areasSummaries.title}</h1>
       <p class="lead">{areasSummaries.lead}</p>
     </div>
+  </div>
+
+  <div class="areas-photo-band">
+    <GradedStockPhoto
+      src={areasImg}
+      alt={s.media.stockAreasAlt}
+      aspect="21/9"
+      class="areas-band-photo"
+      sizes="100vw"
+      widths={[960, 1280, 1920, 2400]}
+    />
   </div>
 
   <section class="band paper2">
