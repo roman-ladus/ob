@@ -110,6 +110,10 @@ npm run reset-password -- admin 'NewSecurePass123'
 
 The user must change the password at next login; all sessions are revoked.
 
+## Dependencies
+
+**sharp is pinned to 0.34.5** for both the app and Astro (`package.json` dependency plus npm `overrides`). Astro 5.18 ships Sharp 0.34.x / libvips 8.17. Loading a newer Sharp (for example 0.35.x / libvips 8.18) in the same Node process made `/_image` fail with `colourspace: parameter space not set`. Upgrade Sharp only together with the version Astro supports.
+
 ## Architecture notes
 
 - SQLite + Drizzle ORM; mammoth + sanitize-html + sharp for Word conversion

@@ -149,6 +149,40 @@ test('article without cover has no figure.artcover', async ({ page }) => {
   await expect(page.locator('figure.artcover')).toHaveCount(0);
 });
 
+test('CTA panel has no photo until a candidate is chosen', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.ctaband')).toBeVisible();
+  await expect(page.locator('.cta-photo, .cta-media')).toHaveCount(0);
+});
+
+test('article back link and category label sit on different lines', async ({ page }) => {
+  for (const [w, h] of [
+    [1366, 900],
+    [390, 844],
+  ] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(`/blog/${PLAIN_SLUG_RO}/`);
+    const back = page.locator('article .back');
+    const cat = page.locator('article .art-cat');
+    await expect(back).toBeVisible();
+    await expect(cat).toBeVisible();
+    await expect(back).toContainText('Înapoi la blog');
+    const backBox = await back.boundingBox();
+    const catBox = await cat.boundingBox();
+    expect(backBox, 'back link box').toBeTruthy();
+    expect(catBox, 'category box').toBeTruthy();
+    expect(catBox!.y).toBeGreaterThan(backBox!.y + backBox!.height - 1);
+    await expect(cat).toHaveAttribute('href', /\/blog\/\?category=/);
+  }
+});
+
+test('category label opens the blog filtered', async ({ page }) => {
+  await page.goto(`/blog/${PLAIN_SLUG_RO}/`);
+  await page.locator('article .art-cat').click();
+  await expect(page).toHaveURL(/\/blog\/\?category=/);
+  await expect(page.locator('#blog-tools .chip.on')).not.toHaveAttribute('data-cat', 'all');
+});
+
 const imageRoutes = [
   '/',
   '/despre/',

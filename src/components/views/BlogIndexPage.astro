@@ -196,6 +196,12 @@ const indexJson = JSON.stringify(index);
     }
   });
 
+  const initialCat = new URLSearchParams(location.search).get('category');
+  if (initialCat && toolsEl.querySelector(`[data-cat="${CSS.escape(initialCat)}"]`)) {
+    cat = initialCat;
+  }
+  render();
+
   toolsEl.addEventListener('input', (e) => {
     if (e.target.id === 'blog-search') {
       q = e.target.value;

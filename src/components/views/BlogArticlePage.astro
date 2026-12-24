@@ -14,6 +14,7 @@ import { articleLocalePaths, localizedPath } from '../../lib/paths';
 import { site } from '../../data/site';
 import { coverOgPublicPath } from '../../lib/cover-image';
 import { url } from '../../lib/url';
+import { publicIconSvg } from '../../lib/public-icons';
 
 interface Props {
   locale: Locale;
@@ -77,8 +78,11 @@ const ogImage =
   )}
   <div class="wrap band">
     <article class="article art-layout">
-      <a class="back" href={localizedPath(locale, '/blog/')}>{s.article.back}</a>
-      <span class="art-cat">{catLabel}</span>
+      <a class="back" href={localizedPath(locale, '/blog/')}>
+        <span class="back-ico" set:html={publicIconSvg('arrowLeft', 16)} />
+        {s.article.back}
+      </a>
+      <a class="art-cat" href={`${localizedPath(locale, '/blog/')}?category=${encodeURIComponent(row.post.category)}`}>{catLabel}</a>
       <h1>{row.tr.title}</h1>
       <div class="meta art-meta">
         {dateStr && <span>{dateStr}</span>}

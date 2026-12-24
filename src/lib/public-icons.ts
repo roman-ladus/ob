@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, Mail, MapPin, Phone, Send, Video } from 'lucide-static';
+import { ArrowLeft, Clock, ExternalLink, Mail, MapPin, Phone, Send, Video } from 'lucide-static';
 import { adaptLucideIcon } from './lucide-icon';
 
 const RAW = {
@@ -9,6 +9,7 @@ const RAW = {
   mail: Mail,
   externalLink: ExternalLink,
   send: Send,
+  arrowLeft: ArrowLeft,
 } as const;
 
 export type PublicIconName = keyof typeof RAW;
