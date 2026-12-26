@@ -1,9 +1,10 @@
 ---
-import { formatDate, getStrings } from '../i18n';
+import { formatDateShort, getStrings } from '../i18n';
 import type { Locale } from '../i18n/types';
 import { localeUrl } from '../lib/paths';
 import type { PublicPost } from '../lib/posts';
 import { readingMinutes } from '../lib/posts';
+import PostCover from './PostCover.astro';
 
 interface Props {
   post: PublicPost;
@@ -13,21 +14,37 @@ interface Props {
 const { post, locale, heading = 'h3' } = Astro.props;
 const s = getStrings(locale);
 const minutes = readingMinutes(post.wordCount);
-const dateStr = post.publishedAt ? formatDate(post.publishedAt, locale) : '';
+const dateStr = post.publishedAt ? formatDateShort(post.publishedAt, locale) : '';
 const href = localeUrl(locale, `/blog/${post.slug}/`);
+const hasCover = Boolean(post.coverHash && post.coverAlt?.trim());
 ---
 
 <a class="post" href={href}>
-  <div class="meta">
-    <span>{post.categoryLabel}</span>
-    {dateStr && <span>{dateStr}</span>}
-    <span>{minutes} {s.blog.minRead}</span>
+  <PostCover post={post} variant="card" />
+  <div class="in">
+    <div class="meta">
+      {
+        hasCover ? (
+          <>
+            <span>{post.categoryLabel}</span>
+            {dateStr && <span>{dateStr}</span>}
+          </>
+        ) : (
+          <>
+            {dateStr && <span>{dateStr}</span>}
+            <span>
+              {minutes} {s.blog.minRead}
+            </span>
+          </>
+        )
+      }
+    </div>
+    {heading === 'h2' ? (
+      <h2>{post.title}</h2>
+    ) : (
+      <h3>{post.title}</h3>
+    )}
+    <p>{post.excerpt}</p>
+    <span class="more">{s.blog.readMore}</span>
   </div>
-  {heading === 'h2' ? (
-    <h2>{post.title}</h2>
-  ) : (
-    <h3>{post.title}</h3>
-  )}
-  <p>{post.excerpt}</p>
-  <span class="more">{s.blog.readMore}</span>
 </a>

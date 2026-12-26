@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, sitePhoneDisplay } from '../data/site';
 import type { Locale } from '../i18n/types';
 import { getStrings } from '../i18n';
 import { localeUrl } from '../lib/paths';
@@ -10,6 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = getStrings(locale);
+const phoneDisplay = sitePhoneDisplay(locale);
 ---
 
 <footer>
@@ -30,8 +31,8 @@ const s = getStrings(locale);
     </div>
     <div>
       <h4>{s.footer.contact}</h4>
-      <a href={localeUrl(locale, '/contact/')}>{site.phone}</a>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={`tel:${site.phoneTel}`}>{phoneDisplay}</a>
+      {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
     </div>
     <div class="legal">
       <span>{s.footer.legal1}</span>

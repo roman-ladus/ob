@@ -1,11 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
+import CollaborationCards from '../CollaborationCards.astro';
+import PortraitFrame from '../PortraitFrame.astro';
+import GradedStockPhoto from '../GradedStockPhoto.astro';
+import collabImg from '../../assets/images/stock/collaboration-desk.jpg';
 import { site } from '../../data/site';
 import { getStrings, getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath, localeUrl } from '../../lib/paths';
 import { listPublishedForLang } from '../../lib/posts';
+import { legalServiceJsonLd } from '../../lib/json-ld';
 
 interface Props {
   locale: Locale;
@@ -16,17 +21,7 @@ const s = getStrings(locale);
 const pages = getPageContent(locale);
 const posts = (await listPublishedForLang(locale)).slice(0, 3);
 const path = localizedPath(locale, '/');
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LegalService',
-  name: site.name,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: site.city,
-    addressCountry: site.country,
-  },
-};
+const jsonLd = legalServiceJsonLd();
 ---
 
 <BaseLayout
@@ -38,17 +33,22 @@ const jsonLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <div class="hero">
-    <div class="wrap">
-      <div class="role">{s.home.role}</div>
-      <h1>{site.name}</h1>
-      <div class="under">
-        <p>{s.home.intro}</p>
+  <div class="hero hero-media">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="role">{s.home.role}</div>
+        <h1>{site.name}</h1>
+        <p class="intro">{s.home.intro}</p>
         <div class="acts">
           <a class="btn btn-ink" href={localeUrl(locale, '/contact/')}>{s.headerCta}</a>
-          <a class="btn btn-ghost" href={localeUrl(locale, '/domenii/')}>{s.home.heroSecondary ?? s.nav.areas}</a>
+          <a class="btn btn-ghost" href={localeUrl(locale, '/domenii/')}
+            >{s.home.heroSecondary ?? s.nav.areas}</a
+          >
         </div>
       </div>
+      <PortraitFrame locale={locale} variant="hero" />
+    </div>
+    <div class="wrap">
       <div class="facts">
         {
           s.home.facts.map(([title, text]) => (
@@ -68,7 +68,7 @@ const jsonLd = {
         <h2>{s.home.areasTitle}</h2>
         <p class="lead">{s.home.areasLead}</p>
       </div>
-      <div class="grid3">
+      <div class="grid4">
         {
           pages.areasSummaries.areas.map((a) => (
             <a class="cell" href={`${localeUrl(locale, '/domenii/')}#${a.id}`}>
@@ -84,20 +84,34 @@ const jsonLd = {
 
   <section class="band paper2">
     <div class="wrap">
-      <div class="head">
+      <CollaborationCards content={pages.collaboration} />
+    </div>
+  </section>
+
+  <section class="band paper2">
+    <div class="wrap media-split">
+      <GradedStockPhoto
+        src={collabImg}
+        alt={s.media.stockCollaborationAlt}
+        aspect="4/3"
+        sizes="(max-width: 860px) 100vw, 50vw"
+      />
+      <div>
         <h2>{s.home.stepsTitle}</h2>
         <p class="lead">{s.home.stepsLead}</p>
-      </div>
-      <div class="steps">
-        {
-          pages.homeSteps.map((step) => (
-            <div class="step">
-              <span class="n">{step.n}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))
-        }
+        <div class="steps">
+          {
+            pages.homeSteps.map((step, i) => (
+              <div class="step">
+                <span class="n">{i + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>

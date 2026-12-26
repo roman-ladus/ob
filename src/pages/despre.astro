@@ -1,7 +1,7 @@
 ---
 import AboutPage from '../components/views/AboutPage.astro';
 
-export const prerender = false;
+export const prerender = process.env.DEMO_STATIC === '1';
 ---
 
 <AboutPage locale="ro" />

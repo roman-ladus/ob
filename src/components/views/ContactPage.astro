@@ -1,10 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { site } from '../../data/site';
+import {
+  site,
+  siteHoursParts,
+  siteOfficeLines,
+  sitePhoneDisplay,
+} from '../../data/site';
 import { getStrings, getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath } from '../../lib/paths';
+import { publicIconSvg } from '../../lib/public-icons';
+import { isDemoStatic } from '../../lib/demo-mode';
 import { url } from '../../lib/url';
+import { whatsappUrl } from '../../lib/whatsapp';
+import { siWhatsapp } from 'simple-icons';
 
 interface Props {
   locale: Locale;
@@ -12,10 +21,18 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = getStrings(locale);
-const { areasSummaries, contactFaq } = getPageContent(locale);
+const { areasSummaries, contactFaq, collaboration } = getPageContent(locale);
 const path = localizedPath(locale, '/contact/');
 const errorsJson = JSON.stringify(s.contact.errors);
 const apiUrl = url('/api/contact');
+const phoneDisplay = sitePhoneDisplay(locale);
+const office = siteOfficeLines(locale);
+const hoursParts = siteHoursParts(locale);
+const waHref = whatsappUrl(locale);
+const opt = s.contact.optional ?? '(opțional)';
+const sendIcon = publicIconSvg('send', 18);
+const waPath = siWhatsapp.path;
+const demoMode = isDemoStatic();
 ---
 
 <BaseLayout
@@ -33,71 +50,211 @@ const apiUrl = url('/api/contact');
     </div>
   </div>
 
-  <section class="band">
-    <div class="wrap split split-c">
-      <div id="formBox">
-        <form id="cform" novalidate>
-          <div class="hp" aria-hidden="true">
-            <label for="c-company">Company</label>
-            <input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off" />
-          </div>
-          <div class="two">
-            <div class="f">
-              <label for="c-name">{s.contact.name}</label>
-              <input id="c-name" name="name" autocomplete="name" required />
-              <span class="err" data-for="c-name"></span>
+  <section class="band contact-band">
+    <div class="wrap">
+      <div class="contact-layout">
+        <div id="formBox" class="contact-form-card">
+          <form id="cform" class="contact-form" novalidate>
+            <div class="hp" aria-hidden="true">
+              <label for="c-company">Company</label>
+              <input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off" />
             </div>
-            <div class="f">
-              <label for="c-phone">{s.contact.phone}</label>
-              <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
-              <span class="err" data-for="c-phone"></span>
+            <h2>{s.contact.formTitle}</h2>
+            <p class="contact-form-sub">{s.contact.formSub}</p>
+
+            <div class="contact-field">
+              <label class="contact-label" for="c-name">{s.contact.name}</label>
+              <input
+                class="contact-in"
+                id="c-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+              />
+              <span class="contact-err" data-for="c-name" role="alert"></span>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-field">
+                <label class="contact-label" for="c-email">{s.contact.email}</label>
+                <input
+                  class="contact-in"
+                  id="c-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+                <span class="contact-err" data-for="c-email" role="alert"></span>
+              </div>
+              <div class="contact-field">
+                <label class="contact-label" for="c-phone">
+                  {s.contact.phone}
+                  <span class="contact-opt">{opt}</span>
+                </label>
+                <input
+                  class="contact-in"
+                  id="c-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                />
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-field">
+                <label class="contact-label" for="c-area">
+                  {s.contact.area}
+                  <span class="contact-opt">{opt}</span>
+                </label>
+                <select class="contact-in contact-select" id="c-area" name="area">
+                  <option value="">{s.contact.areaPlaceholder}</option>
+                  {areasSummaries.areas.map((a) => <option value={a.title}>{a.title}</option>)}
+                  <option value={s.contact.areaOther ?? 'Altceva'}>
+                    {s.contact.areaOther ?? 'Altceva'}
+                  </option>
+                </select>
+              </div>
+              <div class="contact-field">
+                <label class="contact-label" for="c-interest">
+                  {s.contact.serviceType}
+                  <span class="contact-opt">{opt}</span>
+                </label>
+                <select class="contact-in contact-select" id="c-interest" name="interest">
+                  <option value="">{s.contact.servicePlaceholder}</option>
+                  {
+                    collaboration.options.map((optItem) => (
+                      <option value={optItem.title}>{optItem.title}</option>
+                    ))
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label class="contact-label" for="c-msg">{s.contact.message}</label>
+              <textarea
+                class="contact-in contact-textarea"
+                id="c-msg"
+                name="message"
+                required
+                placeholder={s.contact.messagePlaceholder}
+              />
+              <span class="contact-err" data-for="c-msg" role="alert"></span>
+            </div>
+
+            <label class="contact-check">
+              <input type="checkbox" id="c-ok" name="consent" />
+              <span>{s.contact.consent}</span>
+            </label>
+            <span class="contact-err" data-for="c-ok" role="alert"></span>
+
+            <div class="contact-actions">
+              <button class="contact-submit" type="submit">
+                <span class="contact-submit-ico" set:html={sendIcon} />
+                {s.contact.submit}
+              </button>
+              {
+                demoMode && (
+                  <p class="contact-demo-note" id="demo-form-note" hidden>
+                    {s.contact.demoDisabled}
+                  </p>
+                )
+              }
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-details" aria-label={s.contact.detailsTitle}>
+          <h2>{s.contact.detailsTitle}</h2>
+
+          <div class="contact-detail-item">
+            <span class="contact-badge" set:html={publicIconSvg('phone')} />
+            <div>
+              <div class="contact-k">{s.contact.phone}</div>
+              <div class="contact-v">
+                <a class="contact-nb" href={`tel:${site.phoneTel}`}>{phoneDisplay}</a>
+              </div>
             </div>
           </div>
-          <div class="two">
-            <div class="f">
-              <label for="c-email">{s.contact.email}</label>
-              <input id="c-email" name="email" type="email" autocomplete="email" required />
-              <span class="err" data-for="c-email"></span>
-            </div>
-            <div class="f">
-              <label for="c-area">{s.contact.area}</label>
-              <select id="c-area" name="area">
-                <option value="">{s.contact.areaPlaceholder}</option>
-                {areasSummaries.areas.map((a) => <option value={a.title}>{a.title}</option>)}
-                <option value={s.contact.areaOther ?? 'Altceva'}>{s.contact.areaOther ?? 'Altceva'}</option>
-              </select>
+
+          {
+            site.email && (
+              <div class="contact-detail-item">
+                <span class="contact-badge" set:html={publicIconSvg('mail')} />
+                <div>
+                  <div class="contact-k">{s.contact.email}</div>
+                  <div class="contact-v">
+                    <a href={`mailto:${site.email}`}>{site.email}</a>
+                  </div>
+                </div>
+              </div>
+            )
+          }
+
+          <div class="contact-detail-item">
+            <span class="contact-badge" set:html={publicIconSvg('mapPin')} />
+            <div>
+              <div class="contact-k">{s.contact.office ?? 'Birou'}</div>
+              <div class="contact-v">
+                {office.line1}<br />
+                {office.city}, <span class="contact-nb">{office.postal}</span>
+              </div>
+              <a
+                class="contact-more"
+                href={site.mapSearchUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                {s.contact.mapLink}
+                <span set:html={publicIconSvg('externalLink', 16)} />
+              </a>
             </div>
           </div>
-          <div class="f">
-            <label for="c-msg">{s.contact.message}</label>
-            <textarea id="c-msg" name="message" required></textarea>
-            <span class="err" data-for="c-msg"></span>
+
+          <div class="contact-detail-item">
+            <span class="contact-badge" set:html={publicIconSvg('clock')} />
+            <div>
+              <div class="contact-k">{s.contact.hours ?? 'Program'}</div>
+              <div class="contact-v">
+                {hoursParts.days}{' '}
+                <span class="contact-nb">{hoursParts.time}</span>
+              </div>
+            </div>
           </div>
-          <label class="check">
-            <input type="checkbox" id="c-ok" name="consent" />
-            <span>{s.contact.consent}</span>
-          </label>
-          <span class="err" data-for="c-ok" style="display: block; margin: -16px 0 18px"></span>
-          <button class="btn btn-ink" type="submit">{s.contact.submit}</button>
-        </form>
+
+          <div class="contact-detail-item">
+            <span class="contact-badge" set:html={publicIconSvg('video')} />
+            <div>
+              <div class="contact-k">{s.contact.consultationsLabel}</div>
+              <div class="contact-v">{s.contact.consultationsValue}</div>
+            </div>
+          </div>
+
+          <div class="contact-cta">
+            <a class="contact-cta-call" href={`tel:${site.phoneTel}`}>
+              <span set:html={publicIconSvg('phone', 18)} />
+              {s.contact.callCta}
+            </a>
+            <a class="contact-cta-wa" href={waHref} target="_blank" rel="noopener">
+              <svg
+                class="contact-wa-glyph"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
+                <path d={waPath} fill="currentColor" />
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </aside>
       </div>
-      <aside class="card">
-        <dl>
-          <div>
-            <dt>{s.contact.phone}</dt><dd>{site.phone}</dd>
-          </div>
-          <div>
-            <dt>{s.contact.email}</dt><dd>{site.email}</dd>
-          </div>
-          <div>
-            <dt>{s.contact.office ?? 'Birou'}</dt><dd>{site.address}</dd>
-          </div>
-          <div>
-            <dt>{s.contact.hours ?? 'Program'}</dt><dd>{site.hours}</dd>
-          </div>
-        </dl>
-        <p class="ph">{site.contactNote}</p>
-      </aside>
     </div>
   </section>
 
@@ -127,7 +284,9 @@ const apiUrl = url('/api/contact');
     successBody: s.contact.successBody,
     failTitle: s.contact.failTitle,
     failBody: s.contact.failBody ?? '',
-    phone: site.phone,
+    phoneDisplay,
+    phoneTel: site.phoneTel,
+    demoMode,
   }}
 >
   const ERR = JSON.parse(errorsJson);
@@ -144,6 +303,15 @@ const apiUrl = url('/api/contact');
   const areaParam = params.get('area');
   if (areaParam && areaSelect) areaSelect.value = areaParam;
 
+  function clearErrors() {
+    document.querySelectorAll('#cform .contact-in').forEach((el) => {
+      el.removeAttribute('aria-invalid');
+    });
+    document.querySelectorAll('#cform .contact-err').forEach((el) => {
+      el.textContent = '';
+    });
+  }
+
   const esc = (v) =>
     String(v ?? '')
       .replace(/&/g, '&amp;')
@@ -153,18 +321,29 @@ const apiUrl = url('/api/contact');
 
   document.getElementById('cform')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    clearErrors();
     const v = (id) => document.getElementById(id).value.trim();
     const err = {};
     if (!v('c-name')) err['c-name'] = ERR['c-name'];
     if (!/^\S+@\S+\.\S+$/.test(v('c-email'))) err['c-email'] = ERR['c-email'];
     if (v('c-msg').length < 10) err['c-msg'] = ERR['c-msg'];
     if (!document.getElementById('c-ok').checked) err['c-ok'] = ERR['c-ok'];
-    document.querySelectorAll('#cform .err').forEach((s) => {
-      s.textContent = err[s.dataset.for] || '';
-    });
+
+    for (const [key, msg] of Object.entries(err)) {
+      const field = document.getElementById(key);
+      field?.setAttribute('aria-invalid', 'true');
+      const span = document.querySelector(`.contact-err[data-for="${key}"]`);
+      if (span) span.textContent = msg;
+    }
     const first = Object.keys(err)[0];
     if (first) {
-      document.getElementById(first).focus();
+      document.getElementById(first)?.focus();
+      return;
+    }
+
+    if (demoMode) {
+      const note = document.getElementById('demo-form-note');
+      if (note) note.hidden = false;
       return;
     }
 
@@ -172,6 +351,7 @@ const apiUrl = url('/api/contact');
       name: v('c-name'),
       phone: v('c-phone'),
       email: v('c-email'),
+      interest: v('c-interest'),
       area: v('c-area'),
       message: v('c-msg'),
       consent: true,
@@ -188,10 +368,9 @@ const apiUrl = url('/api/contact');
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'fail');
       const firstName = esc(payload.name.split(' ')[0]);
-      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(successTitle)}, ${firstName}.</h3><p style="margin:0">${esc(successBody)}</p></div>`;
+      document.getElementById('formBox').innerHTML = `<div class="contact-ok"><h3>${esc(successTitle)}, ${firstName}.</h3><p style="margin:0">${esc(successBody)}</p></div>`;
     } catch {
-      const tel = phone.replace(/\s/g, '');
-      document.getElementById('formBox').innerHTML = `<div class="ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${tel}">${esc(phone)}</a>.</p></div>`;
+      document.getElementById('formBox').innerHTML = `<div class="contact-ok"><h3>${esc(failTitle)}</h3><p style="margin:0">${esc(failBody)} <a class="link" href="tel:${phoneTel}">${esc(phoneDisplay)}</a>.</p></div>`;
     }
   });
 </script>

@@ -55,6 +55,11 @@ describe('standalone API', () => {
       execSync('npm run build', { cwd: root, stdio: 'inherit', env: { ...process.env, SITE_URL: 'http://127.0.0.1:4321' } });
     }
     dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ob-it-'));
+    if (path.resolve(dataDir) === path.resolve(root, 'data')) {
+      throw new Error(
+        'Tests must not use the project data/ directory. Set OB_DATA_DIR to a temporary folder.',
+      );
+    }
     const port = await freePort();
     base = `http://127.0.0.1:${port}`;
 
@@ -67,6 +72,7 @@ describe('standalone API', () => {
         HOST: '127.0.0.1',
         SITE_URL: base,
         OB_DATA_DIR: dataDir,
+        OB_TEST: '1',
         ADMIN_USERNAME: adminUser,
         ADMIN_PASSWORD: adminPass,
         SESSION_SECRET: sessionSecret,

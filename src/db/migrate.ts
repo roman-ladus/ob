@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getSqlite, DATA_DIR } from './client';
+import { getSqlite, DATA_DIR, DB_PATH } from './client';
+import { CATEGORY_IDS } from '../data/categories-db';
+import { wordCountFromHtml } from '../lib/word-count';
+
+const LATEST_SCHEMA_VERSION = 5;
+const PRE_MIGRATE_KEEP = 5;
 
 const MIGRATION_SQL = `
 CREATE TABLE IF NOT EXISTS users (
@@ -77,14 +82,103 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 );
 `;
 
+/** Map post categories outside CATEGORY_IDS to civil (logs count). */
+export function normalizeInvalidPostCategories(db: ReturnType<typeof getSqlite>): number {
+  const placeholders = CATEGORY_IDS.map(() => '?').join(', ');
+  const info = db
+    .prepare(
+      `UPDATE posts SET category = 'civil' WHERE category NOT IN (${placeholders})`,
+    )
+    .run(...CATEGORY_IDS);
+  return info.changes;
+}
+
+function prunePreMigrateBackups(backupsDir: string) {
+  const files = fs
+    .readdirSync(backupsDir)
+    .filter((f) => f.startsWith('pre-migrate-') && f.endsWith('.db'))
+    .sort()
+    .reverse();
+  for (const f of files.slice(PRE_MIGRATE_KEEP)) {
+    fs.unlinkSync(path.join(backupsDir, f));
+  }
+}
+
+function backupBeforeDestructiveMigration() {
+  if (!fs.existsSync(DB_PATH)) return;
+  const backupsDir = path.join(DATA_DIR, 'backups');
+  fs.mkdirSync(backupsDir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const dest = path.join(backupsDir, `pre-migrate-${stamp}.db`);
+  const src = getSqlite();
+  src.pragma('wal_checkpoint(TRUNCATE)');
+  fs.copyFileSync(DB_PATH, dest);
+  prunePreMigrateBackups(backupsDir);
+  console.log(`Copie de siguranță înainte de migrare: ${dest}`);
+}
+
 export function runMigrations() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  const dbExisted = fs.existsSync(DB_PATH);
   const db = getSqlite();
   db.exec(MIGRATION_SQL);
   const row = db.prepare('SELECT version FROM schema_migrations WHERE id = 1').get() as
     | { version: number }
     | undefined;
+  let version = row?.version ?? 0;
+  if (dbExisted && version < LATEST_SCHEMA_VERSION) {
+    backupBeforeDestructiveMigration();
+  }
   if (!row) {
     db.prepare('INSERT INTO schema_migrations (id, version) VALUES (1, 1)').run();
+    version = 1;
+  }
+  if (version < 2) {
+    db.prepare("UPDATE posts SET category = 'civil' WHERE category = 'succesiuni'").run();
+    const cols = db.prepare('PRAGMA table_info(messages)').all() as { name: string }[];
+    if (!cols.some((c) => c.name === 'interest')) {
+      db.exec('ALTER TABLE messages ADD COLUMN interest TEXT');
+    }
+    db.prepare('UPDATE schema_migrations SET version = 2 WHERE id = 1').run();
+    version = 2;
+  }
+  if (version < 3) {
+    const postCols = db.prepare('PRAGMA table_info(posts)').all() as { name: string }[];
+    if (!postCols.some((c) => c.name === 'cover_hash')) {
+      db.exec('ALTER TABLE posts ADD COLUMN cover_hash TEXT');
+    }
+    if (!postCols.some((c) => c.name === 'focal_x')) {
+      db.exec('ALTER TABLE posts ADD COLUMN focal_x INTEGER NOT NULL DEFAULT 50');
+    }
+    if (!postCols.some((c) => c.name === 'focal_y')) {
+      db.exec('ALTER TABLE posts ADD COLUMN focal_y INTEGER NOT NULL DEFAULT 50');
+    }
+    const trCols = db.prepare('PRAGMA table_info(translations)').all() as { name: string }[];
+    if (!trCols.some((c) => c.name === 'cover_alt')) {
+      db.exec('ALTER TABLE translations ADD COLUMN cover_alt TEXT');
+    }
+    db.prepare('UPDATE schema_migrations SET version = 3 WHERE id = 1').run();
+    version = 3;
+  }
+  if (version < 4) {
+    const changed = normalizeInvalidPostCategories(db);
+    if (changed > 0) {
+      console.warn(
+        `[migrate] Normalized ${changed} post row(s) with unknown category to "civil".`,
+      );
+    }
+    db.prepare('UPDATE schema_migrations SET version = 4 WHERE id = 1').run();
+    version = 4;
+  }
+  if (version < 5) {
+    const rows = db.prepare('SELECT id, html FROM translations').all() as {
+      id: number;
+      html: string;
+    }[];
+    const upd = db.prepare('UPDATE translations SET word_count = ? WHERE id = ?');
+    for (const row of rows) {
+      upd.run(wordCountFromHtml(row.html), row.id);
+    }
+    db.prepare('UPDATE schema_migrations SET version = 5 WHERE id = 1').run();
   }
 }

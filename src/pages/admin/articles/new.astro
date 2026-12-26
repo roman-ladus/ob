@@ -10,7 +10,7 @@ const db = getDb();
 const row = await db
   .insert(posts)
   .values({
-    category: 'familie',
+    category: 'civil',
     status: 'draft',
     createdBy: user.id,
     updatedBy: user.id,

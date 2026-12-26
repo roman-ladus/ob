@@ -1,5 +1,7 @@
 # build output
 dist/
+dist-demo/
+.demo-src/
 # generated types
 .astro/
 
@@ -32,3 +34,5 @@ playwright-report/
 e2e/.server-meta.json
 test-fixtures/
 e2e/artifacts/
+
+e2e/parity/

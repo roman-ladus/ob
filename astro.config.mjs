@@ -1,13 +1,37 @@
 // @ts-check
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
+import { envField } from 'astro/config';
 
-const site = process.env.SITE_URL ?? 'http://localhost:4321';
+const demo = process.env.DEMO_STATIC === '1';
+const site = process.env.SITE_URL ?? (demo ? 'https://roman-ladus.github.io' : 'http://localhost:4321');
+
+function demoBase() {
+  const raw = process.env.BASE_PATH ?? '/ob/';
+  const withLead = raw.startsWith('/') ? raw : `/${raw}`;
+  return withLead.endsWith('/') ? withLead : `${withLead}/`;
+}
+
+/** Drop admin, API, uploads, and health routes from the static demo build. */
+function demoStaticIntegration() {
+  return {
+    name: 'demo-static',
+    hooks: {
+      'astro:route:setup': ({ route }) => {
+        route.prerender = true;
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site,
-  output: 'server',
-  adapter: node({ mode: 'standalone' }),
+  base: demo ? demoBase() : '/',
+  output: demo ? 'static' : 'server',
+  srcDir: demo ? './.demo-src' : './src',
+  outDir: demo ? './dist-demo' : './dist',
+  adapter: demo ? undefined : node({ mode: 'standalone' }),
+  integrations: demo ? [demoStaticIntegration()] : [],
   // JSON admin APIs use assertOrigin when unauthenticated; multipart /upload uses session only.
   security: { checkOrigin: false },
   env: {

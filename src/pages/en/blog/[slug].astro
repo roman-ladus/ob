@@ -1,9 +1,15 @@
 ---
 import BlogArticlePage from '../../../components/views/BlogArticlePage.astro';
 import NotFoundPage from '../../../components/views/NotFoundPage.astro';
-import { getTranslationBySlug } from '../../../lib/posts';
+import { getTranslationBySlug, listPublishedForLang } from '../../../lib/posts';
 
-export const prerender = false;
+export const prerender = process.env.DEMO_STATIC === '1';
+
+export async function getStaticPaths() {
+  if (process.env.DEMO_STATIC !== '1') return [];
+  const posts = await listPublishedForLang('en');
+  return posts.map((p) => ({ params: { slug: p.slug } }));
+}
 
 const slug = Astro.params.slug!;
 const viewerUser = !!Astro.locals.user;

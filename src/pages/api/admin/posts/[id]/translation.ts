@@ -8,6 +8,7 @@ import { slugifyTitle } from '../../../../../lib/slug';
 import { guardOrigin, json, jsonError, requireUser } from '../../../../../lib/admin';
 import { loadEnv } from '../../../../../lib/env';
 import { deleteImagesOnlyIn } from '../../../../../lib/translation-assets';
+import { wordCountFromHtml } from '../../../../../lib/word-count';
 
 const schema = z.object({
   lang: z.enum(['ro', 'ru', 'en']),
@@ -16,11 +17,11 @@ const schema = z.object({
   slug: z.string().min(1).max(120).optional(),
   html: z.string().min(1),
   sourceFilename: z.string().max(260).optional().nullable(),
+  coverAlt: z.string().max(500).optional().nullable(),
 });
 
 function wordCount(html: string): number {
-  const plain = html.replace(/<[^>]+>/g, ' ');
-  return plain.split(/\s+/).filter(Boolean).length;
+  return wordCountFromHtml(html);
 }
 
 export const PUT: APIRoute = async (context) => {
@@ -49,7 +50,7 @@ export const PUT: APIRoute = async (context) => {
   const post = (await db.select().from(posts).where(eq(posts.id, postId)).limit(1))[0];
   if (!post) return jsonError('Articol negăsit.', 404);
 
-  const { lang, title, excerpt, html, sourceFilename } = parsed.data;
+  const { lang, title, excerpt, html, sourceFilename, coverAlt } = parsed.data;
   const slug = (parsed.data.slug?.trim() || slugifyTitle(title)).slice(0, 120);
 
   const dup = await db
@@ -86,6 +87,7 @@ export const PUT: APIRoute = async (context) => {
         slug,
         html: safeHtml,
         sourceFilename: sourceFilename ?? existing[0].sourceFilename,
+        coverAlt: coverAlt !== undefined ? coverAlt : existing[0].coverAlt,
         wordCount: wc,
         updatedAt: now,
         updatedBy: user.id,
@@ -100,6 +102,7 @@ export const PUT: APIRoute = async (context) => {
       slug,
       html: safeHtml,
       sourceFilename: sourceFilename ?? null,
+      coverAlt: coverAlt ?? null,
       wordCount: wc,
       createdAt: now,
       updatedAt: now,

@@ -39,3 +39,15 @@ export function formatDate(date: Date, locale: Locale): string {
     year: 'numeric',
   }).format(date);
 }
+
+const SHORT_MONTHS: Record<Locale, readonly string[]> = {
+  ro: ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'],
+  ru: ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'],
+};
+
+/** Card meta date, e.g. "8 oct. 2026". */
+export function formatDateShort(date: Date, locale: Locale): string {
+  const months = SHORT_MONTHS[locale] ?? SHORT_MONTHS.ro;
+  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+}

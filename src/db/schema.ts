@@ -53,6 +53,9 @@ export const posts = sqliteTable('posts', {
   }),
   createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
   updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
+  coverHash: text('cover_hash'),
+  focalX: integer('focal_x').notNull().default(50),
+  focalY: integer('focal_y').notNull().default(50),
 });
 
 export const translations = sqliteTable(
@@ -67,6 +70,7 @@ export const translations = sqliteTable(
     slug: text('slug').notNull(),
     excerpt: text('excerpt').notNull(),
     html: text('html').notNull(),
+    coverAlt: text('cover_alt'),
     sourceFilename: text('source_filename'),
     wordCount: integer('word_count').notNull().default(0),
     createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
@@ -87,6 +91,7 @@ export const messages = sqliteTable('messages', {
   email: text('email').notNull(),
   phone: text('phone'),
   area: text('area'),
+  interest: text('interest'),
   body: text('body').notNull(),
   lang: text('lang').notNull(),
   createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),

@@ -8,9 +8,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",
+    "check": "npm run check:inline-scripts && npm run check:api-guard && npm test && npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:inline-scripts": "node scripts/check-astro-inline-scripts.mjs",
@@ -19,7 +21,11 @@
     "test:e2e": "playwright test",
     "template:docx": "tsx scripts/generate-template.ts",
     "backup": "tsx scripts/backup.ts",
-    "reset-password": "tsx scripts/reset-password.ts"
+    "reset-password": "tsx scripts/reset-password.ts",
+    "db:reset": "tsx scripts/db-reset.ts",
+    "export:demo": "tsx scripts/export-demo.ts",
+    "build:demo": "node scripts/build-demo.mjs",
+    "test:e2e:demo": "playwright test -c playwright.demo.config.ts"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",
@@ -34,8 +40,12 @@
     "marked": "^18.3.0",
     "nodemailer": "^10.6.1",
     "sanitize-html": "^2.18.2",
-    "sharp": "^0.35.6",
+    "sharp": "0.34.5",
+    "simple-icons": "^16.39.0",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

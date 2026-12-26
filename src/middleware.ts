@@ -4,15 +4,40 @@ import { ensureBootstrap } from './db/bootstrap';
 import { getDb } from './db/client';
 import { messages } from './db/schema';
 import { SESSION_COOKIE, getUserFromSession, refreshSession } from './lib/auth';
+import { isDemoStatic } from './lib/demo-mode';
 
 const ADMIN_PREFIX = '/admin';
 const PUBLIC_CACHE = 'public, max-age=60';
+
+function isStaticAssetPath(pathname: string): boolean {
+  return (
+    pathname === '/_image' ||
+    pathname.startsWith('/_image/') ||
+    pathname.startsWith('/_astro/') ||
+    pathname.startsWith('/uploads/') ||
+    pathname.startsWith('/favicon') ||
+    pathname.startsWith('/@') ||
+    pathname.startsWith('/src/') ||
+    pathname.startsWith('/node_modules/') ||
+    /\.(?:svg|png|jpe?g|webp|avif|gif|ico|css|js|mjs|map|woff2?|ttf|txt|xml|webmanifest)$/i.test(
+      pathname,
+    )
+  );
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const url = new URL(context.request.url);
 
   if (url.pathname === '/healthz') {
     return new Response('ok', { status: 200, headers: { 'Content-Type': 'text/plain' } });
+  }
+
+  if (isStaticAssetPath(url.pathname)) {
+    return next();
+  }
+
+  if (isDemoStatic()) {
+    return next();
   }
 
   try {

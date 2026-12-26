@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCover from '../PostCover.astro';
+import PortraitFrame from '../PortraitFrame.astro';
 import {
   getTranslationBySlug,
   getAlternateTranslations,
@@ -8,8 +10,11 @@ import {
 import { categoryLabel, type CategoryId } from '../../data/categories-db';
 import { getStrings, formatDate } from '../../i18n';
 import type { Locale } from '../../i18n/types';
-import { articleLocalePaths, localizedPath } from '../../lib/paths';
+import { articleLocalePaths, localeUrl, localizedPath } from '../../lib/paths';
 import { site } from '../../data/site';
+import { coverOgPublicPath } from '../../lib/cover-image';
+import { rewriteHtmlForBase, url } from '../../lib/url';
+import { publicIconSvg } from '../../lib/public-icons';
 
 interface Props {
   locale: Locale;
@@ -33,13 +38,29 @@ const minutes = readingMinutes(row.tr.wordCount);
 const dateStr = row.post.publishedAt ? formatDate(row.post.publishedAt, locale) : '';
 const alternates = await getAlternateTranslations(row.post.id);
 const path = localizedPath(locale, `/blog/${slug}/`);
+const catLabel = categoryLabel(row.post.category, locale);
 
 const localeHrefs = articleLocalePaths(alternates);
 
 const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
   lang: t.lang === 'ro' ? 'ro-MD' : t.lang === 'ru' ? 'ru-RU' : 'en-GB',
-  href: new URL(localizedPath(t.lang as Locale, `/blog/${t.slug}/`), Astro.site).href,
+  href: new URL(url(localizedPath(t.lang as Locale, `/blog/${t.slug}/`)), Astro.site).href,
 }));
+
+const coverPost = {
+  id: row.post.id,
+  coverHash: row.post.coverHash,
+  focalX: row.post.focalX,
+  focalY: row.post.focalY,
+  coverAlt: row.tr.coverAlt,
+  categoryLabel: catLabel,
+  title: row.tr.title,
+};
+
+const ogImage =
+  row.post.coverHash && row.tr.coverAlt?.trim()
+    ? new URL(url(coverOgPublicPath(row.post.id, row.post.coverHash)), Astro.site).href
+    : undefined;
 ---
 
 <BaseLayout
@@ -50,22 +71,27 @@ const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
   locale={locale}
   hreflang={hreflang}
   localeHrefs={localeHrefs}
+  ogImage={ogImage}
 >
   {isDraft && viewerUser && (
     <div class="draft-banner" role="status">{s.article.draftBanner}</div>
   )}
   <div class="wrap band">
-    <article class="article">
-      <a class="back" href={localizedPath(locale, '/blog/')}>{s.article.back}</a>
+    <article class="article art-layout">
+      <a class="back" href={localeUrl(locale, '/blog/')}>
+        <span class="back-ico" set:html={publicIconSvg('arrowLeft', 16)} />
+        {s.article.back}
+      </a>
+      <a class="art-cat" href={`${localeUrl(locale, '/blog/')}?category=${encodeURIComponent(row.post.category)}`}>{catLabel}</a>
       <h1>{row.tr.title}</h1>
-      <div class="meta">
-        <span>{categoryLabel(row.post.category as CategoryId, locale)}</span>
+      <div class="meta art-meta">
         {dateStr && <span>{dateStr}</span>}
         <span>{minutes} {s.blog.minRead}</span>
       </div>
-      <div class="body" set:html={row.tr.html} />
+      <PostCover post={coverPost} variant="article" />
+      <div class="body" set:html={rewriteHtmlForBase(row.tr.html)} />
       <div class="signoff">
-        <span class="mark" aria-hidden="true">OB</span>
+        <PortraitFrame locale={locale} variant="signoff" />
         <div>
           <b>{site.name}</b>
           <div class="small muted">{s.article.signoffRole ?? 'Avocat, Chișinău'}</div>
@@ -73,7 +99,7 @@ const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
       </div>
       <p class="note">
         {s.article.disclaimer}
-        <a class="link" href={localizedPath(locale, '/contact/')}>{s.article.consult}</a>.
+        <a class="link" href={localeUrl(locale, '/contact/')}>{s.article.consult}</a>.
       </p>
     </article>
   </div>

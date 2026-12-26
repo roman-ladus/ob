@@ -1,0 +1,36 @@
+---
+import { siWhatsapp } from 'simple-icons';
+import type { Locale } from '../i18n/types';
+import { getStrings } from '../i18n';
+import { whatsappUrl } from '../lib/whatsapp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = getStrings(locale);
+const href = whatsappUrl(locale);
+const { path } = siWhatsapp;
+---
+
+<a
+  class="wa-fab"
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label={s.contact.whatsappFabLabel ?? 'WhatsApp'}
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    viewBox="0 0 24 24"
+    width="28"
+    height="28"
+    fill="#ffffff"
+    aria-hidden="true"
+  >
+    <title>WhatsApp</title>
+    <path d={path} />
+  </svg>
+</a>

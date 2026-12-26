@@ -42,9 +42,7 @@ export async function ensureBootstrap() {
       mustChangePassword: true,
       createdAt: now,
     });
-    console.log(
-      `Cont administrator creat: ${username} (parola trebuie schimbată la prima autentificare)`,
-    );
+    console.log(`Cont administrator creat din .env: ${username}`);
   }
 
   await seedFromMarkdownIfEmpty();

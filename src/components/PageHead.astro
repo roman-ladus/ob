@@ -11,6 +11,7 @@ interface Props {
   locale?: Locale;
   noindex?: boolean;
   hreflang?: { lang: string; href: string }[];
+  ogImage?: string;
 }
 
 const {
@@ -20,11 +21,13 @@ const {
   locale = 'ro',
   noindex = false,
   hreflang = [],
+  ogImage: ogImageProp,
 } = Astro.props;
 const canonical = canonicalUrl(path);
 const documentTitle = site.name;
 const socialTitle = title;
-const ogImage = new URL(url('/favicon.svg'), Astro.site ?? canonical).href;
+const ogImage =
+  ogImageProp ?? new URL(url('/favicon.svg'), Astro.site ?? canonical).href;
 const ogLocale =
   locale === 'ro' ? 'ro_MD' : locale === 'ru' ? 'ru_RU' : 'en_GB';
 ---
@@ -47,7 +50,8 @@ const ogLocale =
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={ogLocale} />
 <meta property="og:image" content={ogImage} />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content={ogImageProp ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:image" content={ogImage} />
 <meta name="twitter:title" content={socialTitle} />
 <meta name="twitter:description" content={description} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

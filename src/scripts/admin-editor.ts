@@ -1,3 +1,5 @@
+import { initAdminCover, setLastDocxImage } from './admin-cover';
+
 type Lang = 'ro' | 'ru' | 'en';
 
 type TrState = {
@@ -7,6 +9,7 @@ type TrState = {
   excerpt: string;
   html: string;
   sourceFilename: string | null;
+  coverAlt: string;
   persisted: boolean;
 };
 
@@ -14,9 +17,19 @@ type EditorConfig = {
   postId: number;
   postStatus: 'draft' | 'published';
   articleLabel: string;
-  initial: Record<Lang, TrState | null>;
+  initial: Record<
+    Lang,
+    (Omit<TrState, 'lang' | 'persisted'> & { lang: Lang }) | null
+  >;
+  cover: {
+    hash: string | null;
+    focalX: number;
+    focalY: number;
+    coverUrl: string;
+  };
   urls: {
     upload: string;
+    cover: string;
     translation: string;
     posts: string;
     articles: string;
@@ -41,6 +54,7 @@ function blankTr(lang: Lang, from: EditorConfig['initial'][Lang]): TrState {
     excerpt: from?.excerpt ?? '',
     html: from?.html ?? '',
     sourceFilename: from?.sourceFilename ?? null,
+    coverAlt: from?.coverAlt ?? '',
     persisted: Boolean(from?.title && from.html),
   };
 }
@@ -80,6 +94,17 @@ function runEditorCore() {
   const warningsEl = $('conv-warnings');
   const summaryEl = $('upload-summary');
   const fileInput = $('file') as HTMLInputElement | null;
+  let coverApi: ReturnType<typeof initAdminCover> | undefined;
+
+  const syncCoverAltFromForm = () => {
+    const altEl = $('cover-alt') as HTMLInputElement | null;
+    if (altEl) state[activeLang].coverAlt = altEl.value.trim();
+  };
+
+  const writeCoverAltToForm = () => {
+    const altEl = $('cover-alt') as HTMLInputElement | null;
+    if (altEl) altEl.value = state[activeLang].coverAlt;
+  };
 
   function isLangDirty(lang: Lang): boolean {
     readFormToState();
@@ -111,11 +136,13 @@ function runEditorCore() {
 
   function readFormToState() {
     const s = state[activeLang];
+    syncCoverAltFromForm();
     state[activeLang] = {
       ...s,
       title: ($('title') as HTMLInputElement).value.trim(),
       slug: ($('slug') as HTMLInputElement).value.trim(),
       excerpt: ($('excerpt') as HTMLTextAreaElement).value.trim(),
+      coverAlt: ($('cover-alt') as HTMLInputElement | null)?.value.trim() ?? s.coverAlt,
     };
   }
 
@@ -124,6 +151,7 @@ function runEditorCore() {
     ($('title') as HTMLInputElement).value = s.title;
     ($('slug') as HTMLInputElement).value = s.slug;
     ($('excerpt') as HTMLTextAreaElement).value = s.excerpt;
+    writeCoverAltToForm();
     const delLang = $('btn-delete-lang');
     if (delLang) delLang.hidden = !(s.persisted || hasContent(s));
     updateTabDots();
@@ -134,7 +162,18 @@ function runEditorCore() {
     const s = state[activeLang];
     const titleEl = $('preview-title');
     const bodyEl = $('preview-body');
+  const coverWrap = $('preview-cover-wrap');
+  const coverImg = $('preview-cover-img') as HTMLImageElement | null;
     if (titleEl) titleEl.textContent = s.title || 'Fără titlu';
+    const hash = coverApi?.getCoverHash() ?? cfg.cover.hash;
+    const altNow = ($('cover-alt') as HTMLInputElement | null)?.value.trim() || s.coverAlt;
+    if (coverWrap && coverImg && hash && altNow) {
+      coverWrap.hidden = false;
+      coverImg.src = `/uploads/${cfg.postId}/cover-${hash}-1280.webp`;
+      coverImg.alt = altNow;
+    } else if (coverWrap) {
+      coverWrap.hidden = true;
+    }
     if (bodyEl) {
       bodyEl.innerHTML = s.html || '<p class="muted">Niciun conținut pentru această limbă.</p>';
     }
@@ -195,6 +234,7 @@ function runEditorCore() {
         slug: s.slug,
         html: s.html,
         sourceFilename: s.sourceFilename,
+        coverAlt: s.coverAlt || null,
       }),
     });
     const { ok, data, message } = await (window as ObWindow).obApiResult(res);
@@ -260,6 +300,35 @@ function runEditorCore() {
 
   writeStateToForm();
 
+  if (!state.ro.coverAlt && cfg.initial.ro?.coverAlt) {
+    state.ro.coverAlt = cfg.initial.ro.coverAlt;
+  }
+  coverApi = initAdminCover(
+    {
+      postId: cfg.postId,
+      coverHash: cfg.cover.hash,
+      focalX: cfg.cover.focalX,
+      focalY: cfg.cover.focalY,
+      coverUrl: cfg.cover.coverUrl,
+      urls: { cover: cfg.urls.cover, posts: cfg.urls.posts },
+    },
+    () => renderPreview(),
+  );
+  if (state.ro.coverAlt) {
+    coverApi.setCoverAlt(state.ro.coverAlt);
+  }
+  const focalHint = $('cover-focal-hint');
+  const coverActions = $('cover-actions');
+  if (cfg.cover.hash) {
+    focalHint?.removeAttribute('hidden');
+    coverActions?.removeAttribute('hidden');
+  }
+  $('cover-alt')?.addEventListener('input', () => {
+    readFormToState();
+    renderPreview();
+    updateTabDots();
+  });
+
   document.body.classList.add('has-savebar');
 
   const touchPrimary = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -310,6 +379,7 @@ function runEditorCore() {
 
   async function onSaveDraft() {
     if (busy) return;
+    if (!coverApi?.validateCoverAlt()) return;
     setBusy(true);
     try {
       const okTr = await saveAllTranslations();
@@ -329,6 +399,7 @@ function runEditorCore() {
 
   async function onPublish() {
     if (busy) return;
+    if (!coverApi?.validateCoverAlt()) return;
     setBusy(true);
     try {
       const okTr = await saveAllTranslations();
@@ -444,6 +515,7 @@ function runEditorCore() {
     filename?: string;
     detectedLang?: Lang;
     warnings?: string[];
+    firstImageSrc?: string | null;
   }) {
     const lang =
       data.detectedLang && LANGS.includes(data.detectedLang) ? data.detectedLang : activeLang;
@@ -464,6 +536,7 @@ function runEditorCore() {
       html: data.html || state[lang].html,
       sourceFilename: data.filename ?? state[lang].sourceFilename,
     };
+    if (data.firstImageSrc) setLastDocxImage(data.firstImageSrc);
     writeStateToForm();
     if (data.warnings?.length) showWarnings(data.warnings);
     updateTabDots();

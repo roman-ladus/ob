@@ -1,7 +1,7 @@
 ---
 import BlogIndexPage from '../../../components/views/BlogIndexPage.astro';
 
-export const prerender = false;
+export const prerender = process.env.DEMO_STATIC === '1';
 ---
 
 <BlogIndexPage locale="ru" />

@@ -1,0 +1,142 @@
+{
+  "posts": [
+    {
+      "id": 13,
+      "category": "civil",
+      "status": "published",
+      "publishedAt": "2026-12-04T10:00:00.000Z",
+      "coverHash": "d7e4fde91439",
+      "focalX": 50,
+      "focalY": 50,
+      "translations": [
+        {
+          "lang": "ru",
+          "title": "Получили протокол о правонарушении? Что можно сделать за 15 дней",
+          "slug": "poluchili-protokol-o-pravonarushenii-chto-mozhno-sdelat-za-15-dnei",
+          "excerpt": "Протокол за нарушение правил дорожного движения, налоговое нарушение или иной проступок, выявленный полицией, — это ещё не окончательное решение. Закон позволяет его обжаловать, однако срок короткий, и его легко…",
+          "html": "<p>Протокол за нарушение правил дорожного движения, налоговое нарушение или иной проступок, выявленный полицией, — это ещё не окончательное решение. Закон позволяет его обжаловать, однако срок короткий, и его легко пропустить.</p><p>Ниже — основные шаги, которые можно предпринять уже в день получения документа.</p><h2>Внимательно прочитайте протокол</h2><p>Прежде чем принимать решение, проверьте, полон ли документ и правильно ли он составлен. Формальные ошибки могут иметь значение в суде.</p><ul><li>дата, время и место правонарушения;</li><li>описание деяния и указанная статья Кодекса о правонарушениях;</li><li>имя и должность констатирующего агента;</li><li>упомянутые доказательства (фотографии, записи, свидетели);</li><li>подписи и отметка о вручении вам копии.</li></ul><p>Если вы не согласны с изложенным, вы вправе высказать свои возражения. Сформулируйте их кратко, в письменной форме, и сохраните копию.</p><h2>Срок обжалования: 15 дней</h2><p>Согласно ч. (5) ст. 448 Кодекса о правонарушениях, жалоба подаётся в течение 15 дней со дня вынесения решения или со дня, когда оно было доведено до вашего сведения.</p><p>Если срок пропущен по уважительной причине, например из-за госпитализации, можно ходатайствовать о его восстановлении. Ходатайство должно быть мотивированным и подкреплённым доказательствами.</p><h2>Куда подавать жалобу</h2><p>Жалоба подаётся в орган, в котором работает констатирующий агент: инспекторат полиции, Государственную налоговую службу или иное учреждение. Затем он передаёт её в суд, который рассматривает дело.</p><p>Правильно составленная жалоба содержит:</p><ol><li>ваши идентификационные и контактные данные;</li><li>номер и дату обжалуемого протокола;</li><li>причины, по которым вы считаете решение неправильным;</li><li>доказательства, на которые вы опираетесь (фотографии, документы, свидетели);</li><li>конкретное требование: отмена решения или изменение наказания.</li></ol><h2>Оплата штрафа: со скидкой или обжалование?</h2><p>Кодекс о правонарушениях в определённых случаях позволяет оплатить половину штрафа, если оплата произведена в короткий срок после назначения наказания. Точный срок указан в решении; в последние годы он менялся, поэтому каждый раз проверяйте его.</p><p>Обратите внимание: оплата штрафа, как правило, считается исполнением наказания. Если вы намерены обжаловать решение, взвесьте это перед оплатой. При отсутствии жалобы штраф уплачивается добровольно, как правило, в течение 30 дней.</p><h2>Сроки кратко</h2><table><tr><td><p><strong>Ситуация</strong></p></td><td><p><strong>Срок</strong></p></td></tr><tr><td><p>Обжалование решения</p></td><td><p>15 дней со дня решения или со дня его сообщения</p></td></tr><tr><td><p>Оплата половины штрафа</p></td><td><p>Короткий срок, указанный в решении</p></td></tr><tr><td><p>Добровольная уплата штрафа</p></td><td><p>Как правило, 30 дней</p></td></tr><tr><td><p>Общий срок давности привлечения к ответственности</p></td><td><p>1 год</p></td></tr></table><blockquote>Пятнадцать дней проходят быстро. Хорошо аргументированную жалобу готовят с первого дня, а не с последнего.</blockquote><h2>Когда стоит обратиться к адвокату</h2><p>Если наказание включает штрафные баллы, лишение права управления транспортным средством или крупный штраф, либо если обстоятельства описаны неверно, своевременный юридический анализ может изменить результат. Возьмите на консультацию протокол, решение и все имеющиеся доказательства.</p>",
+          "wordCount": 395,
+          "coverAlt": null
+        },
+        {
+          "lang": "en",
+          "title": "Received a contravention report? What you can do within 15 days",
+          "slug": "received-a-contravention-report-what-you-can-do-within-15-days",
+          "excerpt": "A report for a traffic fine, a tax breach or another offence recorded by the police is not automatically the final word. The law lets you challenge it, but the deadline is short and easy to miss.",
+          "html": "<p>A report for a traffic fine, a tax breach or another offence recorded by the police is not automatically the final word. The law lets you challenge it, but the deadline is short and easy to miss.</p><p>Below are the basic steps you can take from the very day you receive the document.</p><h2>Read the report carefully</h2><p>Before you decide anything, check that the document is complete and correct. Formal mistakes can matter in court.</p><ul><li>the date, time and place of the alleged offence;</li><li>the description of the facts and the article of the Contravention Code relied on;</li><li>the name and position of the officer who drew up the report;</li><li>the evidence mentioned (photos, recordings, witnesses);</li><li>the signatures and a note that you were given a copy.</li></ul><p>If you disagree with what is written, you have the right to state your objections. Put them briefly in writing and keep a copy.</p><h2>The deadline to challenge: 15 days</h2><p>Under Article 448(5) of the Contravention Code, a challenge must be filed within 15 days of the decision or of the date you were informed of it.</p><p>If you missed the deadline for a valid reason, such as a hospital stay, you can ask for the time limit to be restored. The request must be reasoned and supported by evidence.</p><h2>Where to file the challenge</h2><p>The challenge is filed with the authority the reporting officer belongs to: the police inspectorate, the State Tax Service or another institution. It then forwards the challenge to the court, which examines the case.</p><p>A well-prepared challenge includes:</p><ol><li>your identification and contact details;</li><li>the number and date of the report you are challenging;</li><li>the reasons why you consider the decision wrong;</li><li>the evidence you rely on (photos, documents, witnesses);</li><li>a specific request: annulment of the decision or a change of the sanction.</li></ol><h2>Paying the fine: at a discount, or challenging it?</h2><p>In certain cases the Contravention Code allows you to pay half of the fine if you pay within a short period after the sanction is imposed. The exact period is stated in the decision and has changed in recent years, so always check it.</p><p>Note: paying the fine is generally treated as serving the sanction. If you intend to challenge it, weigh this carefully before paying. If you do not challenge it, the fine is paid voluntarily, usually within 30 days.</p><h2>The deadlines at a glance</h2><table><tr><td><p><strong>Situation</strong></p></td><td><p><strong>Deadline</strong></p></td></tr><tr><td><p>Challenging the decision</p></td><td><p>15 days from the decision or from being informed of it</p></td></tr><tr><td><p>Paying half of the fine</p></td><td><p>The short period stated in the decision</p></td></tr><tr><td><p>Paying the fine voluntarily</p></td><td><p>Usually 30 days</p></td></tr><tr><td><p>General limitation period for liability</p></td><td><p>1 year</p></td></tr></table><blockquote>Fifteen days go by quickly. A well-argued challenge is prepared from the first day, not the last.</blockquote><h2>When it is worth asking a lawyer</h2><p>If the sanction includes penalty points, suspension of your driving licence or a large fine, or if the facts are described incorrectly, a timely legal review can change the outcome. Bring the report, the decision and any evidence you have to the consultation.</p>",
+          "wordCount": 508,
+          "coverAlt": null
+        },
+        {
+          "lang": "ro",
+          "title": "Ați primit un proces-verbal contravențional? Ce puteți face în 15 zile",
+          "slug": "ati-primit-un-proces-verbal-contraventional-ce-puteti-face-in-15-zile",
+          "excerpt": "Un proces-verbal pentru o amendă rutieră, o abatere fiscală sau o încălcare constatată de poliție nu este, automat, ultimul cuvânt. Legea vă permite să îl contestați, însă termenul este scurt și ușor de ratat.",
+          "html": "<p>Un proces-verbal pentru o amendă rutieră, o abatere fiscală sau o încălcare constatată de poliție nu este, automat, ultimul cuvânt. Legea vă permite să îl contestați, însă termenul este scurt și ușor de ratat.</p><p>Mai jos găsiți pașii de bază, pe care îi puteți parcurge chiar din ziua în care ați primit documentul.</p><h2>Citiți atent procesul-verbal</h2><p>Înainte de orice decizie, verificați dacă documentul este complet și corect. Greșelile de formă pot conta în instanță.</p><ul><li>data, ora și locul faptei;</li><li>descrierea faptei și articolul din Codul contravențional invocat;</li><li>numele și funcția agentului constatator;</li><li>probele menționate (fotografii, înregistrări, martori);</li><li>semnăturile și mențiunea că vi s-a înmânat o copie.</li></ul><p>Dacă nu sunteți de acord cu cele scrise, aveți dreptul să vă exprimați obiecțiile. Formulați-le pe scurt, în scris, și păstrați o copie.</p><h2>Termenul de contestare: 15 zile</h2><p>Potrivit art. 448 alin. (5) din Codul contravențional, contestația se depune în 15 zile de la data deciziei sau de la data la care aceasta v-a fost adusă la cunoștință.</p><p>Dacă ați ratat termenul din motive întemeiate, de exemplu o internare în spital, puteți cere repunerea în termen. Cererea trebuie motivată și însoțită de dovezi.</p><h2>Unde se depune contestația</h2><p>Contestația se depune la autoritatea din care face parte agentul constatator: inspectoratul de poliție, Serviciul Fiscal de Stat sau altă instituție. Aceasta o transmite apoi instanței de judecată, care examinează cauza.</p><p>O contestație bine întocmită cuprinde:</p><ol><li>datele dumneavoastră de identificare și de contact;</li><li>numărul și data procesului-verbal contestat;</li><li>motivele pentru care considerați decizia greșită;</li><li>probele pe care vă bazați (fotografii, documente, martori);</li><li>solicitarea concretă: anularea deciziei sau modificarea sancțiunii.</li></ol><h2>Plata amenzii: cu reducere sau contestare?</h2><p>Codul contravențional permite, în anumite cazuri, achitarea a jumătate din amendă dacă plata se face într-un termen scurt de la stabilirea sancțiunii. Termenul exact este indicat în decizie, iar acesta a fost modificat în ultimii ani, așa că verificați-l de fiecare dată.</p><p>Atenție: achitarea amenzii este, de regulă, considerată executarea sancțiunii. Dacă intenționați să contestați, cântăriți această decizie înainte de a plăti. În lipsa contestației, amenda se achită benevol, de regulă în 30 de zile.</p><h2>Termenele, pe scurt</h2><table><tr><td><p><strong>Situație</strong></p></td><td><p><strong>Termen</strong></p></td></tr><tr><td><p>Contestarea deciziei</p></td><td><p>15 zile de la data deciziei sau de la data comunicării ei</p></td></tr><tr><td><p>Achitarea a jumătate din amendă</p></td><td><p>Termenul scurt indicat în decizie</p></td></tr><tr><td><p>Achitarea benevolă a amenzii</p></td><td><p>De regulă, 30 de zile</p></td></tr><tr><td><p>Prescripția generală a răspunderii contravenționale</p></td><td><p>1 an</p></td></tr></table><blockquote>Termenul de 15 zile trece repede. O contestație bine argumentată se pregătește din prima zi, nu din ultima.</blockquote><h2>Când merită să cereți ajutorul unui avocat</h2><p>Dacă sancțiunea include puncte de penalizare, privarea de dreptul de a conduce sau o amendă mare, ori dacă faptele sunt descrise greșit, o analiză juridică făcută la timp poate schimba rezultatul. Aduceți la consultație procesul-verbal, decizia și orice probă pe care o aveți.</p>",
+          "wordCount": 456,
+          "coverAlt": "test"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "civil",
+      "status": "published",
+      "publishedAt": "2026-11-16T10:00:00.000Z",
+      "coverHash": null,
+      "focalX": 50,
+      "focalY": 50,
+      "translations": [
+        {
+          "lang": "ro",
+          "title": "Moștenirea: de ce contează termenul de șase luni",
+          "slug": "termenul-de-sase-luni",
+          "excerpt": "Mulți moștenitori află prea târziu că dreptul de a accepta moștenirea are un termen. Ce trebuie să faceți și ce se întâmplă dacă l-ați ratat.",
+          "html": "<p>După decesul unei persoane apropiate, ultimul lucru la care ne gândim sunt procedurile. Totuși, legea stabilește un termen în care moștenitorii trebuie să-și manifeste voința de a accepta moștenirea, iar acest termen este, de regulă, de <strong>șase luni de la data deschiderii succesiunii</strong>, adică de la data decesului.</p>\n<h2>Cum se acceptă moștenirea</h2>\n<p>Există două căi principale:</p>\n<ul>\n<li><strong>Acceptarea expresă</strong>, prin depunerea unei cereri la notarul de la locul deschiderii succesiunii.</li>\n<li><strong>Acceptarea tacită</strong>, prin acte care arată că v-ați comportat ca proprietar: ați intrat în posesia bunurilor, ați achitat cheltuieli de întreținere sau datorii ale defunctului.</li>\n</ul>\n<p>Acceptarea tacită este însă mai greu de dovedit. De aceea, recomandarea mea este să mergeți la notar în termen, chiar dacă locuiți deja în casa părintească.</p>\n<h2>Ce documente pregătiți</h2>\n<ul>\n<li>certificatul de deces;</li>\n<li>actele care dovedesc legătura de rudenie (certificate de naștere, de căsătorie);</li>\n<li>actele bunurilor: extrase din registrul bunurilor imobile, acte de proprietate, documente ale autovehiculelor;</li>\n<li>testamentul, dacă există.</li>\n</ul>\n<h2>Dacă termenul a expirat</h2>\n<p>Nu totul este pierdut. Instanța poate prelungi termenul atunci când moștenitorul dovedește că l-a ratat din motive întemeiate, de exemplu pentru că nu a știut de deces. Cererea trebuie depusă cât mai repede după ce motivul a dispărut. O altă cale este acordul scris al celorlalți moștenitori care au acceptat deja moștenirea.</p>\n<blockquote>\n<p>Cel mai simplu dosar de succesiune este cel deschis la timp.</p>\n</blockquote>\n<p>Dacă aveți dubii privind termenul sau privind cine are calitatea de moștenitor, o consultație la început vă poate scuti de un proces mai târziu.</p>\n",
+          "wordCount": 247,
+          "coverAlt": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "familie",
+      "status": "published",
+      "publishedAt": "2026-10-29T10:00:00.000Z",
+      "coverHash": null,
+      "focalX": 50,
+      "focalY": 50,
+      "translations": [
+        {
+          "lang": "ro",
+          "title": "Divorțul: la oficiul de stare civilă sau în instanță?",
+          "slug": "divort-stare-civila-sau-instanta",
+          "excerpt": "Calea pe care o urmați depinde de trei întrebări: sunteți de acord amândoi, aveți copii minori și există neînțelegeri privind bunurile?",
+          "html": "<p>În Republica Moldova căsătoria poate fi desfăcută fie la organul de stare civilă, fie de instanța de judecată. Alegerea nu ține de preferință, ci de situația concretă a soților.</p>\n<h2>Divorțul la oficiul de stare civilă</h2>\n<p>Este calea cea mai simplă și mai rapidă. Este posibilă atunci când:</p>\n<ul>\n<li>ambii soți sunt de acord cu desfacerea căsătoriei;</li>\n<li>nu au copii minori comuni;</li>\n<li>nu există litigii privind împărțirea bunurilor.</li>\n</ul>\n<p>Soții depun o cerere comună, iar căsătoria se desface după expirarea unui termen de o lună de la depunere, în care oricare dintre ei se mai poate răzgândi.</p>\n<h2>Divorțul în instanță</h2>\n<p>Este necesar atunci când există copii minori, când unul dintre soți nu este de acord sau când există neînțelegeri privind bunurile. Instanța poate acorda soților un termen pentru împăcare.</p>\n<p>În aceeași acțiune pot fi soluționate și alte cereri:</p>\n<ul>\n<li>stabilirea domiciliului copiilor;</li>\n<li>pensia de întreținere;</li>\n<li>partajul bunurilor comune;</li>\n<li>revenirea la numele de familie purtat înainte de căsătorie.</li>\n</ul>\n<h2>Sfatul meu</h2>\n<p>Chiar și într-un divorț amiabil, merită să puneți în scris înțelegerile privind copiii și bunurile. O înțelegere clară acum previne un proces lung peste câțiva ani.</p>\n",
+          "wordCount": 181,
+          "coverAlt": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category": "familie",
+      "status": "published",
+      "publishedAt": "2026-10-08T09:00:00.000Z",
+      "coverHash": null,
+      "focalX": 50,
+      "focalY": 50,
+      "translations": [
+        {
+          "lang": "ro",
+          "title": "Pensia de întreținere pentru copii: cum se calculează",
+          "slug": "pensia-de-intretinere",
+          "excerpt": "Legea stabilește cote din venitul părintelui, dar instanța poate fixa și o sumă concretă. Ce trebuie să știți înainte de a depune cererea.",
+          "html": "<p>Ambii părinți sunt obligați să-și întrețină copiii minori, indiferent dacă sunt sau nu căsătoriți și indiferent cu cine locuiește copilul. Atunci când părintele care nu locuiește cu copilul nu contribuie de bunăvoie, pensia de întreținere poate fi stabilită prin acord notarial sau prin hotărâre judecătorească.</p>\n<h2>Cotele prevăzute de lege</h2>\n<table>\n<thead>\n<tr>\n<th>Numărul copiilor</th>\n<th>Cota din câștig și alte venituri</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Un copil</td>\n<td>1/4</td>\n</tr>\n<tr>\n<td>Doi copii</td>\n<td>1/3</td>\n</tr>\n<tr>\n<td>Trei sau mai mulți copii</td>\n<td>1/2</td>\n</tr>\n</tbody></table>\n<p>Instanța poate micșora sau mări aceste cote, ținând cont de situația materială și familială a părților și de alte circumstanțe importante.</p>\n<h2>Când se stabilește o sumă fixă</h2>\n<p>Dacă părintele are venituri neregulate, variabile sau le primește în natură, ori nu are deloc venituri oficiale, instanța poate stabili pensia într-o sumă bănească fixă, plătită lunar.</p>\n<h2>Din ce moment se datorează</h2>\n<p>Pensia se încasează, de regulă, de la data depunerii cererii. Pentru perioade anterioare se poate cere doar în anumite condiții, dacă se dovedește că ați încercat să obțineți întreținerea, iar celălalt părinte s-a eschivat. De aceea, nu amânați depunerea cererii.</p>\n<blockquote>\n<p>Pensia de întreținere este dreptul copilului, nu al părintelui. Nu se poate renunța la ea în numele copilului.</p>\n</blockquote>\n",
+          "wordCount": 186,
+          "coverAlt": null
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "category": "munca",
+      "status": "published",
+      "publishedAt": "2026-09-17T09:00:00.000Z",
+      "coverHash": null,
+      "focalX": 50,
+      "focalY": 50,
+      "translations": [
+        {
+          "lang": "ro",
+          "title": "Ați fost concediat? Cinci lucruri de verificat imediat",
+          "slug": "concedierea-drepturi",
+          "excerpt": "Termenul pentru a contesta concedierea este scurt. Iată ce verificați în ordinul de concediere și cum vă protejați drepturile.",
+          "html": "<p>Concedierea este una dintre cele mai stresante situații profesionale. Reacția firească este să lăsăm lucrurile să treacă. Dar termenul pentru a contesta concedierea în instanță este scurt, de regulă de o lună de la data la care ați primit ordinul.</p>\n<h2>1. Ați primit ordinul în scris?</h2>\n<p>Concedierea se face printr-un ordin scris, care trebuie să indice temeiul legal. Cereți o copie și notați data la care ați primit-o.</p>\n<h2>2. Temeiul indicat este real?</h2>\n<p>Concedierea poate avea loc doar pentru motivele prevăzute de lege. Dacă în ordin scrie „reducerea statelor”, dar postul a fost ocupat imediat de altcineva, avem o problemă serioasă de legalitate.</p>\n<h2>3. Ați fost preavizat?</h2>\n<p>Pentru mai multe temeiuri de concediere, angajatorul trebuie să vă anunțe în scris dinainte. Lipsa preavizului poate face concedierea nelegală.</p>\n<h2>4. Vi s-au achitat toate sumele?</h2>\n<ul>\n<li>salariul pentru zilele lucrate;</li>\n<li>compensația pentru concediul nefolosit;</li>\n<li>indemnizația de eliberare din serviciu, acolo unde legea o prevede.</li>\n</ul>\n<h2>5. Sunteți într-o categorie protejată?</h2>\n<p>Legea interzice sau limitează concedierea anumitor categorii de salariați, de exemplu femeile gravide sau persoanele aflate în concediu medical.</p>\n<p>Dacă unul dintre răspunsuri vă ridică semne de întrebare, păstrați toate documentele și cereți o consultație cât mai repede, înainte să expire termenul.</p>\n",
+          "wordCount": 198,
+          "coverAlt": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "imobiliare",
+      "status": "published",
+      "publishedAt": "2026-08-26T09:00:00.000Z",
+      "coverHash": null,
+      "focalX": 50,
+      "focalY": 50,
+      "translations": [
+        {
+          "lang": "ro",
+          "title": "Cumpărarea unui apartament: verificări înainte de semnare",
+          "slug": "cumpararea-unui-apartament",
+          "excerpt": "Contractul se încheie la notar, dar verificările importante le faceți dumneavoastră, înainte de a plăti avansul.",
+          "html": "<p>Contractul de vânzare-cumpărare a unui bun imobil se încheie în formă autentică notarială. Notarul verifică legalitatea actului, însă multe riscuri pot fi descoperite doar dacă vă interesați din timp.</p>\n<h2>Extrasul din registrul bunurilor imobile</h2>\n<p>Cereți un extras actualizat. Din el aflați cine este proprietarul, dacă bunul este în proprietate comună și dacă există interdicții, sechestre sau ipoteci.</p>\n<h2>Consimțământul soțului</h2>\n<p>Dacă vânzătorul este căsătorit și apartamentul a fost dobândit în timpul căsătoriei, este nevoie de consimțământul soțului. Lipsa acestuia poate duce mai târziu la contestarea contractului.</p>\n<h2>Persoanele cu domiciliul în apartament</h2>\n<p>Verificați cine are viza de domiciliu la adresa respectivă și stabiliți în contract termenul în care aceste persoane își vor schimba domiciliul.</p>\n<h2>Datoriile la servicii</h2>\n<p>Cereți certificate că nu există datorii la gaz, energie electrică, apă, încălzire și asociația de proprietari.</p>\n<h2>Avansul, doar în scris</h2>\n<p>Nu achitați niciun avans fără un document scris care să arate clar suma, scopul plății și ce se întâmplă cu banii dacă tranzacția nu mai are loc.</p>\n<blockquote>\n<p>Câteva ore de verificări înainte de tranzacție costă mult mai puțin decât un proces după ea.</p>\n</blockquote>\n",
+          "wordCount": 178,
+          "coverAlt": null
+        }
+      ]
+    }
+  ]
+}

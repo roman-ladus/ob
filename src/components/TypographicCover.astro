@@ -1,0 +1,11 @@
+---
+interface Props {
+  categoryLabel: string;
+}
+const { categoryLabel } = Astro.props;
+---
+
+<div class="tcover" aria-hidden="true">
+  <span class="big">{categoryLabel}</span>
+  <span class="mk">OB</span>
+</div>

@@ -17,9 +17,18 @@ export type AboutContent = {
   lead: string;
   quote: string;
   paragraphs: string[];
-  careerNote: string;
+  timelineTitle: string;
+  timeline: { when: string; text: string }[];
   principlesTitle: string;
   principles: { title: string; text: string }[];
+};
+
+export type CollaborationOption = { id: string; title: string; text: string };
+
+export type CollaborationContent = {
+  title: string;
+  feeNote: string;
+  options: CollaborationOption[];
 };
 
 export type AreasSummaries = {
@@ -32,6 +41,7 @@ export type AreasSummaries = {
 
 export type LocalePageContent = {
   aboutContent: AboutContent;
+  collaboration: CollaborationContent;
   contactFaq: { q: string; a: string }[];
   homeSteps: HomeStep[];
   areasSummaries: AreasSummaries;
@@ -57,6 +67,7 @@ export type UiStrings = {
   home: {
     role: string;
     intro: string;
+    collaborationTitle?: string;
     areasTitle: string;
     areasLead: string;
     stepsTitle: string;
@@ -97,6 +108,7 @@ export type UiStrings = {
     message: string;
     consent: string;
     submit: string;
+    demoDisabled: string;
     successTitle: string;
     successBody: string;
     failTitle: string;
@@ -104,7 +116,19 @@ export type UiStrings = {
     office?: string;
     hours?: string;
     areaOther?: string;
-    demoNote?: string;
+    optional?: string;
+    formTitle?: string;
+    formSub?: string;
+    serviceType?: string;
+    servicePlaceholder?: string;
+    messagePlaceholder?: string;
+    detailsTitle?: string;
+    callCta?: string;
+    consultationsLabel?: string;
+    consultationsValue?: string;
+    mapLink?: string;
+    whatsappLink?: string;
+    whatsappFabLabel?: string;
     errors: Record<string, string>;
     faqTitle: string;
     faq: { q: string; a: string }[];
@@ -115,4 +139,11 @@ export type UiStrings = {
   };
   notFound: { title: string; lead: string; back: string };
   langSoon: (lang: string) => string;
+  media: {
+    portraitAlt: string;
+    portraitCaptionName: string;
+    portraitCaptionRole: string;
+    stockCollaborationAlt: string;
+    stockCtaAlt: string;
+  };
 };

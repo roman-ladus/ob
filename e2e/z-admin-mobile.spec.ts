@@ -16,7 +16,17 @@ async function loginAdmin(page: Page) {
   await page.getByLabel('Utilizator').fill(ADMIN_USER);
   await page.getByLabel('Parolă').fill(authState.password);
   await page.getByRole('button', { name: 'Intră în panou' }).click();
-  await page.waitForURL(/\/admin\/(articles|change-password)\//, { timeout: 20_000 });
+  const err = page.locator('#login-err');
+  const landed = await Promise.race([
+    page.waitForURL(/\/admin\/(articles|change-password)\//, { timeout: 20_000 }).then(() => true),
+    err.waitFor({ state: 'visible', timeout: 20_000 }).then(() => false),
+  ]).catch(() => false);
+  if (!landed) {
+    authState.password = 'CiAdminPass12345';
+    await page.getByLabel('Parolă').fill(authState.password);
+    await page.getByRole('button', { name: 'Intră în panou' }).click();
+    await page.waitForURL(/\/admin\/(articles|change-password)\//, { timeout: 20_000 });
+  }
   if (page.url().includes('change-password')) {
     authState.password = 'CiAdminPass12345';
     await page.locator('#new-password').fill(authState.password);
