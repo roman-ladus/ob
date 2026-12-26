@@ -149,10 +149,15 @@ test('article without cover has no figure.artcover', async ({ page }) => {
   await expect(page.locator('figure.artcover')).toHaveCount(0);
 });
 
-test('CTA panel has no photo until a candidate is chosen', async ({ page }) => {
+test('CTA panel shows the chosen Chișinău photo', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.ctaband')).toBeVisible();
-  await expect(page.locator('.cta-photo, .cta-media')).toHaveCount(0);
+  await expect(page.locator('.cta-media')).toBeVisible();
+  const photo = page.locator('.cta-photo img');
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toBeVisible();
+  await expect
+    .poll(async () => photo.evaluate((el: HTMLImageElement) => el.naturalWidth))
+    .toBeGreaterThan(0);
 });
 
 test('article back link and category label sit on different lines', async ({ page }) => {

@@ -1524,6 +1524,59 @@ summary {
   color: #fff;
 }
 
+.cta-media .cta-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  background: var(--ink);
+  color: #fff;
+}
+
+.cta-media .cta-txt {
+  padding: clamp(32px, 5vw, 60px);
+}
+
+.cta-media .cta-txt h2 {
+  color: #fff;
+  max-width: 18ch;
+}
+
+.cta-media .cta-txt p {
+  color: #d4ddee;
+  margin: 16px 0 28px;
+  max-width: 46ch;
+}
+
+.cta-media .cta-photo {
+  min-height: 280px;
+  height: 100%;
+}
+
+.cta-media .cta-photo img {
+  object-position: 50% 35%;
+}
+
+.cta-media .btn-shell {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+}
+
+.cta-media .btn-shell:hover {
+  background: transparent;
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .cta-media .cta-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-media .cta-photo {
+    min-height: 200px;
+    order: -1;
+  }
+}
+
 /* Media (see docs/design/media.html) */
 .photo {
   position: relative;

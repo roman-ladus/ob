@@ -1,27 +1,28 @@
 # Image credits
 
-No stock photo is published on the site until it has been looked at and approved. Candidates for the three open slots are on `docs/design/photo-candidates.html`.
+Stock photos on the site were opened, checked, and approved. The candidate sheet remains at `docs/design/photo-candidates.html`.
 
 ## Removed
 
-The previous CTA file `chisinau-city.jpg` was **not** Chișinău. It showed Ipanema Beach in Rio de Janeiro: a person in swimwear walking on the sand, other beachgoers, the ocean, and Sugarloaf Mountain. It has been removed. The CTA panel currently uses no photograph.
+The previous CTA file `chisinau-city.jpg` was **not** Chișinău. It showed Ipanema Beach in Rio de Janeiro: a person in swimwear walking on the sand, other beachgoers, the ocean, and Sugarloaf Mountain. It has been removed.
 
-## Currently on the site (pending approval)
+The previous home and `/domenii/` photos were also replaced: `collaboration-desk.jpg` showed printed text on papers, and `law-library.jpg` had readable spine titles.
 
-These two files are still used on the live pages until a candidate is chosen. They were re-checked by opening the image files.
+## On the site
 
 | File | Use | What is actually in the photo | Source | Photographer | Licence |
 |------|-----|-------------------------------|--------|--------------|---------|
-| `collaboration-desk.jpg` | Home — „Cum lucrăm împreună” | Close-up of two hands writing with a dark pen on printed papers on a dark desk; the writer’s checked shirt is visible, the face is not; faint printed lines remain on the pages. | https://unsplash.com/photos/1450101499163-c8848c66ca85 (Unsplash image id `photo-1450101499163-c8848c66ca85`; the photo page did not reopen from this environment) | Matthew Henry | [Unsplash Licence](https://unsplash.com/license) |
-| `law-library.jpg` | `/domenii/` head band | Wooden library shelves packed with books, with a receding row of bare hanging bulbs along the aisle; several spines are readable, including “L’œuvre de Ronsard” and “Henri Vincenot”. | https://unsplash.com/photos/photo-of-library-with-turned-on-lights-sfL_QOnmy00 | Janko Ferlič | [Unsplash Licence](https://unsplash.com/license) |
+| `chisinau-city.jpg` | CTA panel | Close view of a stone church in Chișinău, with red-and-white striped arches, a dark dome, bare branches, and an overcast sky; no people and no readable text. | https://www.pexels.com/photo/historic-architecture-in-chisinau-moldova-41539006/ | Anastasia Samborskaya | [Pexels Licence](https://www.pexels.com/license/) |
+| `collaboration-desk.jpg` | Home — „Cum lucrăm împreună” | Two hands hold blank white sheets over a wooden desk, with a closed teal file box on the right; no face and no text. | https://www.pexels.com/photo/person-showing-sheet-of-paper-4792295/ | Anete Lusina | [Pexels Licence](https://www.pexels.com/license/) |
+| `law-library.jpg` | `/domenii/` head band | Dim library shelves packed with books, the left side falling out of focus; gold spine marks and a pale card on one shelf are visible, but no titles or words can be read. | https://www.pexels.com/photo/interior-of-library-with-bookshelves-5114911/ | Diana | [Pexels Licence](https://www.pexels.com/license/) |
 
 Portrait: `src/assets/images/otilia-botnaru.png` — client asset (not licensed stock).
 
 Article covers: uploaded by the editor; processed on the server (no external hot-linking).
 
-## Candidates awaiting a choice
+## Candidates that were offered
 
-Each sentence describes what is actually in the downloaded file. Every candidate file is at least 2000px wide.
+The approved choices were CTA **A**, „Cum lucrăm” **B**, and `/domenii/` **B**.
 
 ### CTA — Chișinău in daylight
 

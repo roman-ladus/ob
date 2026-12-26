@@ -370,9 +370,9 @@ export const roStrings: UiStrings = {
     portraitCaptionName: 'Otilia Botnaru',
     portraitCaptionRole: 'Avocat, Chișinău',
     stockCollaborationAlt:
-      'Mâini care analizează documente la o masă de lucru, în lumină naturală',
-    stockCtaAlt: 'Peisaj urban în lumină de zi, cu clădiri și parc',
-    stockAreasAlt: 'Rafturi cu volume legale într-o bibliotecă de drept',
+      'Mâini care țin foi albe deasupra unui birou, lângă o cutie de dosare',
+    stockCtaAlt: 'Biserică de piatră din Chișinău, la lumina zilei',
+    stockAreasAlt: 'Rafturi de bibliotecă cu volume, în lumină slabă',
   },
   langSoon: (lang) => `Versiunea în limba ${lang} va fi disponibilă la lansare.`,
 };

@@ -364,9 +364,9 @@ export const enStrings: UiStrings = {
     portraitCaptionName: 'Otilia Botnaru',
     portraitCaptionRole: 'Lawyer, Chișinău',
     stockCollaborationAlt:
-      'Hands reviewing documents at a desk in natural daylight',
-    stockCtaAlt: 'Cityscape in daylight with buildings and a park',
-    stockAreasAlt: 'Shelves of law books in a legal library',
+      'Hands holding blank sheets above a desk, beside a file box',
+    stockCtaAlt: 'Stone church in Chișinău in daylight',
+    stockAreasAlt: 'Library shelves of books in dim light',
   },
   langSoon: (lang) => `The ${lang} version will be available at launch.`,
 };
