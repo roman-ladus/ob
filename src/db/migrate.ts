@@ -1,8 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getSqlite, DATA_DIR } from './client';
+import { getSqlite, DATA_DIR, DB_PATH } from './client';
 import { CATEGORY_IDS } from '../data/categories-db';
 import { wordCountFromHtml } from '../lib/word-count';
+
+const LATEST_SCHEMA_VERSION = 5;
+const PRE_MIGRATE_KEEP = 5;
 
 const MIGRATION_SQL = `
 CREATE TABLE IF NOT EXISTS users (
@@ -90,14 +93,42 @@ export function normalizeInvalidPostCategories(db: ReturnType<typeof getSqlite>)
   return info.changes;
 }
 
+function prunePreMigrateBackups(backupsDir: string) {
+  const files = fs
+    .readdirSync(backupsDir)
+    .filter((f) => f.startsWith('pre-migrate-') && f.endsWith('.db'))
+    .sort()
+    .reverse();
+  for (const f of files.slice(PRE_MIGRATE_KEEP)) {
+    fs.unlinkSync(path.join(backupsDir, f));
+  }
+}
+
+function backupBeforeDestructiveMigration() {
+  if (!fs.existsSync(DB_PATH)) return;
+  const backupsDir = path.join(DATA_DIR, 'backups');
+  fs.mkdirSync(backupsDir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const dest = path.join(backupsDir, `pre-migrate-${stamp}.db`);
+  const src = getSqlite();
+  src.pragma('wal_checkpoint(TRUNCATE)');
+  fs.copyFileSync(DB_PATH, dest);
+  prunePreMigrateBackups(backupsDir);
+  console.log(`Copie de siguranță înainte de migrare: ${dest}`);
+}
+
 export function runMigrations() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  const dbExisted = fs.existsSync(DB_PATH);
   const db = getSqlite();
   db.exec(MIGRATION_SQL);
   const row = db.prepare('SELECT version FROM schema_migrations WHERE id = 1').get() as
     | { version: number }
     | undefined;
   let version = row?.version ?? 0;
+  if (dbExisted && version < LATEST_SCHEMA_VERSION) {
+    backupBeforeDestructiveMigration();
+  }
   if (!row) {
     db.prepare('INSERT INTO schema_migrations (id, version) VALUES (1, 1)').run();
     version = 1;

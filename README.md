@@ -2,7 +2,7 @@
 
 Full-stack **Astro 5** application (`output: 'server'`, `@astrojs/node` standalone) for **Otilia Botnaru**, lawyer in Chișinău. Public site in **RO / RU / EN**, SQLite blog, Word (.docx) back office, contact messages.
 
-The earlier **static** demo may still be visible on [GitHub Pages](https://roman-ladus.github.io/ob/) until you deploy this version to your own server.
+A static **demo** of the public site can be published on [GitHub Pages](https://roman-ladus.github.io/ob/). The real site, with the back office, needs the server deployment below.
 
 ## Requirements
 
@@ -28,11 +28,13 @@ Five legacy Romanian articles are imported once from `scripts/seed-data/blog/*.m
 
 ### Reset local database
 
-If categories or schema drift after switching branches (e.g. old `succesiuni` posts vs new eight categories), wipe the local DB and let the app re-seed:
+If categories or schema drift after switching branches (e.g. old `succesiuni` posts vs new eight categories), reset the local DB:
 
-1. Stop the dev server (`astro dev stop` or close the terminal).
-2. Delete **`data/site.db`** (and optionally `data/uploads/` if you want a clean uploads folder).
-3. Run `npm run dev` again — migrations and one-time markdown seed run on an empty database.
+1. Stop the dev server.
+2. Run `npm run db:reset` and type `YES` to confirm. The command keeps a backup copy in `data/backups/`.
+3. Run `npm run dev` again — migrations run, and the admin account is recreated from `ADMIN_USERNAME` / `ADMIN_PASSWORD` in `.env`.
+
+Resetting recreates the admin from `.env`. It does not change an existing user's password on a normal start: bootstrap creates the admin only when the users table is empty.
 
 Production data: use `npm run backup` before destructive steps.
 
@@ -49,7 +51,11 @@ Production data: use `npm run backup` before destructive steps.
 | `npm run typecheck` | `astro check` |
 | `npm run template:docx` | Generate Word article template |
 | `npm run backup` | SQLite + uploads backup to `data/backups/` |
+| `npm run db:reset` | Confirm, back up, then delete `data/site.db` so the next start recreates the admin from `.env` |
 | `npm run reset-password -- <user> <new-pass>` | Emergency password reset (CLI) |
+| `npm run export:demo` | Export published posts and cover files into `demo/` |
+| `npm run build:demo` | Static demo build into `dist-demo/` for GitHub Pages |
+| `npm run test:e2e:demo` | Playwright checks against the built demo under `/ob/` |
 
 ## Data directory
 
@@ -94,11 +100,25 @@ All persistent data lives in **`data/`** (gitignored):
 4. Attach a **persistent volume** mounted at **`/app/data`** (working directory `/app` in the Dockerfile).
 5. Set `PORT` from the platform if required (Node adapter reads `PORT`).
 
+## Demo on GitHub Pages
+
+The GitHub Pages build is a **static demo** of the public site for showing the client. It has every public page in RO/RU/EN, the 404 page, the sitemap, and robots.txt. It has no `/admin/` routes and no `/api/` routes. The contact form is visible, but sending is disabled; the phone and WhatsApp buttons still work.
+
+The real site with the back office **needs the server deployment**. GitHub Pages cannot run SQLite, sessions, or the admin.
+
+Refresh the demo after publishing new articles:
+
+1. `npm run export:demo` — writes `demo/content.json` and `demo/uploads/` from the local database.
+2. Commit those files.
+3. Push to `main` (or run the **Demo on GitHub Pages** workflow). The workflow builds with `BASE_PATH=/<repo-name>/` and deploys `dist-demo/`.
+
+Local preview: `npm run build:demo`, then `node scripts/serve-demo.mjs`, and open `http://127.0.0.1:4173/ob/`.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on push/PR to `main`: install, test, build.
 
-The old **GitHub Pages** workflow (`.github/workflows/deploy.yml`) is **manual-only** (`workflow_dispatch`) so the static demo is not overwritten on every push.
+`.github/workflows/pages-demo.yml` builds the static demo, runs the demo Playwright checks, and deploys to GitHub Pages on push to `main` or `workflow_dispatch`.
 
 ## Lost admin password
 

@@ -108,6 +108,7 @@ export type UiStrings = {
     message: string;
     consent: string;
     submit: string;
+    demoDisabled: string;
     successTitle: string;
     successBody: string;
     failTitle: string;
@@ -144,6 +145,5 @@ export type UiStrings = {
     portraitCaptionRole: string;
     stockCollaborationAlt: string;
     stockCtaAlt: string;
-    stockAreasAlt: string;
   };
 };

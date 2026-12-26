@@ -335,6 +335,8 @@ export const roStrings: UiStrings = {
     consent:
       'Sunt de acord ca datele mele să fie folosite doar pentru a fi contactat(ă) în legătură cu această solicitare.',
     submit: 'Trimite solicitarea',
+    demoDisabled:
+      'Formularul este dezactivat în versiunea demonstrativă. Sunați la 060 395 361 sau scrieți pe WhatsApp.',
     successTitle: 'Mulțumesc',
     successBody:
       'Solicitarea a fost înregistrată. Vă voi contacta folosind datele indicate.',
@@ -372,7 +374,6 @@ export const roStrings: UiStrings = {
     stockCollaborationAlt:
       'Mâini care țin foi albe deasupra unui birou, lângă o cutie de dosare',
     stockCtaAlt: 'Biserică de piatră din Chișinău, la lumina zilei',
-    stockAreasAlt: 'Rafturi de bibliotecă cu volume, în lumină slabă',
   },
   langSoon: (lang) => `Versiunea în limba ${lang} va fi disponibilă la lansare.`,
 };

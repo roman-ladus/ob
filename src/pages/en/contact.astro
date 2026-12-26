@@ -1,7 +1,7 @@
 ---
 import ContactPage from '../../components/views/ContactPage.astro';
 
-export const prerender = false;
+export const prerender = process.env.DEMO_STATIC === '1';
 ---
 
 <ContactPage locale="en" />

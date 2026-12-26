@@ -6,7 +6,9 @@ Stock photos on the site were opened, checked, and approved. The candidate sheet
 
 The previous CTA file `chisinau-city.jpg` was **not** Chișinău. It showed Ipanema Beach in Rio de Janeiro: a person in swimwear walking on the sand, other beachgoers, the ocean, and Sugarloaf Mountain. It has been removed.
 
-The previous home and `/domenii/` photos were also replaced: `collaboration-desk.jpg` showed printed text on papers, and `law-library.jpg` had readable spine titles.
+The previous home photo was also replaced: `collaboration-desk.jpg` showed printed text on papers.
+
+The `/domenii/` header photo was removed. That page now uses the tinted heading band only.
 
 ## On the site
 
@@ -14,7 +16,6 @@ The previous home and `/domenii/` photos were also replaced: `collaboration-desk
 |------|-----|-------------------------------|--------|--------------|---------|
 | `chisinau-city.jpg` | CTA panel | Close view of a stone church in Chișinău, with red-and-white striped arches, a dark dome, bare branches, and an overcast sky; no people and no readable text. | https://www.pexels.com/photo/historic-architecture-in-chisinau-moldova-41539006/ | Anastasia Samborskaya | [Pexels Licence](https://www.pexels.com/license/) |
 | `collaboration-desk.jpg` | Home — „Cum lucrăm împreună” | Two hands hold blank white sheets over a wooden desk, with a closed teal file box on the right; no face and no text. | https://www.pexels.com/photo/person-showing-sheet-of-paper-4792295/ | Anete Lusina | [Pexels Licence](https://www.pexels.com/license/) |
-| `law-library.jpg` | `/domenii/` head band | Dim library shelves packed with books, the left side falling out of focus; gold spine marks and a pale card on one shelf are visible, but no titles or words can be read. | https://www.pexels.com/photo/interior-of-library-with-bookshelves-5114911/ | Diana | [Pexels Licence](https://www.pexels.com/license/) |
 
 Portrait: `src/assets/images/otilia-botnaru.png` — client asset (not licensed stock).
 
@@ -22,7 +23,7 @@ Article covers: uploaded by the editor; processed on the server (no external hot
 
 ## Candidates that were offered
 
-The approved choices were CTA **A**, „Cum lucrăm” **B**, and `/domenii/` **B**.
+The approved choices were CTA **A** and „Cum lucrăm” **B**. The `/domenii/` photo was later removed.
 
 ### CTA — Chișinău in daylight
 

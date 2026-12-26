@@ -4,6 +4,7 @@ import { ensureBootstrap } from './db/bootstrap';
 import { getDb } from './db/client';
 import { messages } from './db/schema';
 import { SESSION_COOKIE, getUserFromSession, refreshSession } from './lib/auth';
+import { isDemoStatic } from './lib/demo-mode';
 
 const ADMIN_PREFIX = '/admin';
 const PUBLIC_CACHE = 'public, max-age=60';
@@ -32,6 +33,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (isStaticAssetPath(url.pathname)) {
+    return next();
+  }
+
+  if (isDemoStatic()) {
     return next();
   }
 

@@ -10,10 +10,10 @@ import {
 import { categoryLabel, type CategoryId } from '../../data/categories-db';
 import { getStrings, formatDate } from '../../i18n';
 import type { Locale } from '../../i18n/types';
-import { articleLocalePaths, localizedPath } from '../../lib/paths';
+import { articleLocalePaths, localeUrl, localizedPath } from '../../lib/paths';
 import { site } from '../../data/site';
 import { coverOgPublicPath } from '../../lib/cover-image';
-import { url } from '../../lib/url';
+import { rewriteHtmlForBase, url } from '../../lib/url';
 import { publicIconSvg } from '../../lib/public-icons';
 
 interface Props {
@@ -44,7 +44,7 @@ const localeHrefs = articleLocalePaths(alternates);
 
 const hreflang: { lang: string; href: string }[] = alternates.map((t) => ({
   lang: t.lang === 'ro' ? 'ro-MD' : t.lang === 'ru' ? 'ru-RU' : 'en-GB',
-  href: new URL(localizedPath(t.lang as Locale, `/blog/${t.slug}/`), Astro.site).href,
+  href: new URL(url(localizedPath(t.lang as Locale, `/blog/${t.slug}/`)), Astro.site).href,
 }));
 
 const coverPost = {
@@ -78,18 +78,18 @@ const ogImage =
   )}
   <div class="wrap band">
     <article class="article art-layout">
-      <a class="back" href={localizedPath(locale, '/blog/')}>
+      <a class="back" href={localeUrl(locale, '/blog/')}>
         <span class="back-ico" set:html={publicIconSvg('arrowLeft', 16)} />
         {s.article.back}
       </a>
-      <a class="art-cat" href={`${localizedPath(locale, '/blog/')}?category=${encodeURIComponent(row.post.category)}`}>{catLabel}</a>
+      <a class="art-cat" href={`${localeUrl(locale, '/blog/')}?category=${encodeURIComponent(row.post.category)}`}>{catLabel}</a>
       <h1>{row.tr.title}</h1>
       <div class="meta art-meta">
         {dateStr && <span>{dateStr}</span>}
         <span>{minutes} {s.blog.minRead}</span>
       </div>
       <PostCover post={coverPost} variant="article" />
-      <div class="body" set:html={row.tr.html} />
+      <div class="body" set:html={rewriteHtmlForBase(row.tr.html)} />
       <div class="signoff">
         <PortraitFrame locale={locale} variant="signoff" />
         <div>
@@ -99,7 +99,7 @@ const ogImage =
       </div>
       <p class="note">
         {s.article.disclaimer}
-        <a class="link" href={localizedPath(locale, '/contact/')}>{s.article.consult}</a>.
+        <a class="link" href={localeUrl(locale, '/contact/')}>{s.article.consult}</a>.
       </p>
     </article>
   </div>

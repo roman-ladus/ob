@@ -1,5 +1,7 @@
 # build output
 dist/
+dist-demo/
+.demo-src/
 # generated types
 .astro/
 

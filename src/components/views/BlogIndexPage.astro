@@ -2,7 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../PostCard.astro';
 import PostCover from '../PostCover.astro';
-import { coverPublicPath, coverSrcSet } from '../../lib/cover-image';
+import { coverPublicPath, COVER_WIDTHS } from '../../lib/cover-image';
+import { url } from '../../lib/url';
 import { allCategories } from '../../data/categories-db';
 import { formatDateShort, getStrings } from '../../i18n';
 import type { Locale } from '../../i18n/types';
@@ -33,8 +34,8 @@ const index = posts.map((p) => ({
   cover:
     p.coverHash && p.coverAlt?.trim()
       ? {
-          src: coverPublicPath(p.id, p.coverHash, 640),
-          srcset: coverSrcSet(p.id, p.coverHash),
+          src: url(coverPublicPath(p.id, p.coverHash, 640)),
+          srcset: COVER_WIDTHS.map((w) => `${url(coverPublicPath(p.id, p.coverHash!, w))} ${w}w`).join(', '),
           alt: p.coverAlt,
           pos: `${p.focalX}% ${p.focalY}%`,
         }

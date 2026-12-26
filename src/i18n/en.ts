@@ -331,6 +331,8 @@ export const enStrings: UiStrings = {
     consent:
       'I agree that my details may be used solely to contact me regarding this enquiry.',
     submit: 'Send enquiry',
+    demoDisabled:
+      'The form is disabled in the demo version. Call +373 60 395 361 or write on WhatsApp.',
     successTitle: 'Thank you',
     successBody: 'Your enquiry has been recorded. I will contact you using the details provided.',
     failTitle: 'We could not send your message',
@@ -366,7 +368,6 @@ export const enStrings: UiStrings = {
     stockCollaborationAlt:
       'Hands holding blank sheets above a desk, beside a file box',
     stockCtaAlt: 'Stone church in Chișinău in daylight',
-    stockAreasAlt: 'Library shelves of books in dim light',
   },
   langSoon: (lang) => `The ${lang} version will be available at launch.`,
 };

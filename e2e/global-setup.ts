@@ -7,6 +7,13 @@ const port = Number(process.env.E2E_PORT ?? 4333);
 const dataDir = path.join(os.tmpdir(), `ob-pw-${Date.now()}`);
 const root = process.cwd();
 const entry = path.join(root, 'dist', 'server', 'entry.mjs');
+const projectData = path.resolve(root, 'data');
+
+if (path.resolve(dataDir) === projectData) {
+  throw new Error(
+    'Tests must not use the project data/ directory. Set OB_DATA_DIR to a temporary folder.',
+  );
+}
 
 async function waitFor(url: string, ms = 90_000) {
   const end = Date.now() + ms;
@@ -37,6 +44,8 @@ export default async function globalSetup() {
       HOST: 'localhost',
       SITE_URL: `http://localhost:${port}`,
       OB_DATA_DIR: dataDir,
+      PLAYWRIGHT_TEST: '1',
+      OB_TEST: '1',
       ADMIN_USERNAME: 'ciadmin',
       ADMIN_PASSWORD: 'ci-admin-pass-12345',
       SESSION_SECRET: 'e2e-playwright-secret-32-characters',

@@ -1840,20 +1840,6 @@ summary {
   }
 }
 
-.areas-photo-band {
-  max-height: 320px;
-  overflow: hidden;
-}
-
-.areas-photo-band .photo {
-  max-height: 320px;
-  aspect-ratio: 21 / 9;
-}
-
-.areas-band-photo {
-  width: 100%;
-}
-
 .signoff {
   display: flex;
   gap: 16px;
@@ -2032,6 +2018,14 @@ summary {
 
 .contact-actions {
   margin-top: 20px;
+}
+
+.contact-demo-note {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  color: var(--muted, #5c6570);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
 .contact-submit {

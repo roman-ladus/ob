@@ -31,6 +31,7 @@ function parseFrontmatter(raw: string) {
   return { meta, body: m[2] };
 }
 
+/** Seeds published posts only. Never reads or writes users or sessions. */
 export async function seedFromMarkdownIfEmpty() {
   const db = getDb();
   const existing = await db.select({ id: posts.id }).from(posts).limit(1);

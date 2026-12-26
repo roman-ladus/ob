@@ -21,7 +21,11 @@
     "test:e2e": "playwright test",
     "template:docx": "tsx scripts/generate-template.ts",
     "backup": "tsx scripts/backup.ts",
-    "reset-password": "tsx scripts/reset-password.ts"
+    "reset-password": "tsx scripts/reset-password.ts",
+    "db:reset": "tsx scripts/db-reset.ts",
+    "export:demo": "tsx scripts/export-demo.ts",
+    "build:demo": "node scripts/build-demo.mjs",
+    "test:e2e:demo": "playwright test -c playwright.demo.config.ts"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",

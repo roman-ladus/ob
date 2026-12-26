@@ -10,6 +10,7 @@ import { getStrings, getPageContent } from '../../i18n';
 import type { Locale } from '../../i18n/types';
 import { localizedPath } from '../../lib/paths';
 import { publicIconSvg } from '../../lib/public-icons';
+import { isDemoStatic } from '../../lib/demo-mode';
 import { url } from '../../lib/url';
 import { whatsappUrl } from '../../lib/whatsapp';
 import { siWhatsapp } from 'simple-icons';
@@ -31,6 +32,7 @@ const waHref = whatsappUrl(locale);
 const opt = s.contact.optional ?? '(opțional)';
 const sendIcon = publicIconSvg('send', 18);
 const waPath = siWhatsapp.path;
+const demoMode = isDemoStatic();
 ---
 
 <BaseLayout
@@ -155,6 +157,13 @@ const waPath = siWhatsapp.path;
                 <span class="contact-submit-ico" set:html={sendIcon} />
                 {s.contact.submit}
               </button>
+              {
+                demoMode && (
+                  <p class="contact-demo-note" id="demo-form-note" hidden>
+                    {s.contact.demoDisabled}
+                  </p>
+                )
+              }
             </div>
           </form>
         </div>
@@ -277,6 +286,7 @@ const waPath = siWhatsapp.path;
     failBody: s.contact.failBody ?? '',
     phoneDisplay,
     phoneTel: site.phoneTel,
+    demoMode,
   }}
 >
   const ERR = JSON.parse(errorsJson);
@@ -328,6 +338,12 @@ const waPath = siWhatsapp.path;
     const first = Object.keys(err)[0];
     if (first) {
       document.getElementById(first)?.focus();
+      return;
+    }
+
+    if (demoMode) {
+      const note = document.getElementById('demo-form-note');
+      if (note) note.hidden = false;
       return;
     }
 

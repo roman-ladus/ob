@@ -1,6 +1,7 @@
 ---
 import TypographicCover from './TypographicCover.astro';
-import { coverPublicPath, coverSrcSet } from '../lib/cover-image';
+import { coverPublicPath, COVER_WIDTHS } from '../lib/cover-image';
+import { url } from '../lib/url';
 import type { PublicPost } from '../lib/posts';
 
 interface Props {
@@ -14,6 +15,10 @@ interface Props {
 
 const { post, variant } = Astro.props;
 const hasCover = Boolean(post.coverHash && post.coverAlt?.trim());
+const coverSrc = hasCover ? url(coverPublicPath(post.id, post.coverHash!, variant === 'article' ? 1280 : 640)) : '';
+const coverSrcset = hasCover
+  ? COVER_WIDTHS.map((w) => `${url(coverPublicPath(post.id, post.coverHash!, w))} ${w}w`).join(', ')
+  : '';
 const pos = `${post.focalX}% ${post.focalY}%`;
 const sizes =
   variant === 'card'
@@ -27,8 +32,8 @@ const sizes =
       <figure class="artcover">
         <div class="photo post-cover-photo">
           <img
-            src={coverPublicPath(post.id, post.coverHash!, 1280)}
-            srcset={coverSrcSet(post.id, post.coverHash!)}
+            src={coverSrc}
+            srcset={coverSrcset}
             sizes={sizes}
             alt={post.coverAlt!}
             width={1280}
@@ -42,8 +47,8 @@ const sizes =
     ) : (
       <div class="cover photo post-cover-card">
         <img
-          src={coverPublicPath(post.id, post.coverHash!, 640)}
-          srcset={coverSrcSet(post.id, post.coverHash!)}
+          src={coverSrc}
+          srcset={coverSrcset}
           sizes={sizes}
           alt={post.coverAlt!}
           width={640}
